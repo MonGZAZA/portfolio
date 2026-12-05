@@ -470,7 +470,7 @@ function drawBurst(ctx, line, latestGlyph, progress, frame, seed, profiles, open
   ctx.restore();
 }
 
-export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1, .intro-copy, [data-reveal-subtitle]')]) {
+export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:not([data-reveal-static]), .intro-copy, [data-reveal-subtitle]')]) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx || !text.length) return;
@@ -604,7 +604,7 @@ export function initBodyReveals() {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches || !('IntersectionObserver' in window)) return;
   const targets = document.querySelectorAll(
-    'main p:not(.intro-copy, [data-reveal-subtitle], .eyebrow, .project-meta, .organization, [role="status"], [aria-hidden="true"], .recognition-photo p), #journey .chapter-heading > :is(h3, .project-meta, .organization)'
+    'main p:not(.intro-copy, [data-reveal-subtitle], .eyebrow, .project-meta, .organization, [role="status"], [aria-hidden="true"], .recognition-photo p, [data-reveal-static], [data-reveal-static] p), #journey .chapter-heading > :is(h3, .project-meta, .organization)'
   );
   const active = new Map();
   const pending = new Set();

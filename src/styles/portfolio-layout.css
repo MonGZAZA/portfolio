@@ -110,7 +110,7 @@ html:lang(en) [data-intro-reveal] h1 em {
   font-weight: inherit;
 }
 
-html:lang(en) [data-intro-reveal] [data-reveal-subtitle]:not([data-reveal-subtitle="follow-up"]) {
+html:lang(en) [data-intro-reveal]:not(.about-story) [data-reveal-subtitle]:not([data-reveal-subtitle="follow-up"]) {
   font-family: 'Roboto', 'DM Sans', sans-serif;
   font-weight: 800;
   font-size: clamp(1.075rem, 1.95vw, 1.48rem);
@@ -375,13 +375,12 @@ html[data-theme="dark"] #journey { --journey-blue: #71b9ff; }
 
 .hero .intro, [data-intro-reveal] { position: relative; }
 
-html[data-theme="dark"] #hero-root .intro h1 { color: #a8aaa8; }
 html[data-theme="dark"] #hero-root .intro .intro-copy { color: #9c9e9d; }
 
 /* Clip the faint scanlines to the letters, including after the reveal settles. */
 @supports (background-clip: text) and (color: color-mix(in srgb, black, white)) {
   @media (forced-colors: none) {
-    #hero-root .intro :is(h1, .intro-copy),
+    #hero-root .intro .intro-copy,
     [data-intro-reveal] :is(h1, [data-reveal-subtitle]) {
       background-image: repeating-linear-gradient(
         to bottom,
@@ -396,9 +395,9 @@ html[data-theme="dark"] #hero-root .intro .intro-copy { color: #9c9e9d; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-body-reveal-startup] main p:not(.intro-copy, [data-reveal-subtitle], .eyebrow, .project-meta, .organization, [role="status"], [aria-hidden="true"], .recognition-photo p),
+  [data-body-reveal-startup] main p:not(.intro-copy, [data-reveal-subtitle], .eyebrow, .project-meta, .organization, [role="status"], [aria-hidden="true"], .recognition-photo p, [data-reveal-static], [data-reveal-static] p),
   [data-body-reveal-startup] #journey .chapter-heading > :is(h3, .project-meta, .organization),
-  [data-body-reveal-startup] #hero-root .intro > :is(h1, .intro-copy),
+  [data-body-reveal-startup] #hero-root .intro > .intro-copy,
   [data-body-reveal-startup] [data-intro-reveal] :is(h1, [data-reveal-subtitle]),
   .intro-body-queued {
     clip-path: inset(0 100% 0 0);
@@ -426,7 +425,7 @@ html[data-theme="dark"] #hero-root .intro .intro-copy { color: #9c9e9d; }
     transition: none;
   }
 
-  .hero .intro-signal > :is(h1, .intro-copy),
+  .hero .intro-signal > .intro-copy,
   [data-intro-reveal].intro-signal :is(h1, [data-reveal-subtitle]) {
     animation: none;
     filter: blur(0.28px);
@@ -444,4 +443,89 @@ html[data-theme="dark"] #hero-root .intro .intro-copy { color: #9c9e9d; }
 
 @media (prefers-reduced-motion: reduce) {
   .intro-waveform { display: none; }
+}
+
+#top.hero { padding-block: clamp(2.25rem, 4vw, 3.5rem) 3rem; }
+#top.hero::before { opacity: 0.22; }
+#hero-root {
+  grid-template-columns: minmax(0, 1fr) clamp(10rem, 19vw, 15rem);
+  column-gap: clamp(1.75rem, 6vw, 5.5rem);
+  row-gap: 2rem;
+}
+
+#hero-root > .home-intro { grid-area: 1 / 1; }
+#hero-root > .hero-portrait {
+  grid-area: 1 / 2;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  animation: none;
+}
+
+html #hero-root .home-intro h1 {
+  color: var(--portfolio-ink);
+  font-size: clamp(2.65rem, 6.3vw, 5.5rem);
+}
+
+.home-affiliation {
+  margin-top: 0.8rem;
+  color: var(--portfolio-ink);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+#hero-root .home-intro .intro-copy {
+  margin-top: 0.35rem;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 650;
+}
+
+.home-intro .intro-links { margin-top: 1.5rem; gap: 1rem 1.5rem; flex-wrap: wrap; }
+
+.home-projects {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--portfolio-rule);
+  padding-top: 1.5rem;
+}
+
+.home-projects h2 { font-size: 1.55rem; }
+.home-project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2.5rem; margin-top: 1.05rem; }
+.home-project {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0.3rem 0.9rem;
+  align-items: start;
+}
+.home-project img {
+  grid-row: 1 / span 2;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  object-fit: contain;
+  background: var(--portfolio-panel);
+  border-radius: 0.4rem;
+}
+.home-project h3 { font-size: 1.3rem; }
+.home-project p { color: var(--portfolio-muted); font-size: 0.95rem; line-height: 1.5; }
+
+.about-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 38rem) minmax(0, 21rem);
+  align-items: start;
+  justify-content: space-between;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.about-story .section-page-title { font-size: clamp(2.5rem, 5vw, 4.5rem); margin-bottom: 1.3rem; }
+.about-story p { color: var(--portfolio-muted); font-size: 1.05rem; }
+.about-story p + p { margin-top: 1rem; }
+.about-profile figure { margin-top: 0.5rem; }
+.about-profile figure img { height: auto; border-radius: 0.55rem; }
+.about-profile figcaption { margin-top: 0.5rem; color: var(--portfolio-muted); font-size: 0.85rem; }
+
+@media (max-width: 650px) {
+  #hero-root { grid-template-columns: minmax(0, 1fr) minmax(0, 5.5rem); gap: 1.75rem 0.75rem; }
+  #hero-root > .hero-portrait { align-self: start; }
+  #hero-root .home-intro h1 { font-size: clamp(1.8rem, 6.5vw, 2.65rem); }
+  .home-project-list, .about-profile { grid-template-columns: 1fr; }
+  .about-profile figure { max-width: 24rem; }
 }

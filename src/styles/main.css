@@ -234,7 +234,7 @@ html[data-theme="dark"] .case-gallery img { background: transparent; }
       rgb(0 0 0 / 12%) 56%, transparent 60%);
     mask-size: 270% 1px;
     mask-repeat: repeat-y;
-    animation: theme-blend-in 1250ms cubic-bezier(.42, 0, .58, 1) both;
+    animation: theme-blend-in 850ms cubic-bezier(.42, 0, .58, 1) both;
   }
 
   @keyframes theme-blend-in {

@@ -22,6 +22,7 @@ export function renderSectionPage(html, section, siteTitle) {
     .replace(/(<main id="main">)([\s\S]*?)(<\/main>)/, (_, start, content, end) => {
       const keep = new RegExp(`<section id="${section.id}"[^>]*>[\\s\\S]*?<\\/section>`).exec(content);
       if (!keep) throw new Error('Missing section ' + section.id);
+      if (section.id === 'top') return start + keep[0] + end;
       const markup = keep[0].replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, (_, attributes, text) => {
         const classes = attributes.includes('class=')
           ? attributes.replace('class="', 'class="section-page-title ')
