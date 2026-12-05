@@ -2,9 +2,10 @@ html[data-theme="dark"] { background: #000; color-scheme: dark; }
 
 html[data-theme="dark"] body,
 html[data-theme="dark"] .site-header {
-  background: #000;
   color: #e6edf3;
 }
+
+html[data-theme="dark"] .site-header { background: #000; }
 
 html[data-theme="dark"] .site-header,
 html[data-theme="dark"] #about,

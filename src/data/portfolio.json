@@ -322,7 +322,7 @@
         }
       ],
       "research": {
-        "title": "Inside the paper",
+        "title": "Developing Prediction Model for Estimating Moisture of Rice Paddy using Correlation Between Color Values of Rice Paddy and Moisture Content",
         "text": "The camera-ready paper reports 296 rice paddy samples, 38 selected color features, and an 85% training / 15% held-out test split. Reported test results: R² = 0.840, RMSE = 2.270, MAE = 1.703, and MAPE = 9.75%.",
         "note": "These results describe the paper’s regression model under controlled image-capture conditions. They do not establish the accuracy of the mobile app. The paper notes multicollinearity and the need for broader environmental validation."
       },

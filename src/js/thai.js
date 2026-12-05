@@ -1,21 +1,27 @@
 const labels = {
-  'Portrait of Kirati Pothidang': 'ภาพถ่ายของกีรติ โพธิแดง',
-  Home: 'หน้าแรก', About: 'เกี่ยวกับผม', Work: 'ผลงาน', Journey: 'เส้นทางของผม',
+  'Portrait of Kirati Pothidang': 'ภาพถ่ายของกิรติ โพธิแดง',
+  Home: 'หน้าแรก', About: 'เกี่ยวกับผม', Work: 'ผลงาน', Journey: 'เส้นทาง',
   Skills: 'ทักษะ',
+  Education: 'การศึกษา',
+  'Sa-nguan Ying School': 'โรงเรียนสงวนหญิง',
+  'Lower secondary · Special Science–Mathematics Program': 'มัธยมศึกษาตอนต้น · ห้องเรียนพิเศษวิทยาศาสตร์–คณิตศาสตร์',
+  'Upper secondary · Science–Mathematics': 'มัธยมศึกษาตอนปลาย · แผนการเรียนวิทยาศาสตร์–คณิตศาสตร์',
+  'Chulalongkorn University': 'จุฬาลงกรณ์มหาวิทยาลัย',
+  'Princess Chulabhorn Science High School Phetchaburi': 'โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย เพชรบุรี',
   Menu: 'เมนู', Primary: 'เมนูหลัก', Mobile: 'เมนูมือถือ', 'Toggle navigation': 'เปิดหรือปิดเมนู',
-  'Kirati home': 'หน้าแรกของกีรติ', 'Related pages': 'หน้าที่เกี่ยวข้อง',
+  'Kirati home': 'หน้าแรกของกิรติ', 'Related pages': 'หน้าที่เกี่ยวข้อง',
   'Skip to content': 'ข้ามไปยังเนื้อหา', 'Explore my work': 'ดูผลงาน', Email: 'อีเมล',
-  'Presenting a project with my team.': 'ตอนนำเสนอโปรเจกต์กับทีม',
-  'A student team presenting their engineering project': 'ทีมนักเรียนกำลังนำเสนอโปรเจกต์วิศวกรรม',
-  "Kirati Pothidang": "กีรติ โพธิแดง",
+  'Working through an idea together.': 'ช่วยกันคิดและแลกเปลี่ยนไอเดีย',
+  'Students sitting together and discussing ideas at a workshop': 'นักเรียนนั่งแลกเปลี่ยนไอเดียกันในเวิร์กช็อป',
+  "Kirati Pothidang": "กิรติ โพธิแดง",
   "I study computer engineering at Chulalongkorn University.": "ผมเรียนวิศวกรรมคอมพิวเตอร์ที่จุฬาลงกรณ์มหาวิทยาลัย",
   "I work on computer vision.": "ผมทำโปรเจกต์ด้านคอมพิวเตอร์วิทัศน์",
   "See two projects": "ดูสองโปรเจกต์",
-  "Selected projects": "โปรเจกต์ที่เลือกมา",
+  "Projects": "โปรเจกต์",
   "I used color from rice photos to estimate moisture and checked the results against oven-dried samples.": "ผมใช้สีจากภาพถ่ายข้าวเพื่อประเมินความชื้น แล้วเทียบผลกับค่าที่วัดจากตัวอย่างที่อบแห้ง",
   "I worked on the Flutter app for eye-tracking exercises and the portal clinicians use to review progress.": "ผมทำแอป Flutter สำหรับฝึกสายตาด้วยการติดตามการมอง และทำเว็บให้ผู้เชี่ยวชาญตรวจดูความคืบหน้า",
   "About me": "เกี่ยวกับผม",
-  "I’m Kirati Pothidang. I study computer engineering at Chulalongkorn University. I started programming and doing research at Princess Chulabhorn Science High School Phetchaburi.": "ผมชื่อกีรติ โพธิแดง เรียนวิศวกรรมคอมพิวเตอร์ที่จุฬาลงกรณ์มหาวิทยาลัย ผมเริ่มเขียนโปรแกรมและทำวิจัยที่โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย เพชรบุรี",
+  "I’m Kirati Pothidang. I study computer engineering at Chulalongkorn University. I started programming and doing research at Princess Chulabhorn Science High School Phetchaburi.": "ผมชื่อกิรติ โพธิแดง เรียนวิศวกรรมคอมพิวเตอร์ที่จุฬาลงกรณ์มหาวิทยาลัย ผมเริ่มเขียนโปรแกรมและทำวิจัยที่โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย เพชรบุรี",
   "For MoistureMate, I worked on estimating rice moisture from photos. I compared those estimates with measurements from oven drying, and the research became an IEEE ISAI-NLP paper and a Flutter app.": "สำหรับ MoistureMate ผมทำเรื่องประเมินความชื้นข้าวจากภาพถ่าย แล้วเทียบค่าที่ประเมินกับค่าที่วัดด้วยการอบแห้ง งานนี้ต่อยอดเป็นบทความ IEEE ISAI-NLP และแอป Flutter",
   "I also worked on VisionAlign, an app that tracks where someone is looking during vision therapy exercises. During my internship at NECTEC, I compared ways to read text and classify frames from TV broadcasts.": "ผมยังทำ VisionAlign แอปที่ติดตามว่าผู้ใช้มองไปทางไหนขณะฝึกสายตา ตอนฝึกงานที่เนคเทค ผมเปรียบเทียบวิธีอ่านข้อความและจำแนกภาพจากรายการโทรทัศน์",
   "I also joined engineering and exchange programs in Japan and the UK. My timeline has the dates, photos, and projects from those years.": "ผมได้เข้าร่วมโครงการด้านวิศวกรรมและโครงการแลกเปลี่ยนที่ญี่ปุ่นและสหราชอาณาจักร ผมรวมวันที่ รูปถ่าย และโปรเจกต์ช่วงนั้นไว้ในหน้าเส้นทางของผม",
@@ -24,9 +30,31 @@ const labels = {
   'View project': 'ดูรายละเอียดโปรเจกต์', 'All projects': 'ผลงานทั้งหมด', 'What I did': 'สิ่งที่ผมทำ',
   Results: 'ผลลัพธ์', 'Photos and documents': 'ภาพและเอกสาร', 'Related timeline entry': 'ดูเหตุการณ์ที่เกี่ยวข้อง',
   'Key results': 'ผลลัพธ์สำคัญ',
+  'Events and awards': 'กิจกรรมและรางวัล',
+  Events: 'กิจกรรม',
+  'App GitHub repository (private)': 'ซอร์สโค้ดแอปบน GitHub (ส่วนตัว)',
+  'Home and history': 'หน้าแรกและประวัติการวัด',
+  'Moisture reading': 'ผลการวัดความชื้น',
+  'Screenshots from the app demo': 'ภาพหน้าจอจากวิดีโอสาธิตแอป',
+  'MoistureMate home screen with measurement controls and history': 'หน้าแรกของ MoistureMate พร้อมปุ่มเริ่มวัดและประวัติการวัด',
+  'MoistureMate result screen with a rice photo and moisture gauge': 'หน้าผลการวัดของ MoistureMate พร้อมภาพข้าวเปลือกและมาตรวัดความชื้น',
+  'MoistureMate poster': 'โปสเตอร์ MoistureMate',
+  'Gold medal · Agriculture': 'เหรียญทอง · สาขาการเกษตร',
+  'I used color from rice paddy photos to estimate moisture and compared the estimates with oven-drying measurements.': 'ผมใช้สีจากภาพข้าวเปลือกเพื่อประเมินความชื้น แล้วเทียบผลกับค่าที่วัดด้วยการอบแห้ง',
+  'We adapted this research into MoistureMate, a Flutter app that estimates rice paddy moisture from a photo.': 'เราต่อยอดงานวิจัยนี้เป็น MoistureMate แอป Flutter ที่ประเมินความชื้นของข้าวเปลือกจากภาพถ่าย',
   'Model fit (R²)': 'ความสอดคล้องของแบบจำลอง (R²)',
   'Mean absolute error': 'ค่าคลาดเคลื่อนสัมบูรณ์เฉลี่ย',
   'Mean absolute percentage error': 'ร้อยละความคลาดเคลื่อนสัมบูรณ์เฉลี่ย',
+  'Root mean squared error': 'รากของค่าคลาดเคลื่อนกำลังสองเฉลี่ย',
+  'Held-out test results': 'ผลการทดสอบกับข้อมูลที่กันไว้',
+  'Rice paddy sample': 'ตัวอย่างข้าวเปลือก',
+  'Estimating Rice Paddy Moisture from Color': 'การประเมินความชื้นของข้าวเปลือกจากสี',
+  'measured moisture': 'ความชื้นที่วัดได้',
+  'Photographed 296 rice paddy samples under controlled lighting and camera settings.': 'ถ่ายภาพข้าวเปลือก 296 ตัวอย่างโดยควบคุมแสงและการตั้งค่ากล้อง',
+  'Selected 38 color features for a multiple linear regression model.': 'คัดเลือกตัวแปรสี 38 ตัวสำหรับแบบจำลองถดถอยเชิงเส้นพหุคูณ',
+  'Trained on 85% of the samples and tested on the remaining 15%.': 'ใช้ข้อมูล 85% เพื่อฝึกแบบจำลอง และอีก 15% เพื่อทดสอบ',
+  'Scatter plot of measured and predicted rice paddy moisture': 'กราฟกระจายเปรียบเทียบความชื้นข้าวเปลือกที่วัดได้กับค่าที่แบบจำลองทำนาย',
+  'Measured vs. predicted moisture (Figure 6 from the paper)': 'ความชื้นที่วัดได้เทียบกับค่าที่ทำนาย (ภาพที่ 6 ในบทความ)',
   'BERT accuracy': 'ความแม่นยำของ BERT', 'YOLOv11 precision': 'ค่า precision ของ YOLOv11',
   'Gold medal': 'เหรียญทอง', 'Thailand I-New Gen Award · Health and Medicine': 'Thailand I-New Gen Award · สุขภาพและการแพทย์',
   'Winner': 'ชนะเลิศ', 'Top 20': '20 ทีมสุดท้าย', 'Finalist': 'เข้ารอบสุดท้าย',
@@ -90,8 +118,7 @@ const awardsThai = [
   '20 ทีมสุดท้าย · Samsung Solve for Tomorrow 2025', 'อันดับ 31 จากกว่า 500 ทีม · Thailand Cyber Top Talent 2025',
 ];
 
-export function localizeThai(data) {
-  const restore = [];
+export function createLanguageUpdater(data) {
   const dictionary = new Map(Object.entries(labels));
   const add = (source, translation) => { if (source) dictionary.set(source, translation); };
   data.projects.forEach((project, index) => {
@@ -113,24 +140,46 @@ export function localizeThai(data) {
   });
   data.awards.forEach((award, index) => add(award.title, awardsThai[index]));
 
+  const copy = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode;
-    const text = node.nodeValue.trim();
-    if (dictionary.has(text)) {
-      const original = node.nodeValue;
-      restore.push(() => { node.nodeValue = original; });
-      node.nodeValue = original.replace(text, dictionary.get(text));
-    }
+    const en = node.nodeValue.trim();
+    const th = dictionary.get(en);
+    if (typeof th === 'string' && th !== en) copy.push({ node, en, th });
   }
+  for (const entry of copy) {
+    const wrapper = document.createElement('span');
+    wrapper.className = 'localized-copy';
+    const parent = entry.node.parentElement;
+    if (parent.matches('h1, h2, h3, p, figcaption') && [...parent.childNodes].every(
+      node => node === entry.node || (node.nodeType === Node.TEXT_NODE && !node.nodeValue.trim())
+    )) wrapper.classList.add('localized-block');
+    for (const lang of ['en', 'th']) {
+      const sizer = document.createElement('span');
+      sizer.lang = lang;
+      sizer.dataset.copySize = entry[lang];
+      sizer.setAttribute('aria-hidden', 'true');
+      wrapper.append(sizer);
+    }
+    entry.visible = document.createElement('span');
+    entry.visible.textContent = entry.en;
+    wrapper.append(entry.visible);
+    entry.node.replaceWith(wrapper);
+  }
+
+  const attributes = [];
   document.querySelectorAll('[aria-label], [alt]').forEach(element => {
     for (const attribute of ['aria-label', 'alt']) {
       const value = element.getAttribute(attribute);
-      if (dictionary.has(value)) {
-        restore.push(() => element.setAttribute(attribute, value));
-        element.setAttribute(attribute, dictionary.get(value));
-      }
+      if (dictionary.has(value)) attributes.push({ element, attribute, en: value, th: dictionary.get(value) });
     }
   });
-  return () => restore.forEach(reset => reset());
+  return lang => {
+    for (const entry of copy) {
+      entry.visible.lang = lang;
+      entry.visible.textContent = entry[lang];
+    }
+    for (const entry of attributes) entry.element.setAttribute(entry.attribute, entry[lang]);
+  };
 }

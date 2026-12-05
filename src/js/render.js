@@ -11,7 +11,47 @@ function projectEntry(project) {
     <a class="text-link" href="${url}" aria-label="View project: ${title}">View project</a>`;
 }
 
+function projectSummary(project) {
+  const title = e(project.displayName || project.title);
+  return `<article>
+    <p class="project-meta">${e(project.year)}</p>
+    <h3><a href="${projectUrl(project.id)}">${title}</a></h3>
+    <p>${e(project.contribution || project.description)}</p>
+  </article>`;
+}
+
 const tags = items => `<ul class="tags">${items.map(x => `<li>${e(x)}</li>`).join('')}</ul>`;
+const skillLogos = {
+ Python: ['python'], 'C++': ['cplusplus'], Dart: ['dart'], Flutter: ['flutter'],
+ JavaScript: ['javascript'], 'HTML / CSS': ['html5', 'css3'], Swift: ['swift'],
+ 'Vite + React': ['vitejs', 'react'], Firebase: ['firebase'], 'VS Code': ['vscode'],
+ Xcode: ['xcode'], 'Unreal Engine 5': ['unrealengine'], Blender: ['blender'], SPSS: ['spss'],
+};
+
+const skillSymbols = {
+ 'Computer Vision': 'M2 8s2-4 6-4 6 4 6 4-2 4-6 4-6-4-6-4Z M10 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
+ 'Image Processing': 'M2 3h12v10H2z M2 11l4-4 3 3 2-2 3 3 M10 5h1',
+ 'Machine Learning': 'M3 4l5 4 5-4M3 12l5-4 5 4 M2 3h2v2H2z M12 3h2v2h-2z M2 11h2v2H2z M12 11h2v2h-2z',
+ CLIP: 'M6 10l4-4 M4 7l2-2a3 3 0 0 1 4 4l-1 1 M12 9l-2 2a3 3 0 0 1-4-4l1-1',
+ YOLOv11: 'M5 2H2v3m9-3h3v3M2 11v3h3m9-3v3h-3 M6 6h4v4H6z',
+ OCR: 'M5 2H2v3m9-3h3v3M2 11v3h3m9-3v3h-3 M5 6h6M8 6v5',
+ Regression: 'M2 2v12h12 M4 11l3-4 3 1 4-5',
+ 'Thai (Native)': 'M2 4h12v7H8l-3 2v-2H2z M5 7h6',
+ 'English (C1)': 'M2 4h12v7H8l-3 2v-2H2z M5 7h6',
+};
+
+function skillTag(skill) {
+ const logos = skillLogos[skill];
+ const symbol = skillSymbols[skill];
+ let icon = '';
+ if (logos) {
+  icon = logos.map(logo => `<img class="skill-tag-icon" src="/media/skills/${logo}.svg" alt="" width="14" height="14">`).join('');
+ } else if (symbol) {
+  icon = `<svg class="skill-tag-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${symbol}"/></svg>`;
+ }
+ return `<span><span class="skill-tag-mark">${icon}</span><span>${e(skill)}</span></span>`;
+}
+
 export function renderPortfolio(data, document = globalThis.document) {
  const {projects, journey, awards, skills} = data;
  document.title = data.meta.title;
@@ -19,26 +59,66 @@ export function renderPortfolio(data, document = globalThis.document) {
  if(description) description.setAttribute('content',data.meta.description);
  const put = (id, html) => {const el=document.getElementById(id); if(el) el.innerHTML=html;};
  const featured = [
-  ['rice-moisture-ieee', 'I used color from rice photos to estimate moisture and checked the results against oven-dried samples.', '/media/wyiia-presentation.webp'],
-  ['strabismus-platform', 'I worked on the Flutter app for eye-tracking exercises and the portal clinicians use to review progress.', '/media/visionalign-poster.webp'],
+  ['rice-moisture-ieee', 'I used color from rice photos to estimate moisture and checked the results against oven-dried samples.', '/media/moisturemate-logo.webp'],
+  ['strabismus-platform', 'I worked on the Flutter app for eye-tracking exercises and the portal clinicians use to review progress.', '/media/visionalign-logo.webp'],
  ];
- put('hero-root', `<div class="intro home-intro">
-  <h1 data-reveal-static>${e(data.profile.name)}</h1>
-  <p class="home-affiliation" data-reveal-static>I study computer engineering at Chulalongkorn University.</p>
+ put('hero-root', `<div class="intro home-intro" data-intro-reveal>
+  <h1>${e(data.profile.name)}</h1>
+  <p class="home-affiliation" data-reveal-subtitle>I study computer engineering at Chulalongkorn University.</p>
   <p class="intro-copy">I work on computer vision.</p>
-  <div class="intro-links"><a class="button" href="#home-projects">See two projects</a><a href="#journey">Follow the journey</a></div>
  </div>
- <div class="hero-photo hero-portrait"><div class="hero-photo-frame"><img src="/media/kirati-portrait-edited.webp" alt="Portrait of Kirati Pothidang" width="780" height="975" fetchpriority="high"></div></div>
- <div id="home-projects" class="home-projects" aria-labelledby="home-projects-heading">
-  <h2 id="home-projects-heading">Selected projects</h2>
-  <div class="home-project-list">${featured.map(([id, contribution, image]) => {
+ <div class="hero-photo hero-portrait"><div class="portrait-plane"><div class="hero-photo-frame"><div class="portrait-photo"><img src="/media/kirati-portrait-edited.webp" alt="Portrait of Kirati Pothidang" width="780" height="975" fetchpriority="high"></div></div></div></div>
+ <div class="home-details">
+ <div class="home-details-left">
+ <div id="home-projects" class="home-projects" role="region" aria-labelledby="home-projects-heading">
+  <div data-scroll-waveform><h2 id="home-projects-heading">Projects</h2></div>
+  <ul class="home-project-list" role="list">${featured.map(([id, contribution, image]) => {
    const project = projects.find(item => item.id === id);
-   return `<article class="home-project">
+   return `<li class="home-project" data-scroll-waveform>
     <img src="${image}" alt="" loading="lazy" width="88" height="88">
     <h3><a href="${projectUrl(id)}">${e(project.displayName)}</a></h3>
-    <p data-reveal-static>${e(contribution)}</p>
-   </article>`;
-  }).join('')}</div>
+    <p data-reveal-subtitle>${e(contribution)}</p>
+   </li>`;
+  }).join('')}</ul>
+ </div>
+ <div class="home-education" role="region" aria-labelledby="home-education-heading">
+  <div data-scroll-waveform><h2 id="home-education-heading">Education</h2></div>
+  <ul role="list">
+   <li data-scroll-waveform>
+    <img class="education-emblem" src="/media/chulalongkorn-emblem.webp" alt="" width="48" height="48">
+    <div>
+     <h3>Chulalongkorn University</h3>
+     <p data-reveal-subtitle>B.Eng. Computer Engineering &amp; Digital Technology</p>
+     <p>2026–2030</p>
+    </div>
+   </li>
+   <li data-scroll-waveform>
+    <img class="education-emblem" src="/media/pcshs-phetchaburi-emblem.webp" alt="" width="48" height="48">
+    <div>
+     <h3>Princess Chulabhorn Science High School Phetchaburi</h3>
+     <p data-reveal-subtitle>Upper secondary · Science–Mathematics</p>
+     <p>2023–2025 · GPAX 3.99 / 4.00</p>
+    </div>
+   </li>
+   <li data-scroll-waveform>
+    <img class="education-emblem" src="/media/sa-nguan-ying-transparent.webp" alt="" width="48" height="48">
+    <div>
+     <h3>Sa-nguan Ying School</h3>
+     <p data-reveal-subtitle>Lower secondary · Special Science–Mathematics Program</p>
+     <p>2020–2022 · GPAX 3.96 / 4.00</p>
+    </div>
+   </li>
+  </ul>
+ </div>
+ </div>
+ <div class="home-skills" role="region" aria-labelledby="home-skills-heading">
+  <div data-scroll-waveform><h2 id="home-skills-heading">Skills</h2></div>
+  <ul class="home-skills-list" role="list">${skills.map(({ group, items }) => `
+   <li data-scroll-waveform>
+    <h3>${e(group)}</h3>
+    <p class="home-skill-tags" data-reveal-subtitle>${items.map(skillTag).join(' ')}</p>
+   </li>`).join('')}</ul>
+ </div>
  </div>`);
  put('about-root', `<article class="about-profile">
   <div class="about-story" data-intro-reveal>
@@ -49,9 +129,9 @@ export function renderPortfolio(data, document = globalThis.document) {
    <p data-reveal-subtitle="follow-up">I also joined engineering and exchange programs in Japan and the UK. My timeline has the dates, photos, and projects from those years.</p>
    <a class="text-link" href="#journey">Follow the journey</a>
   </div>
-  <figure><img src="/media/project-presentation.webp" alt="A student team presenting their engineering project" width="1500" height="693" loading="lazy"><figcaption>Presenting a project with my team.</figcaption></figure>
+  <figure><img src="/media/about-team-workshop.webp" alt="Students sitting together and discussing ideas at a workshop" width="1261" height="787" loading="lazy"><figcaption>Working through an idea together.</figcaption></figure>
  </article>`);
- put('projects-root', `<div class="section-heading" data-reveal-first data-intro-reveal><div><p class="eyebrow">SELECTED WORK · 2024–2026</p><h2>Things I’ve worked on.</h2></div><p data-reveal-subtitle>From a research question<br>to a working application.</p></div><div class="featured-projects" data-sequence data-follow-heading>${projects.slice(0,2).map((x,i)=>`<article class="project"><a class="project-image image-${i}" href="${projectUrl(x.id)}"><img src="${e(x.media[0].src)}" alt="${e(x.media[0].alt)}" loading="lazy" width="800" height="1000"><span>View project</span></a><div class="project-body"><p class="project-meta">${e(x.category)} · ${e(x.year)}</p>${projectEntry(x)}</div></article>`).join('')}</div><div class="other-projects" data-sequence>${projects.slice(2).map(x=>`<article><p class="project-meta">${e(x.category)} · ${e(x.year)}</p>${projectEntry(x)}</article>`).join('')}</div>`);
+ put('projects-root', `<div class="section-heading" data-reveal-first data-intro-reveal><div><p class="eyebrow">SELECTED WORK · 2024–2026</p><h2>Things I’ve worked on.</h2></div><p data-reveal-subtitle>From a research question<br>to a working application.</p></div><div class="featured-projects" data-sequence data-follow-heading>${projects.slice(0,2).map((x,i)=>`<article class="project"><a class="project-image image-${i}" href="${projectUrl(x.id)}"><img src="${e(x.media[0].src)}" alt="${e(x.media[0].alt)}" loading="lazy" width="800" height="1000"><span>View project</span></a><div class="project-body"><p class="project-meta">${e(x.category)} · ${e(x.year)}</p>${projectEntry(x)}</div></article>`).join('')}</div><div class="other-projects" data-sequence>${projects.slice(2).map(projectSummary).join('')}</div>`);
  put('journey-root', `<div class="journey-layout"><aside><div data-sequence data-intro-reveal><div><p class="eyebrow">THE JOURNEY SO FAR</p><h2>A few chapters<br>along the way.</h2></div><p class="journey-intro" data-reveal-subtitle>School, research, and the places<br>they’ve taken me.</p></div><p class="sticky-year" data-active-year aria-hidden="true">${e(journey[0]?.year)}</p><nav class="year-jumps" aria-label="Jump to a year">${[...new Set(journey.map(chapter => chapter.year))].sort().map(year=>`<a data-jump-year="${e(year)}" href="#chapter-${journey.findIndex(chapter=>chapter.year===year)+1}">${e(year)}</a>`).join('')}</nav></aside><ol class="timeline">${journey.map((x,i)=>`<li id="chapter-${i+1}" class="timeline-item" data-year="${x.year}"><div class="timeline-entry" data-sequence><div class="chapter-heading"><p class="project-meta">${e(x.period)} · ${e(x.category)}</p><h3>${e(x.title)}</h3><p class="organization">${e(x.org)}</p></div><p class="chapter-summary">${e(x.summary)}</p><div class="chapter-resources">${projects.filter(project => project.chapter === i + 1).map(project => `<a class="chapter-project-link" href="${projectUrl(project.id)}">View project: ${e(project.displayName)}</a>`).join("")}${x.media?`<details><summary>Photos &amp; documents</summary><div class="chapter-media" data-sequence>${x.media.map(m=>`<a href="${e(m.href)}" target="_blank" rel="noreferrer"><img src="${e(m.src)}" alt="${e(m.alt)}" loading="lazy"><span>${e(m.caption)}</span></a>`).join('')}</div></details>`:''}</div></div></li>`).join('')}</ol></div>`);
  put('awards-root', `<div class="recognition-heading" data-reveal-first data-intro-reveal><p class="eyebrow">RECOGNITION</p><h2>Some proud moments.</h2></div><div class="recognition-content" data-sequence data-follow-heading><div class="recognition-photo"><img src="/media/taiwan-invention.webp" alt="Student team holding certificates at Taiwan Innotech Expo" width="1200" height="800" loading="lazy"><p>Taiwan Innotech Expo · 2025</p></div><div><ul class="awards-list" data-sequence>${awards.slice(0,3).map(x=>`<li><h3>${e(x.title)}</h3><p>${e(x.org)}</p><div class="project-links">${links(x.links)}</div></li>`).join('')}</ul><details><summary>More awards &amp; competitions</summary><ul class="awards-list" data-sequence>${awards.slice(3).map(x=>`<li><h3>${e(x.title)}</h3><p>${e(x.org)}</p></li>`).join('')}</ul></details></div></div>`);
  put('skills-root', `<div data-reveal-first data-intro-reveal><h2 class="eyebrow">WHAT I WORK WITH</h2></div><div class="skills-grid" data-sequence data-follow-heading>${skills.map(x=>`<div><h3>${e(x.group)}</h3><p>${x.items.map(e).join(' · ')}</p></div>`).join('')}</div>`);

@@ -27,13 +27,23 @@ function measureLines(element) {
   const style = getComputedStyle(element);
   const font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
   const size = parseFloat(style.fontSize);
+  const lineHeight = parseFloat(style.lineHeight) || size * 1.2;
   // An empty inline box reports the actual CSS baseline, including font
   // metrics and line height. Reuse its offset for the following wrapped lines.
   const marker = document.createElement('span');
   marker.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-  element.prepend(marker);
+  let firstText;
+  while (walker.nextNode()) {
+    if (walker.currentNode.textContent.trim()) {
+      firstText = walker.currentNode;
+      break;
+    }
+  }
+  if (!firstText) return lines;
+  firstText.before(marker);
   const firstBaseline = marker.getBoundingClientRect().top - origin.top;
   marker.remove();
+  walker.currentNode = element;
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const segments = segmenter
@@ -48,20 +58,27 @@ function measureLines(element) {
       if (!rect.width || !segment.trim()) continue;
 
       const top = rect.top - origin.top;
+      const center = top + rect.height / 2;
       let line = lines[lines.length - 1];
-      if (!line || Math.abs(line.top - top) > 4) {
-        line = { element, origin, font, size, top, baseline: firstBaseline + top - (lines[0]?.top ?? top), height: rect.height, glyphs: [] };
+      // Thai and Latin runs on the same line can have different font bounds.
+      if (!line || Math.abs(line.center - center) > lineHeight * 0.55) {
+        line = { element, origin, font, size, top, center, height: rect.height, glyphs: [] };
         lines.push(line);
+      } else {
+        const bottom = Math.max(line.top + line.height, top + rect.height);
+        line.top = Math.min(line.top, top);
+        line.height = bottom - line.top;
       }
       line.glyphs.push({ text: segment, left: rect.left - origin.left, right: rect.right - origin.left });
     }
   }
   // Consecutive lines share a boundary so the reveal cannot expose a sliver of the next line.
-  let boundary = 0;
+  let boundary = -size * 0.2;
   for (const [index, line] of lines.entries()) {
     const next = lines[index + 1];
+    line.baseline = firstBaseline + line.center - lines[0].center;
     line.clipTop = boundary;
-    boundary = next ? (line.top + line.height + next.top) / 2 : element.clientHeight;
+    boundary = next ? (line.top + line.height + next.top) / 2 : origin.height + size * 0.2;
     line.clipBottom = boundary;
   }
   return lines;
@@ -93,8 +110,11 @@ function revealClipPath(line, x) {
   const cut = Math.min(width, x);
   const bandStart = line.clipTop;
   const bandEnd = line.clipBottom;
-  return 'polygon(0 0, 100% 0, 100% ' + bandStart + 'px, ' + cut + 'px ' + bandStart + 'px, ' +
-    cut + 'px ' + bandEnd + 'px, 0 ' + bandEnd + 'px)';
+  const bleed = line.size * 0.2;
+  const top = -bleed;
+  const right = width + bleed;
+  return `polygon(${-bleed}px ${top}px, ${right}px ${top}px, ${right}px ${bandStart}px,
+    ${cut}px ${bandStart}px, ${cut}px ${bandEnd}px, ${-bleed}px ${bandEnd}px)`;
 }
 
 function noise(index, frame, seed) {
@@ -532,14 +552,14 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
         for (const element of text) clipPaths.set(element, 'inset(0 100% 0 0)');
       }
       for (const [index, line] of lines.entries()) {
-        const elapsed = character - line.firstCharacter;
-        if (elapsed < 0) break;
         const total = line.glyphs.length;
-        const printed = Math.min(total, Math.floor(elapsed + 1e-6));
+        const typed = character - line.firstCharacter;
+        if (typed < 0) break;
+        const printed = Math.min(total, Math.floor(typed + 1e-6));
         const latestGlyph = line.glyphs[printed - 1];
-        const x = latestGlyph?.right ?? 0;
-        const following = lines[index + 1];
         if (updateText) {
+          const x = latestGlyph?.right ?? 0;
+          const following = lines[index + 1];
           const path = printed === total && following?.element !== line.element
             ? 'none'
             : revealClipPath(line, x);
@@ -550,7 +570,7 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
         if (printed < total) {
           const profile = line.profileIndex;
           ctx.translate(line.x, 0);
-          drawBurst(ctx, line, latestGlyph, elapsed / total, noiseFrame, index, waveProfiles[profile], openingProfiles[profile], textures, scratch);
+          drawBurst(ctx, line, latestGlyph, typed / total, noiseFrame, index, waveProfiles[profile], openingProfiles[profile], textures, scratch);
           ctx.translate(-line.x, 0);
         }
         const cursorAge = frame - line.endFrame;
@@ -696,15 +716,76 @@ export function initBodyReveals() {
   });
 }
 
+function initScrollWaveforms(motion) {
+  if (motion.matches || !('IntersectionObserver' in window)) return;
+  const rows = document.querySelectorAll('[data-scroll-waveform]');
+  if (!rows.length) return;
+  const playing = new Map();
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.classList.contains('is-waveform-pending')) continue;
+      observer.unobserve(target);
+      target.classList.remove('is-waveform-pending');
+      const player = createIntroReveal(target, [...target.querySelectorAll('h2, h3, p')]);
+      if (!player) continue;
+      const finish = () => {
+        cancel();
+        player.destroy();
+        playing.delete(target);
+      };
+      player.render(startFrame);
+      const cancel = playReveal(player, finish, startFrame);
+      playing.set(target, finish);
+    }
+  }, { threshold: 0.2, rootMargin: '0px 0px -24px' });
+
+  for (const row of rows) {
+    row.classList.add('is-waveform-pending');
+    observer.observe(row);
+    row.addEventListener('focusin', () => {
+      observer.unobserve(row);
+      row.classList.remove('is-waveform-pending');
+      playing.get(row)?.();
+    });
+  }
+  const finishPlaying = () => {
+    for (const finish of playing.values()) finish();
+  };
+  window.addEventListener('resize', finishPlaying);
+  document.addEventListener('visibilitychange', finishPlaying);
+  document.querySelector('[data-language]')?.addEventListener('click', finishPlaying, true);
+  motion.addEventListener('change', () => {
+    if (!motion.matches) return;
+    finishPlaying();
+    observer.disconnect();
+    for (const row of rows) row.classList.remove('is-waveform-pending');
+  });
+}
+
 export function initIntroReveal() {
   const intro = document.querySelector('#hero-root .intro, [data-intro-reveal]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  initScrollWaveforms(motion);
   if (!intro || motion.matches || location.hash.startsWith('#chapter-')) return;
   if ('IntersectionObserver' in window && !document.documentElement.hasAttribute('data-body-reveal-startup')) return;
+  if (intro.classList.contains('intro-signal-settled')) return;
+  if (document.hidden) {
+    document.addEventListener('visibilitychange', () => startIntroReveal(intro, motion), { once: true });
+    return;
+  }
+  startIntroReveal(intro, motion);
+}
+
+function startIntroReveal(intro, motion) {
+  if (motion.matches || intro.matches('.intro-signal, .intro-signal-settled')) return;
   const language = document.querySelector('[data-language]');
   let ended = false;
   let player;
   let cancel;
+  let revealWidth;
+  const handleResize = () => {
+    if (intro.clientWidth !== revealWidth) finish();
+  };
   const finish = () => {
     if (ended) return;
     ended = true;
@@ -714,7 +795,7 @@ export function initIntroReveal() {
     intro.classList.add('intro-signal-settled');
     intro.removeEventListener('focusin', interrupt);
     document.removeEventListener('visibilitychange', interrupt);
-    window.removeEventListener('resize', interrupt);
+    window.removeEventListener('resize', handleResize);
     motion.removeEventListener('change', interrupt);
     language?.removeEventListener('click', interrupt, true);
   };
@@ -726,11 +807,13 @@ export function initIntroReveal() {
   motion.addEventListener('change', interrupt);
   language?.addEventListener('click', interrupt, true);
 
-  Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 650))]).then(() => {
+  const fontsReady = Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 650))]);
+  fontsReady.then(() => {
     if (ended) return;
     player = createIntroReveal(intro);
     if (!player) return finish();
-    window.addEventListener('resize', interrupt);
+    revealWidth = intro.clientWidth;
+    window.addEventListener('resize', handleResize);
     cancel = playReveal(player, finish);
   }).catch(interrupt);
 }
