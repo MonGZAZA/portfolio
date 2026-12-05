@@ -1,6 +1,8 @@
 export function initInteractions() {
   const portrait = document.querySelector('#hero-root > .hero-portrait');
-  if (portrait) initPortraitZoom(portrait);
+  if (portrait) initPortraitZoom(portrait, portrait.closest('.hero'));
+  document.querySelectorAll('.rice-image').forEach(image => initPortraitZoom(image, image));
+  initCertificatePreview();
   document.querySelectorAll('[data-project-tabs]').forEach(section => {
     const tablist = section.querySelector('[role="tablist"]');
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];
@@ -46,15 +48,45 @@ export function initInteractions() {
   });
 }
 
-function initPortraitZoom(portrait) {
-  const hero = portrait.closest('.hero');
+function initCertificatePreview() {
+  const dialog = document.querySelector('.rice-certificate-preview');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const body = dialog.querySelector('.rice-preview-body');
+  const original = dialog.querySelector('.rice-preview-original');
+  let trigger;
+
+  document.querySelectorAll('.rice-certificate').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      trigger = link;
+      original.href = link.href;
+      const name = new URL(link.href).pathname.split('/').at(-1);
+      const preview = document.createElement('img');
+      preview.alt = document.getElementById(link.getAttribute('aria-labelledby').split(' ')[0]).textContent.trim();
+      preview.src = name.endsWith('.pdf')
+        ? `/media/rice-events/previews/${name.replace(/\.pdf$/, '.webp')}`
+        : link.href;
+      preview.addEventListener('error', () => preview.remove(), { once: true });
+      body.replaceChildren(preview);
+      dialog.showModal();
+    });
+  });
+  dialog.addEventListener('close', () => {
+    body.replaceChildren();
+    trigger?.focus({ preventScroll: true });
+  });
+}
+
+function initPortraitZoom(portrait, hoverArea) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const reset = () => {
     portrait.classList.remove('is-portrait-near');
     portrait.style.removeProperty('--portrait-tilt-x');
     portrait.style.removeProperty('--portrait-tilt-y');
   };
-  hero.addEventListener('pointermove', event => {
+  hoverArea.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || motion.matches) return;
     const { left, top, width, height } = portrait.getBoundingClientRect();
     const x = (event.clientX - left) / width;
@@ -67,6 +99,6 @@ function initPortraitZoom(portrait) {
     portrait.style.setProperty('--portrait-tilt-y', `${((x - 0.5) * 11.52).toFixed(2)}deg`);
     portrait.classList.add('is-portrait-near');
   }, { passive: true });
-  hero.addEventListener('pointerleave', reset);
+  hoverArea.addEventListener('pointerleave', reset);
   motion.addEventListener('change', reset);
 }

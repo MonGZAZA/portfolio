@@ -503,6 +503,7 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
   }
 
   const endFrame = assignTimeline(lines);
+  const hasActions = intro.querySelector('[data-waveform-actions]');
   const characterAtFrame = frame => {
     const line = lines.find(line => frame < line.endFrame) ?? lines.at(-1);
     return line.firstCharacter + (frame - line.startFrame) / line.framesPerCharacter;
@@ -543,6 +544,9 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
     lastFrame: endFrame + trailingCursorFrames,
     characterAtFrame,
     render(frame, updateText = true, updateWave = true) {
+      if (hasActions && frame >= endFrame && !intro.classList.contains('waveform-actions-ready')) {
+        intro.classList.add('waveform-actions-ready');
+      }
       const character = characterAtFrame(frame);
       const noiseFrame = Math.floor(frame);
       if (updateWave) {
@@ -589,7 +593,7 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
       }
     },
     destroy() {
-      intro.classList.remove('intro-signal');
+      intro.classList.remove('intro-signal', 'waveform-actions-ready');
       intro.style.removeProperty('--intro-actions-delay');
       for (const element of text) {
         element.style.removeProperty('clip-path');
@@ -726,7 +730,7 @@ function initScrollWaveforms(motion) {
       if (!isIntersecting || !target.classList.contains('is-waveform-pending')) continue;
       observer.unobserve(target);
       target.classList.remove('is-waveform-pending');
-      const player = createIntroReveal(target, [...target.querySelectorAll('h2, h3, p')]);
+      const player = createIntroReveal(target, [...target.querySelectorAll('h2, h3, p, [data-waveform-text]')]);
       if (!player) continue;
       const finish = () => {
         cancel();

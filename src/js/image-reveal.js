@@ -172,7 +172,7 @@ function revealImageGroup(group, loadPixels, motion) {
 export function initImageReveals() {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches || !('IntersectionObserver' in window)) return;
-  const images = [...document.querySelectorAll('main img:not(.skill-tag-icon, .education-emblem)')]
+  const images = [...document.querySelectorAll('main img:not(.skill-tag-icon, .education-emblem, .rice-event-logo)')]
     .filter(photo => !photo.closest('[data-image-reveal-group]'));
   const groups = document.querySelectorAll('[data-image-reveal-group]');
   if (!images.length && !groups.length) return;
@@ -242,7 +242,7 @@ export function initImageReveals() {
     frame.classList.remove('is-image-pending');
   };
   for (const photo of images) {
-    let frame = photo.closest('.hero-photo-frame');
+    let frame = photo.closest('.hero-photo-frame, .rice-phone > .image-reveal-frame');
     if (!frame) {
       frame = document.createElement('div');
       frame.className = 'image-reveal-frame';

@@ -201,19 +201,14 @@ html[data-theme="dark"] .case-gallery img { background: transparent; }
   }
 }
 
-/* Keep the header and canvas stable while the next document fades in. */
-@view-transition { navigation: auto; }
-
 [data-preference-blend="language"] { overflow-anchor: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .site-header { view-transition-name: cv-header; }
   ::view-transition { pointer-events: none; }
 
-  ::view-transition-group(root) {
-    animation-duration: 280ms;
-    animation-timing-function: ease-out;
-  }
+  ::view-transition-group(root),
+  ::view-transition-group(cv-header) { animation: none; }
 
   ::view-transition-old(root) {
     animation: none;
@@ -221,7 +216,7 @@ html[data-theme="dark"] .case-gallery img { background: transparent; }
   }
 
   ::view-transition-new(root) {
-    animation: cv-page-in 280ms ease-out both;
+    animation: cv-page-in 200ms ease-out both;
     mix-blend-mode: normal;
   }
 
@@ -230,12 +225,15 @@ html[data-theme="dark"] .case-gallery img { background: transparent; }
     to { opacity: 1; }
   }
 
+  ::view-transition-old(cv-header) { animation: none; opacity: 0; }
+  ::view-transition-new(cv-header) { animation: none; mix-blend-mode: normal; }
+
   .preference-blending .site-header { view-transition-name: none; }
 
   .preference-blending::view-transition-group(root) { animation: none; }
 
   .preference-blending::view-transition-new(root) {
-    mask-image: linear-gradient(to left,
+    mask-image: linear-gradient(to right,
       #000 40%, rgb(0 0 0 / 88%) 44%, rgb(0 0 0 / 50%) 50%,
       rgb(0 0 0 / 12%) 56%, transparent 60%);
     mask-size: 270% 1px;
@@ -244,38 +242,12 @@ html[data-theme="dark"] .case-gallery img { background: transparent; }
   }
 
   @keyframes preference-blend-in {
-    from { mask-position: left top; }
-    to { mask-position: right top; }
+    from { mask-position: right top; }
+    to { mask-position: left top; }
   }
 
   @media (max-width: 650px) {
-    ::view-transition-group(root),
-    ::view-transition-group(cv-header),
-    ::view-transition-old(cv-header),
-    ::view-transition-new(cv-header) { animation: none; }
-    ::view-transition-old(cv-header) { opacity: 0; }
-
-    /* A short dissolve keeps wrapped translations from sliding across the old layout. */
-    [data-preference-blend="language"]::view-transition-old(root) {
-      animation: cv-language-out 240ms ease-out both;
-      mix-blend-mode: plus-lighter;
-    }
-    [data-preference-blend="language"]::view-transition-new(root) {
-      mask-image: none;
-      animation: cv-page-in 240ms ease-out both;
-      mix-blend-mode: plus-lighter;
-    }
-  }
-
-  @media (min-width: 651px) {
-    ::view-transition-group(cv-header) { animation-duration: 280ms; animation-timing-function: ease-out; }
-    ::view-transition-old(cv-header) { animation: none; mix-blend-mode: normal; }
-    ::view-transition-new(cv-header) { animation: cv-page-in 280ms ease-out both; mix-blend-mode: normal; }
-  }
-
-  @keyframes cv-language-out {
-    from { opacity: 1; }
-    to { opacity: 0; }
+    .preference-blending::view-transition-new(root) { animation-duration: 500ms; }
   }
 }
 
