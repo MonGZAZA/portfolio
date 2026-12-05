@@ -1,0 +1,43 @@
+html[data-theme="dark"] { background: #000; color-scheme: dark; }
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .site-header {
+  background: #000;
+  color: #e6edf3;
+}
+
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] #about,
+html[data-theme="dark"] .case-content,
+html[data-theme="dark"] .other-projects,
+html[data-theme="dark"] details,
+html[data-theme="dark"] .timeline-item,
+html[data-theme="dark"] .awards-list li { border-color: #364956; }
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] .footer,
+html[data-theme="dark"] .hero-photo figcaption { color: #b9c8d4; }
+
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .project-meta,
+html[data-theme="dark"] .tags li,
+html[data-theme="dark"] .journey-layout aside .sticky-year { color: #abc7dc; }
+
+html[data-theme="dark"] .work-section,
+html[data-theme="dark"] .recognition-section,
+html[data-theme="dark"] .contact-section { background: #000; }
+
+html[data-theme="dark"] .button { background: #294962; }
+
+html[data-theme="dark"] .project-image,
+html[data-theme="dark"] .case-gallery img,
+html[data-theme="dark"] .chapter-media img,
+html[data-theme="dark"] .hero-photo img { background: #1b1b1b; }
+
+html[data-theme="dark"] .project-image > span,
+html[data-theme="dark"] .skip-link { background: #080808; color: #e6edf3; }
+
+html[data-theme="dark"] .filter-pill { color: #e6edf3; border-color: #577184; }
+html[data-theme="dark"] .filter-pill.is-active { background: #294962; }
+html[data-theme="dark"] .nav-link:hover,
+html[data-theme="dark"] .nav-link.is-active { color: #f4a98c; }

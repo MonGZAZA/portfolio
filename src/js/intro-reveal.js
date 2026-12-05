@@ -1,0 +1,736 @@
+import { waveProfiles } from './intro-wave-profiles.js';
+
+export const referenceFrameCount = 219;
+export const referenceFrameRate = 30;
+export const introPlaybackRate = 0.9;
+const canvasBleed = 20;
+
+export const introCharactersPerSecond = 32;
+const startFrame = 15;
+const framesPerCharacter = referenceFrameRate * introPlaybackRate / introCharactersPerSecond;
+export const introSubtitleCharactersPerSecond = 100;
+const subtitleFramesPerCharacter = referenceFrameRate * introPlaybackRate / introSubtitleCharactersPerSecond;
+const followUpFramesPerCharacter = referenceFrameRate * introPlaybackRate / 130;
+const trailingCursorFrames = 15;
+const textureCache = new Map();
+
+const openingProfiles = waveProfiles.map(profiles => profiles[0][0].map((_, band) =>
+  Math.max(...profiles.slice(0, 4).map(profile => profile[0][band]))
+));
+
+function measureLines(element) {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(document.documentElement.lang) : null;
+  const range = document.createRange();
+  const lines = [];
+  const origin = element.getBoundingClientRect();
+  const style = getComputedStyle(element);
+  const font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+  const size = parseFloat(style.fontSize);
+  // An empty inline box reports the actual CSS baseline, including font
+  // metrics and line height. Reuse its offset for the following wrapped lines.
+  const marker = document.createElement('span');
+  marker.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+  element.prepend(marker);
+  const firstBaseline = marker.getBoundingClientRect().top - origin.top;
+  marker.remove();
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const segments = segmenter
+      ? Array.from(segmenter.segment(node.textContent), ({ segment }) => segment)
+      : Array.from(node.textContent);
+    let offset = 0;
+    for (const segment of segments) {
+      range.setStart(node, offset);
+      offset += segment.length;
+      range.setEnd(node, offset);
+      const rect = range.getBoundingClientRect();
+      if (!rect.width || !segment.trim()) continue;
+
+      const top = rect.top - origin.top;
+      let line = lines[lines.length - 1];
+      if (!line || Math.abs(line.top - top) > 4) {
+        line = { element, origin, font, size, top, baseline: firstBaseline + top - (lines[0]?.top ?? top), height: rect.height, glyphs: [] };
+        lines.push(line);
+      }
+      line.glyphs.push({ text: segment, left: rect.left - origin.left, right: rect.right - origin.left });
+    }
+  }
+  // Consecutive lines share a boundary so the reveal cannot expose a sliver of the next line.
+  let boundary = 0;
+  for (const [index, line] of lines.entries()) {
+    const next = lines[index + 1];
+    line.clipTop = boundary;
+    boundary = next ? (line.top + line.height + next.top) / 2 : element.clientHeight;
+    line.clipBottom = boundary;
+  }
+  return lines;
+}
+
+function assignTimeline(lines) {
+  let character = 0;
+  let frame = startFrame;
+  const body = lines.filter(line => line.element.matches('.intro-copy, [data-reveal-subtitle=""]'));
+  const followUp = lines.filter(line => line.element.matches('[data-reveal-subtitle="follow-up"]'));
+  for (const line of lines) {
+    const isFollowUp = line.element.matches('[data-reveal-subtitle="follow-up"]');
+    const profileLines = isFollowUp ? followUp : body;
+    const bodyIndex = profileLines.indexOf(line);
+    line.firstCharacter = character;
+    line.startFrame = frame;
+    line.framesPerCharacter = isFollowUp ? followUpFramesPerCharacter
+      : bodyIndex >= 0 ? subtitleFramesPerCharacter : framesPerCharacter;
+    character += line.glyphs.length;
+    frame += line.glyphs.length * line.framesPerCharacter;
+    line.endFrame = frame;
+    line.profileIndex = bodyIndex < 0 ? 0 : 1 + Math.round(3 * bodyIndex / Math.max(1, profileLines.length - 1));
+  }
+  return frame;
+}
+
+function revealClipPath(line, x) {
+  const width = line.clipWidth;
+  const cut = Math.min(width, x);
+  const bandStart = line.clipTop;
+  const bandEnd = line.clipBottom;
+  return 'polygon(0 0, 100% 0, 100% ' + bandStart + 'px, ' + cut + 'px ' + bandStart + 'px, ' +
+    cut + 'px ' + bandEnd + 'px, 0 ' + bandEnd + 'px)';
+}
+
+function noise(index, frame, seed) {
+  const value = Math.sin(index * 91.17 + frame * 43.91 + seed * 64.81) * 6217.371;
+  return value - Math.floor(value);
+}
+
+const scrambleAlphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789?&#%+';
+
+function drawScramble(ctx, line, x, frame, seed, power, ink) {
+  const { glyphs, height, font, size, y } = line;
+  const first = glyphs.findIndex(glyph => glyph.right > x + 1 && glyph.text.trim());
+  if (first < 0) return;
+  ctx.font = font;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = ink;
+
+  for (let i = first; i < Math.min(glyphs.length, first + 2); i++) {
+    const glyph = glyphs[i];
+    if (!glyph.text.trim()) continue;
+    const flicker = noise(i, frame, seed);
+    if (i > first && flicker < .55) continue;
+    const variation = Math.floor(noise(i, Math.floor(frame / 2), seed) * scrambleAlphabet.length);
+    let substitute = scrambleAlphabet[variation];
+    if (substitute === glyph.text.toUpperCase()) {
+      substitute = scrambleAlphabet[(variation + 11) % scrambleAlphabet.length];
+    }
+
+    const width = glyph.right - glyph.left;
+    const center = glyph.left + width / 2;
+    const baseline = line.baselineY;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(glyph.left, y - height * .59, width, height * 1.18);
+    ctx.clip();
+    ctx.filter = 'blur(' + Math.max(.85, size * .042) + 'px)';
+    ctx.globalAlpha = (.24 + flicker * .23) * power * (i === first ? 1 : .57);
+    ctx.fillText(substitute, center, baseline, width * .96);
+    ctx.globalAlpha *= .33;
+    ctx.fillText(substitute, center + width * .13, baseline + height * .035, width * .87);
+    ctx.filter = 'blur(' + Math.max(.35, size * .015) + 'px)';
+
+    // Let a couple of torn fragments drift within the same glyph cell.
+    for (let band = 0; band < 3; band++) {
+      const tear = noise(i * 3 + band, frame, seed + 7);
+      if (tear < .16) continue;
+      const sliceY = y - height * .38 + band * height * .25;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(glyph.left, sliceY, width, height * (.07 + tear * .10));
+      ctx.clip();
+      ctx.globalAlpha = (.04 + tear * .20) * power;
+      ctx.fillText(substitute, center + (tear - .5) * width * .42, baseline, width);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+}
+
+function makeWaveTexture(color, stops, softenSides = false) {
+  const texture = document.createElement('canvas');
+  texture.width = softenSides ? 12 : 1;
+  texture.height = 48;
+  const ctx = texture.getContext('2d');
+  const gradient = ctx.createLinearGradient(0, 0, 0, texture.height);
+  for (const [position, alpha] of stops) {
+    gradient.addColorStop(position, 'rgba(' + color + ',' + alpha + ')');
+  }
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, texture.width, texture.height);
+  if (softenSides) {
+    const edge = ctx.createLinearGradient(0, 0, texture.width, 0);
+    edge.addColorStop(0, 'transparent');
+    edge.addColorStop(.30, '#fff');
+    edge.addColorStop(.70, '#fff');
+    edge.addColorStop(1, 'transparent');
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.fillStyle = edge;
+    ctx.fillRect(0, 0, texture.width, texture.height);
+  }
+  return texture;
+}
+
+function makeWaveTextures(dark) {
+  const tint = dark ? '151,155,154' : '65,70,69';
+  const mistOpacity = dark ? .77 : 1;
+  const flatStroke = [[0, 0], [.10, .68], [.27, .86], [.75, .79], [.91, .62], [1, 0]];
+  return {
+    ink: 'rgb(' + tint + ')',
+    fog: makeWaveTexture(tint, [[0, 0], [.48, .76 * mistOpacity], [1, 0]]),
+    bridge: makeWaveTexture(tint, [[0, 0], [.27, .29 * mistOpacity], [.49, .73 * mistOpacity], [.73, .33 * mistOpacity], [1, 0]], true),
+    grain: makeWaveTexture(tint, flatStroke, true),
+    tail: makeWaveTexture(tint, flatStroke, true),
+    fleck: makeWaveTexture(tint, [[0, 0], [.40, .92 * mistOpacity], [.58, .75 * mistOpacity], [1, 0]], true),
+    strand: makeWaveTexture(tint, [[0, 0], [.20, .23], [.43, .78], [.64, .52], [.84, .16], [1, 0]], true),
+    block: makeWaveTexture(tint, flatStroke, true),
+    needle: makeWaveTexture(tint, flatStroke),
+    fineTip: makeWaveTexture(tint, flatStroke, true),
+    heavyTip: makeWaveTexture(tint, flatStroke, true),
+  };
+}
+
+function drawBurst(ctx, line, latestGlyph, progress, frame, seed, profiles, openingProfile, textures, scratch) {
+  const { height, y, width } = line;
+  const x = latestGlyph?.right ?? 0;
+  const overlap = latestGlyph ? Math.min((x - latestGlyph.left) * .59, height * .32, 12) : 0;
+  const waveStart = x - overlap;
+  if (x >= width) return;
+  const opening = (1 - progress) ** 1.2;
+  const attack = Math.min(1, progress / .28);
+  const openingGain = 1 + .23 * (1 - attack) ** 2;
+  const release = Math.max(0, (progress - .06) / .94);
+  const power = (1 - release * release * (3 - 2 * release)) * openingGain;
+  const openingPulse = .80 * (1 - attack * attack * (3 - 2 * attack));
+  ctx.save();
+  ctx.filter = 'none';
+  ctx.beginPath();
+  ctx.rect(waveStart, y - height * 2.23, width - waveStart, height * 5.12);
+  ctx.clip();
+
+  // The envelope is anchored to the line. Within it, clusters change abruptly
+  // in time and thin strokes drift out of focus instead of forming one stripe.
+  // Blend measurements across adjacent frames underneath the faster flicker.
+  const sample = progress * (profiles.length - 1);
+  const sampleIndex = Math.floor(sample);
+  const profile = profiles[sampleIndex];
+  const nextProfile = profiles[Math.min(sampleIndex + 1, profiles.length - 1)];
+  const phase = sample - sampleIndex;
+  const { strength, extent, bias, signal, carrier } = scratch;
+  const bandCount = profile[0].length;
+  strength.length = extent.length = bias.length = signal.length = bandCount;
+  let left = -1;
+  let right = -1;
+  for (let band = 0; band < bandCount; band++) {
+    strength[band] = profile[0][band] + (nextProfile[0][band] - profile[0][band]) * phase;
+    extent[band] = profile[1][band] + (nextProfile[1][band] - profile[1][band]) * phase;
+    bias[band] = profile[2][band] + (nextProfile[2][band] - profile[2][band]) * phase;
+    signal[band] = Math.max(strength[band], openingProfile[band] * openingPulse);
+    if (signal[band] >= 9) {
+      if (left < 0) left = band;
+      right = band;
+    }
+  }
+  // Fill only the spaces inside the active signal and taper its outside edges.
+  for (let band = 0; band < bandCount; band++) {
+    if (left < 0 || band < left - 1 || band > right + 1) {
+      carrier[band] = 0;
+      continue;
+    }
+    const active = band >= left && band <= right;
+    const nearby = Math.max(
+      signal[band] || 0,
+      (signal[band - 1] || 0) * .58,
+      (signal[band + 1] || 0) * .58,
+      (signal[band - 2] || 0) * .34,
+      (signal[band + 2] || 0) * .34
+    );
+    carrier[band] = (active ? Math.max(7, nearby * .49) : nearby * .20) / 100;
+  }
+  const clusters = strength.map((_, cell) => {
+    const cadence = 1 + Math.floor(noise(cell, 0, seed + 12) * 8);
+    const clock = frame + Math.floor(noise(cell, 1, seed + 7) * cadence);
+    const cycle = Math.floor(clock / cadence);
+    const age = (clock % cadence) / cadence;
+    const burst = noise(cell, cycle, seed + 5);
+    const fracture = noise(cell, frame, seed + 23);
+    const packet = noise(cell + Math.floor(cell / 3), cycle, seed + 38);
+    const groupGap = noise(Math.floor(cell / 2), Math.floor(frame / 2), seed + 47);
+    // Share the spacing envelope across neighbouring cells so an entire
+    // pocket can breathe between denser clusters.
+    const spacing = noise(Math.floor((cell + Math.floor(frame / 9)) / 2), Math.floor(frame / 3), seed + 53);
+    const gap = groupGap < .24 && spacing < .62;
+    const dropout = gap || (groupGap < .30 && packet < .70) || (fracture < .17 && burst < .63);
+    return {
+      gap,
+      spacing,
+      gate: burst * (.43 + .57 * (1 - age) ** 2),
+      fracture,
+      dropout,
+      packet,
+      cycle,
+      origin: noise(cell, cycle, seed + 19) - .5,
+      reach: noise(cell, cycle, seed + 13),
+      lean: noise(cell, cycle, seed + 24) - .5,
+    };
+  });
+  const count = Math.ceil(width / .91);
+  const first = Math.max(0, Math.floor(waveStart / width * count) - 2);
+  const frontier = Math.min(Math.floor(x / width * signal.length), signal.length - 1);
+  const frontierEnergy = Math.max(signal[frontier], (signal[frontier + 1] ?? 0) * .82) / 100;
+  for (let i = first; i < count; i++) {
+    const t = i / count;
+    const band = t * strength.length;
+    const cell = Math.min(Math.floor(band), strength.length - 1);
+    const near = Math.min(cell + 1, strength.length - 1);
+    const mix = band - cell;
+    const measured = strength[cell] + (strength[near] - strength[cell]) * mix;
+    const early = openingProfile[cell] + (openingProfile[near] - openingProfile[cell]) * mix;
+    const coveredLetter = t * width < x;
+    const acrossLetter = coveredLetter ? Math.max(0, (t * width - waveStart) / Math.max(overlap, 1)) : 0;
+    const energies = Math.max(measured, early * openingPulse) / 100;
+    const energy = coveredLetter ? Math.max(energies, frontierEnergy) * acrossLetter ** 1.15 * .82 : energies;
+    const spread = (extent[cell] + (extent[near] - extent[cell]) * mix) / 100;
+    const center = (bias[cell] + (bias[near] - bias[cell]) * mix) / 100;
+    const fixed = noise(i, 0, seed);
+    const flicker = noise(i, frame, seed);
+    const { gate, reach, origin, fracture, dropout, gap, spacing, packet, cycle, lean: clusterLean } = clusters[cell];
+    const drift = origin + (clusters[near].origin - origin) * mix;
+    const texture = noise(i, frame - 1, seed + 8);
+    const backgroundSignal = carrier[cell] + (carrier[near] - carrier[cell]) * mix;
+    const bridge = coveredLetter
+      ? Math.max(backgroundSignal, frontierEnergy * .63) * acrossLetter ** 1.3
+      : backgroundSignal;
+    if (bridge > 0 && i % 2 === 0) {
+      const bridgeX = t * width;
+      const bridgeY = y + height * (center * .23 - .025 + drift * .42 + (texture - .5) * (.13 + spread * .31));
+      const thickness = Math.max(2.15, height * (.081 + spread * .42 + fixed * .095));
+      ctx.globalAlpha = Math.min(.24, bridge * (.64 + drift * .20 + fixed * .62 + flicker * .25) * power * (gap ? .14 : .82));
+      ctx.drawImage(textures.bridge, bridgeX - 1.9, bridgeY - thickness, 3.8 + fixed * 2.1, thickness * 2);
+    }
+    if (!coveredLetter && (gap || energy < .045) && (i + cell) % 4 === 0) {
+      // Keep a broken trace in quiet pockets and let it fade at the right edge.
+      const remaining = (1 - t) * width / height;
+      const edgeFade = Math.min(1, remaining * 1.5);
+      const traceHeight = height * (.09 + fixed * .24);
+      const traceY = y + height * (center * .23 + drift * .33 + (texture - .5) * .28);
+      ctx.globalAlpha = (.091 + fixed * .077) * power * edgeFade;
+      ctx.drawImage(textures.needle, t * width, traceY - traceHeight * .5,
+        1.1 + fixed * .55, traceHeight);
+    }
+    if (energy < .024) continue;
+    const hasCore = !dropout && fixed + gate * .65 + flicker * .33 >= .35 + release * .31;
+    // Adjacent peaks share a packet, but its smaller groups flicker independently.
+    const fragment = noise(Math.floor(i / 3), cycle, seed + 32);
+    const ripple = dropout ? .10 : (.32 + fragment * .68) * (.33 + packet * .97);
+    const flare = packet > .75 && fracture > .41;
+
+    const px = t * width + (flicker - .5) * 1.5;
+    const py = y + height * (center * .23 - .036 + drift * .46 + (texture - .5) * (.24 + spread * .72) + (flare ? (fragment - .52) * .29 : 0));
+    const intensity = Math.min(.61, energy * (.34 + gate * .62) * (.48 + flicker * .63) * power * (.48 + .52 * fixed ** 2));
+    const distanceFromCursor = Math.max(0, (t * width - x) / height);
+    const cursorLift = Math.max(0, 1 - distanceFromCursor / 2.4);
+    const tallThreshold = (flare ? .59 : .76) - cursorLift * .23;
+    const tall = fixed > tallThreshold && energy > .13 - cursorLift * .035 && reach > .36;
+    const lift = tall ? height * cursorLift * (.10 + reach * .14) : 0;
+    const length = height * Math.min(tall ? 1.26 : .79,
+      (.055 + spread * (tall ? 4.15 : 2.14)) *
+      (.30 + reach * .89) * (.41 + flicker * .92 + (flare ? fragment * .18 : 0)));
+    const upper = Math.max(height * .11, length * (.22 + texture * .49)) + lift;
+    const lower = Math.max(height * .17, length * (.33 + reach * .69)) + (tall ? height * .13 * texture : 0) + lift;
+    const bar = .37 + fixed * 1.02;
+    const lean = (clusterLean * .68 + (texture - .5) * .52) * (tall ? height * .18 : 4);
+
+    // A soft carrier runs through each packet. Its vertical falloff keeps
+    // neighbouring bars visible as texture even where their centres overlap.
+    if (tall || (!hasCore && !dropout && i % 2 === 0)) {
+      const cloud = Math.max(2.2, (upper + lower) * .38 + height * .085);
+      ctx.globalAlpha = intensity * ripple * (hasCore ? .43 : .26) * (.64 + opening * .36);
+      ctx.drawImage(textures.fog, px - bar * 2.75, py - cloud, bar * 5.5, cloud * 2);
+    }
+    const nearCursor = cursorLift > .38;
+    const clusterStep = nearCursor ? (cursorLift > .72 ? 2 : 3) : (spacing > .60 ? 2 : spacing > .28 ? 4 : 7);
+    if ((!dropout || nearCursor) && (i + Math.floor(cycle + cell * .4)) % clusterStep === 0 && packet > (nearCursor ? .13 : .35)) {
+      const groupX = px + (flicker - .5) * 3;
+      const groupY = py + (fragment - .52) * height * .24;
+      const amplitude = Math.min(.48, intensity * (.56 + packet * .61 + cursorLift * .42));
+      const stackVariation = noise(i, nearCursor ? Math.floor(frame / 2) : cycle, seed + 64);
+      const stackSize = nearCursor
+        ? 3 + Math.floor(stackVariation * 5)
+        : 1 + Math.floor(stackVariation * (energy > .11 ? 5 : 3));
+      const stackScale = stackSize > 5 ? .72 : 1;
+      const firstSide = fracture < .5 ? -1 : 1;
+      let top = groupY - height * .11;
+      let bottom = groupY + height * .11;
+      for (let member = 0; member < stackSize; member++) {
+        const key = member * 4;
+        const length = height * (.10 + noise(i, cycle, seed + 65 + key) * (.28 + Math.min(.20, spread * .42))) * stackScale;
+        const thickness = 1.1 + noise(i, cycle, seed + 66 + key) ** 1.7 * 5.2;
+        const gap = height * (.075 + noise(i, cycle, seed + 67 + key) * .18) * stackScale * (1 - cursorLift * .35);
+        const above = (member % 2 === 1 ? firstSide : -firstSide) < 0;
+        let start = groupY - length * (.35 + texture * .30);
+        if (member === 0) {
+          top = start;
+          bottom = start + length;
+        } else if (above) {
+          start = top - gap - length;
+          top = start;
+        } else {
+          start = bottom + gap;
+          bottom = start + length;
+        }
+        const fringe = member / Math.max(1, stackSize - 1);
+        const prominence = member === 0 ? .78 : 1.65 * (1 - cursorLift * (.20 + fringe * .34));
+        ctx.globalAlpha = Math.min(.62, amplitude * prominence * (.49 + noise(i, cycle, seed + 68 + key) * .51));
+        const streak = thickness > 2.4 ? textures.block : textures.needle;
+        const softFringe = cursorLift > .45 && fringe > .35;
+        ctx.drawImage(softFringe ? textures.strand : streak,
+          groupX - thickness / 2, start, thickness, length);
+      }
+    }
+    if (!hasCore && (dropout || fragment < .46)) continue;
+
+    // Fine vertical detail through the packet gives the signal a focused
+    // carrier, with the softer streaks extending above and below it.
+    const carrierY = y + height * (center * .17 - .05 + drift * .26 + (texture - .5) * .26);
+    const carrierHalf = height * (.072 + fragment * .076 + energy * .036);
+    ctx.fillStyle = textures.ink;
+    ctx.globalAlpha = Math.min(.46, intensity * (hasCore ? .72 + fragment * .41 : .30) + energy * (.013 + fixed * .017));
+    ctx.fillRect(px, carrierY - carrierHalf * .91, .54 + fixed * .55, carrierHalf * (hasCore ? 2 : 1.48));
+    if (!hasCore) continue;
+
+    // Fading ends and a slight lean keep the thin cores from reading like ticks.
+    const top = py - upper;
+    const bottom = py + lower;
+    if (bottom - top < .8) continue;
+    const feather = tall ? bar * (1.62 + fragment * 1.45) : .92 + Math.pow(texture, 1.9) * 2.52;
+    ctx.globalAlpha = intensity * (tall ? 1.24 : .84 + fragment * .15) * ripple;
+    ctx.drawImage(textures.grain, px + lean * .3 - feather / 2, top, feather, bottom - top);
+    if (!tall) continue;
+
+    if ((fracture > .83 || flare) && fixed > .83) {
+      const tearY = py + height * (texture - .48) * .84;
+      ctx.globalAlpha = intensity * .49;
+      ctx.drawImage(textures.fleck, px - bar * 2.6, tearY, bar * (2.9 + fragment * 7), 2.4);
+    }
+
+    if (gate <= .32 && reach <= .76) continue;
+    const bright = reach > .70 + progress * .10 && energy > .19;
+    ctx.globalAlpha = bright ? Math.min(.54, intensity * 1.17 + energy * .12) : intensity * .64;
+    ctx.drawImage(textures.grain, px + lean * .24 - bar * .58,
+      py - upper * .73, bar * 1.8, upper + lower * .53);
+    if (bright && texture > .21) {
+      const reachBelow = bottom + height * (.15 + texture * .28);
+      const tailLength = reachBelow - py;
+      ctx.globalAlpha = Math.min(.36, intensity * .86 + energy * .06);
+      ctx.drawImage(textures.tail, px + lean * .48 - bar,
+        py - upper * .12, bar * (2.75 + texture), tailLength);
+    }
+    if (texture > .62) {
+      const offset = height * (.12 + texture * .29);
+      ctx.globalAlpha = intensity * .27;
+      ctx.drawImage(textures.fleck, px - lean * .55 - bar * .45,
+        py - offset, bar * 1.3, length * .22);
+      ctx.drawImage(textures.fleck, px - bar * 3.6, py - length * .09, bar * 3.1, 2.1);
+    }
+    if (bright || (flare && length > height * .29)) {
+      const tipTop = top - length * (.04 + texture * .12);
+      const tipBottom = bottom + length * (.08 + reach * .15);
+      const heavy = bright && packet > .54 && fragment > .39;
+      const tipWidth = heavy ? 2.12 + fragment * 1.38 : 1.16 + fixed * .62;
+      const tip = heavy ? textures.heavyTip : textures.fineTip;
+      ctx.globalAlpha = heavy
+        ? Math.min(.64, intensity * 1.32 + energy * .13)
+        : Math.min(.43, intensity * .89 + energy * .09);
+      ctx.drawImage(tip, px + lean * .43 - tipWidth * .35, tipTop, tipWidth, tipBottom - tipTop);
+      const tipHeight = tipBottom - tipTop;
+      if (tipHeight > height * .62 && fragment > .38) {
+        // Offset short companion marks so each one has a separate silhouette.
+        const side = texture < .5 ? -1 : 1;
+        const shortWidth = 1.08 + texture * .70;
+        ctx.globalAlpha *= .64;
+        ctx.drawImage(textures.needle, px + side * (tipWidth + 1.1 + fragment * 2),
+          tipTop + tipHeight * .19, shortWidth, tipHeight * (.16 + fixed * .17));
+        ctx.globalAlpha *= .76;
+        ctx.drawImage(textures.block, px - side * (tipWidth + 1.6 + texture * 2),
+          tipTop + tipHeight * .57, shortWidth * 1.9, tipHeight * (.15 + fragment * .19));
+      }
+    }
+  }
+  ctx.filter = 'none';
+  drawScramble(ctx, line, x, frame, seed, 1 - progress ** 1.55, textures.ink);
+  ctx.restore();
+}
+
+export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1, .intro-copy, [data-reveal-subtitle]')]) {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx || !text.length) return;
+  intro.classList.add('intro-signal');
+  const bounds = intro.getBoundingClientRect();
+  const lines = text.flatMap(measureLines);
+  if (!lines.length) {
+    intro.classList.remove('intro-signal');
+    return;
+  }
+
+  const endFrame = assignTimeline(lines);
+  const characterAtFrame = frame => {
+    const line = lines.find(line => frame < line.endFrame) ?? lines.at(-1);
+    return line.firstCharacter + (frame - line.startFrame) / line.framesPerCharacter;
+  };
+  const actionsDelay = endFrame / (referenceFrameRate * introPlaybackRate);
+  intro.style.setProperty('--intro-actions-delay', actionsDelay + 's');
+  const dark = document.documentElement.dataset.theme === 'dark';
+  if (!textureCache.has(dark)) textureCache.set(dark, makeWaveTextures(dark));
+  const textures = textureCache.get(dark);
+  const clipPaths = new Map();
+  const scratch = { strength: [], extent: [], bias: [], signal: [], carrier: [] };
+  let waveTop = -canvasBleed;
+  let waveBottom = bounds.height + canvasBleed;
+  lines.forEach((line) => {
+    line.x = line.origin.left - bounds.left;
+    line.width = line.glyphs[line.glyphs.length - 1].right;
+    line.y = line.origin.top - bounds.top + line.top + line.height * .51;
+    line.baselineY = line.origin.top - bounds.top + line.baseline;
+    line.clipWidth = line.element.clientWidth;
+    waveTop = Math.min(waveTop, Math.floor(line.y - line.height * 2.23));
+    waveBottom = Math.max(waveBottom, Math.ceil(line.y + line.height * 2.89));
+  });
+
+  // The decorative canvas can bleed into the page, but must not extend it.
+  const pageBottom = document.documentElement.scrollHeight - window.scrollY;
+  waveBottom = Math.min(waveBottom, Math.floor(pageBottom - bounds.top));
+
+  canvas.className = 'intro-waveform';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.setProperty('--wave-top', waveTop + 'px');
+  canvas.style.setProperty('--wave-height', (waveBottom - waveTop) + 'px');
+  canvas.width = Math.ceil(bounds.width + canvasBleed * 2);
+  canvas.height = Math.ceil(waveBottom - waveTop);
+  intro.append(canvas);
+  ctx.translate(canvasBleed, -waveTop);
+
+  return {
+    lastFrame: endFrame + trailingCursorFrames,
+    characterAtFrame,
+    render(frame, updateText = true, updateWave = true) {
+      const character = characterAtFrame(frame);
+      const noiseFrame = Math.floor(frame);
+      if (updateWave) {
+        ctx.clearRect(-canvasBleed, waveTop, canvas.width, canvas.height);
+      }
+      if (updateText) {
+        for (const element of text) clipPaths.set(element, 'inset(0 100% 0 0)');
+      }
+      for (const [index, line] of lines.entries()) {
+        const elapsed = character - line.firstCharacter;
+        if (elapsed < 0) break;
+        const total = line.glyphs.length;
+        const printed = Math.min(total, Math.floor(elapsed + 1e-6));
+        const latestGlyph = line.glyphs[printed - 1];
+        const x = latestGlyph?.right ?? 0;
+        const following = lines[index + 1];
+        if (updateText) {
+          const path = printed === total && following?.element !== line.element
+            ? 'none'
+            : revealClipPath(line, x);
+          clipPaths.set(line.element, path);
+        }
+        if (!updateWave) continue;
+
+        if (printed < total) {
+          const profile = line.profileIndex;
+          ctx.translate(line.x, 0);
+          drawBurst(ctx, line, latestGlyph, elapsed / total, noiseFrame, index, waveProfiles[profile], openingProfiles[profile], textures, scratch);
+          ctx.translate(-line.x, 0);
+        }
+        const cursorAge = frame - line.endFrame;
+        if ((cursorAge >= 0 && cursorAge < 5) || (cursorAge >= 10 && cursorAge < 15)) {
+          ctx.fillStyle = dark ? '#edf0ef' : '#253339';
+          ctx.globalAlpha = .90;
+          const width = Math.max(1.5, line.height * .043);
+          const gap = Math.min(11, Math.max(7, line.height * .18 + 2));
+          ctx.fillRect(line.x + line.width + gap, line.y - line.height * .43, width, line.height * .85);
+        }
+      }
+      if (updateText) {
+        for (const [element, path] of clipPaths) {
+          if (element.style.clipPath !== path) element.style.clipPath = path;
+        }
+      }
+    },
+    destroy() {
+      intro.classList.remove('intro-signal');
+      intro.style.removeProperty('--intro-actions-delay');
+      for (const element of text) {
+        element.style.removeProperty('clip-path');
+      }
+      canvas.remove();
+    },
+  };
+}
+
+function playReveal(player, finish, firstFrame = 0) {
+  const start = performance.now();
+  let callback;
+  let previousFrame = -1;
+  let previousCharacter = -1;
+  const tick = (now) => {
+    const frame = firstFrame + (now - start) * referenceFrameRate * introPlaybackRate / 1000;
+    if (frame > player.lastFrame) return finish();
+    const animationFrame = Math.floor(frame);
+    const character = Math.floor(player.characterAtFrame(frame));
+    if (animationFrame !== previousFrame || character !== previousCharacter) {
+      player.render(frame, character !== previousCharacter, animationFrame !== previousFrame);
+      previousFrame = animationFrame;
+      previousCharacter = character;
+    }
+    callback = requestAnimationFrame(tick);
+  };
+  callback = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(callback);
+}
+
+export function initBodyReveals() {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || !('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll(
+    'main p:not(.intro-copy, [data-reveal-subtitle], .eyebrow, .project-meta, .organization, [role="status"], [aria-hidden="true"], .recognition-photo p), #journey .chapter-heading > :is(h3, .project-meta, .organization)'
+  );
+  const active = new Map();
+  const pending = new Set();
+  const firstScreen = new Set();
+  const maxActive = 3;
+  const startPending = () => {
+    if (document.hidden || motion.matches) return;
+    for (const target of pending) {
+      if (active.size >= maxActive) break;
+      pending.delete(target);
+      const { top, bottom } = target.getBoundingClientRect();
+      if (!firstScreen.delete(target) && top < window.innerHeight && bottom > 0) {
+        // Text reached by a fast scroll is already readable.
+        observer.unobserve(target);
+        continue;
+      }
+      const text = document.createElement('span');
+      text.className = 'intro-body-text';
+      if (!target.matches('h3')) {
+        text.dataset.revealSubtitle = target.matches('.chapter-heading > p') ? '' : 'follow-up';
+      }
+      text.append(...target.childNodes);
+      target.append(text);
+      target.classList.add('intro-body-reveal');
+      const player = createIntroReveal(target, [text]);
+      let cancel;
+      const finish = () => {
+        cancel?.();
+        player?.destroy();
+        text.replaceWith(...text.childNodes);
+        target.classList.remove('intro-body-reveal', 'intro-body-queued');
+        active.delete(target);
+        observer.unobserve(target);
+        queueMicrotask(startPending);
+      };
+      if (!player) {
+        finish();
+        continue;
+      }
+      active.set(target, finish);
+      player.render(startFrame);
+      target.classList.remove('intro-body-queued');
+      cancel = playReveal(player, finish, startFrame);
+    }
+  };
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && !active.has(target)) pending.add(target);
+      if (!isIntersecting) {
+        pending.delete(target);
+        if (firstScreen.delete(target)) target.classList.remove('intro-body-queued');
+        active.get(target)?.();
+      }
+    }
+    startPending();
+  }, { root: document, rootMargin: '56px 0px', threshold: 0 });
+
+  const finishActive = () => {
+    for (const target of firstScreen) {
+      pending.delete(target);
+      target.classList.remove('intro-body-queued');
+      observer.unobserve(target);
+    }
+    firstScreen.clear();
+    for (const finish of active.values()) finish();
+  };
+  document.addEventListener('visibilitychange', finishActive);
+  window.addEventListener('resize', finishActive);
+  document.querySelector('[data-language]')?.addEventListener('click', finishActive, true);
+  motion.addEventListener('change', () => {
+    finishActive();
+    if (motion.matches) observer.disconnect();
+  });
+  const root = document.documentElement;
+  Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 650))]).then(() => {
+    if (!motion.matches) {
+      for (const target of targets) {
+        observer.observe(target);
+        const { top, bottom, height } = target.getBoundingClientRect();
+        if (root.hasAttribute('data-body-reveal-startup') && height > 0 && top < window.innerHeight && bottom > 0) {
+          target.classList.add('intro-body-queued');
+          firstScreen.add(target);
+          pending.add(target);
+        }
+      }
+    }
+    root.removeAttribute('data-body-reveal-startup');
+    startPending();
+  });
+}
+
+export function initIntroReveal() {
+  const intro = document.querySelector('#hero-root .intro, [data-intro-reveal]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!intro || motion.matches || location.hash.startsWith('#chapter-')) return;
+  if ('IntersectionObserver' in window && !document.documentElement.hasAttribute('data-body-reveal-startup')) return;
+  const language = document.querySelector('[data-language]');
+  let ended = false;
+  let player;
+  let cancel;
+  const finish = () => {
+    if (ended) return;
+    ended = true;
+    cancel?.();
+    player?.destroy();
+    intro.classList.remove('intro-signal');
+    intro.classList.add('intro-signal-settled');
+    intro.removeEventListener('focusin', interrupt);
+    document.removeEventListener('visibilitychange', interrupt);
+    window.removeEventListener('resize', interrupt);
+    motion.removeEventListener('change', interrupt);
+    language?.removeEventListener('click', interrupt, true);
+  };
+  const interrupt = () => finish();
+
+  intro.classList.add('intro-signal');
+  intro.addEventListener('focusin', interrupt);
+  document.addEventListener('visibilitychange', interrupt);
+  motion.addEventListener('change', interrupt);
+  language?.addEventListener('click', interrupt, true);
+
+  Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 650))]).then(() => {
+    if (ended) return;
+    player = createIntroReveal(intro);
+    if (!player) return finish();
+    window.addEventListener('resize', interrupt);
+    cancel = playReveal(player, finish);
+  }).catch(interrupt);
+}

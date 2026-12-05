@@ -1,0 +1,479 @@
+{
+  "meta": {
+    "title": "Kirati Pothidang — Computer Engineering & Research",
+    "description": "Hi, I’m Kirati. I study computer engineering at Chulalongkorn University. I work on computer vision projects, including an eye-tracking app and a project that uses photos to estimate how much moisture is in rice."
+  },
+  "profile": {
+    "handle": "kirati.dev",
+    "name": "Kirati Pothidang",
+    "role": "Computer Engineering · AI & Computer Vision",
+    "status": "Chulalongkorn Univ. CEDT '30",
+    "location": "Bangkok, Thailand",
+    "headline": "High School Labs to IEEE & Global Stages.",
+    "summary": "Three years at Princess Chulabhorn Science High School Phetchaburi—turning curiosity in computer vision, mobile apps, and math into IEEE-published research, a NECTEC internship, and 7 gold medals.",
+    "email": "pkirati711@gmail.com",
+    "phone": "+66 626626431",
+    "ctaPrimary": {
+      "label": "Start the Timeline",
+      "href": "#journey"
+    },
+    "ctaSecondary": {
+      "label": "Selected Work",
+      "href": "#projects"
+    }
+  },
+  "socials": [
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/kirati-pothidang",
+      "icon": "linkedin"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/MonGZAZA"
+    },
+    {
+      "label": "Email",
+      "href": "mailto:pkirati711@gmail.com",
+      "icon": "mail"
+    }
+  ],
+  "about": {
+    "eyebrow": "01 / OVERVIEW",
+    "title": "2023 — 2026 in Numbers.",
+    "paragraphs": [
+      "What started as high school curiosity in math and coding grew into real-world computer vision systems, international research conferences, and engineering labs across Thailand, Japan, and the UK."
+    ],
+    "highlights": [
+      {
+        "value": "3.99",
+        "label": "High School GPA"
+      },
+      {
+        "value": "7×",
+        "label": "Gold Medals"
+      },
+      {
+        "value": "IEEE",
+        "label": "ISAI-NLP 2025"
+      },
+      {
+        "value": "93%",
+        "label": "NECTEC YOLOv11"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "/media/kmitl-award.webp",
+        "alt": "Students receiving an award on a KMITL event stage",
+        "caption": "Presenting ideas. Building together.",
+        "kind": "photo",
+        "href": "/media/kmitl-award.webp"
+      },
+      {
+        "src": "/media/project-presentation.webp",
+        "alt": "Student team presenting their project to an audience",
+        "caption": "From the lab to the stage.",
+        "kind": "photo",
+        "href": "/media/project-presentation.webp"
+      },
+      {
+        "src": "/media/taiwan-invention.webp",
+        "alt": "Student team holding certificates at the Taiwan Innotech Expo",
+        "caption": "Sharing our work internationally.",
+        "kind": "photo",
+        "href": "/media/taiwan-invention.webp"
+      }
+    ]
+  },
+  "journey": [
+    {
+      "year": "2023",
+      "period": "May 2023",
+      "category": "Origin",
+      "metric": "3.99",
+      "metricLabel": "Final GPA / 4.00",
+      "title": "Princess Chulabhorn Science High School",
+      "org": "PCSHS Phetchaburi, Thailand",
+      "summary": "Entered the residential science high school program—building the foundation in mathematics, programming, and scientific research.",
+      "tags": [
+        "Science High School",
+        "Math & CS"
+      ]
+    },
+    {
+      "year": "2024",
+      "period": "Mar 2024 — Feb 2026",
+      "category": "Research",
+      "metric": "R² 0.84",
+      "metricLabel": "IEEE ISAI-NLP 2025",
+      "title": "Rice Paddy Moisture Prediction Model",
+      "org": "IEEE Publication · Non-Destructive AgriTech AI",
+      "summary": "Predicted rice moisture from image color features against lab oven-drying standards, authored an IEEE ISAI-NLP 2025 paper, and shipped a Flutter app.",
+      "tags": [
+        "Python",
+        "Regression",
+        "Flutter",
+        "IEEE"
+      ],
+      "media": [
+        {
+          "src": "/media/wyiia-presentation.webp",
+          "alt": "MoistureMate research presentation at WYIIA 2025",
+          "caption": "MoistureMate · research presentation",
+          "kind": "photo",
+          "href": "/media/wyiia-presentation.webp"
+        }
+      ]
+    },
+    {
+      "year": "2024",
+      "period": "2024",
+      "category": "International",
+      "metric": "JP",
+      "metricLabel": "Ibaraki · JAMSTEC",
+      "title": "KOSEN Global Camp 2024",
+      "org": "National Institute of Technology, Ibaraki College, Japan",
+      "summary": "Represented PCSHS in Japan for international engineering & sustainability workshops and research facility visits including JAMSTEC.",
+      "tags": [
+        "Japan",
+        "Engineering",
+        "Global Camp"
+      ],
+      "media": [
+        {
+          "src": "/media/kosen-certificate.webp",
+          "alt": "KOSEN Global Camp 2024 completion certificate issued to Kirati Pothidang",
+          "caption": "KOSEN Global Camp 2024 · certificate issued 22 March 2025",
+          "kind": "document",
+          "href": "/media/kosen-certificate.pdf"
+        }
+      ]
+    },
+    {
+      "year": "2024",
+      "period": "Dec 2024 — Jan 2026",
+      "category": "Flagship Build",
+      "metric": "AI + App",
+      "metricLabel": "Flutter · Firebase",
+      "title": "Strabismus Eye-Tracking & Therapy Platform",
+      "org": "Patient Mobile App + Clinician Web Portal",
+      "summary": "Built an AI gaze-estimation Flutter app for strabismus screening and vision therapy, synced with a Firebase clinician monitoring portal.",
+      "tags": [
+        "Flutter",
+        "Computer Vision",
+        "Firebase"
+      ]
+    },
+    {
+      "year": "2025",
+      "period": "Mar — May 2025",
+      "category": "Internship",
+      "metric": "93%",
+      "metricLabel": "YOLOv11 · 0.91 IoU",
+      "title": "Student Research Intern at NECTEC",
+      "org": "NBTC Automated TV Content Classification",
+      "summary": "Evaluated Tesseract/EasyOCR (0.91 IoU), fine-tuned BERT (88.5% acc), benchmarked zero-shot CLIP, and trained YOLOv11 on 500+ frames. Rated Outstanding.",
+      "tags": [
+        "YOLOv11",
+        "BERT",
+        "CLIP",
+        "OCR"
+      ]
+    },
+    {
+      "year": "2025",
+      "period": "2025",
+      "category": "Awards",
+      "metric": "7×",
+      "metricLabel": "Gold Medals",
+      "title": "International & National Competition Streak",
+      "org": "IYSA Indonesia · INNOPA · KMITL · Taiwan Innotech",
+      "summary": "Gold Medals across Indonesia, Thailand, and PCSHS Science Symposium, Winner at KMITL AI Mystery Box Hackathon, and Bronze at Taiwan Innotech Expo.",
+      "tags": [
+        "IYSA Gold",
+        "INNOPA Gold",
+        "KMITL Winner"
+      ]
+    },
+    {
+      "year": "2026",
+      "period": "Jan — Mar 2026",
+      "category": "Graduation",
+      "metric": "2× Gold",
+      "metricLabel": "NRCT I-New Gen",
+      "title": "I-New Gen Award 2026 & High School Graduation",
+      "org": "NRCT Thailand · PCSHS Phetchaburi",
+      "summary": "Closed out high school with 2 Gold Medals at Thailand I-New Gen Award 2026 and graduated from PCSHS Phetchaburi with a 3.99 GPA.",
+      "tags": [
+        "NRCT",
+        "Class of 2026"
+      ],
+      "media": [
+        {
+          "src": "/media/visionalign-gold.webp",
+          "alt": "NRCT gold medal certificate for VisionAlign",
+          "caption": "VisionAlign · Health and Medicine · I-New Gen 2026",
+          "kind": "document",
+          "href": "/media/visionalign-gold.pdf"
+        },
+        {
+          "src": "/media/moisturemate-gold.webp",
+          "alt": "NRCT gold medal certificate for MoistureMate",
+          "caption": "MoistureMate · Agriculture · I-New Gen 2026",
+          "kind": "document",
+          "href": "/media/moisturemate-gold.pdf"
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "period": "Apr — May 2026",
+      "category": "Exchange",
+      "metric": "UK",
+      "metricLabel": "Surrey · Google HQ",
+      "title": "ODOS Summer Camp — University of Surrey",
+      "org": "Surrey Business School · Royal Thai Gov & British Council",
+      "summary": "Fully funded UK exchange studying entrepreneurship and global business, including visits to Google London HQ and an Amazon Fulfillment Center.",
+      "tags": [
+        "United Kingdom",
+        "ODOS 2026",
+        "Google London"
+      ],
+      "media": [
+        {
+          "src": "/media/odos-certificate.webp",
+          "alt": "ODOS Summer Camp completion certificate for the University of Surrey",
+          "caption": "University of Surrey · certificate issued 27 June 2026",
+          "kind": "document",
+          "href": "/media/odos-certificate.pdf"
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "period": "Aug 2026 — 2030",
+      "category": "Next Chapter",
+      "metric": "CEDT",
+      "metricLabel": "Chulalongkorn Univ.",
+      "title": "B.Eng. Computer Engineering & Digital Technology",
+      "org": "Chulalongkorn University, Bangkok",
+      "summary": "Starting the next chapter at Chulalongkorn University—scaling computer vision, multimodal AI, and full-stack engineering.",
+      "tags": [
+        "Chulalongkorn",
+        "Computer Engineering"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "strabismus-platform",
+      "title": "Strabismus Eye-Tracking & Therapy",
+      "year": "2024 — 2026",
+      "category": "Computer Vision · HealthTech",
+      "metric": "Flutter + Web",
+      "description": "AI-assisted strabismus screening and interactive vision therapy mobile app with gaze estimation and a Firebase clinician portal.",
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Computer Vision",
+        "Firebase"
+      ],
+      "media": [
+        {
+          "src": "/media/visionalign-poster.webp",
+          "alt": "VisionAlign project poster showing the mobile application and clinician platform",
+          "caption": "VisionAlign · project poster",
+          "kind": "document",
+          "href": "/media/visionalign-poster.webp"
+        }
+      ],
+      "links": [
+        {
+          "label": "View NRCT gold certificate (PDF)",
+          "href": "/media/visionalign-gold.pdf"
+        }
+      ],
+      "displayName": "VisionAlign",
+      "chapter": 4,
+      "contribution": "I worked on a Flutter app that uses gaze estimation for strabismus screening and exercises, plus a Firebase portal where clinicians can review progress.",
+      "outcome": "VisionAlign received a gold medal in the Health and Medicine category of the 2026 Thailand I-New Gen Award."
+    },
+    {
+      "id": "rice-moisture-ieee",
+      "title": "Rice Moisture Prediction (IEEE)",
+      "year": "2024 — 2026",
+      "category": "Research · AgriTech AI",
+      "metric": "R² = 0.84",
+      "description": "Non-destructive image-based rice paddy moisture estimation validated against oven-drying standards, published at IEEE ISAI-NLP 2025.",
+      "tags": [
+        "Python",
+        "Regression",
+        "Flutter",
+        "IEEE"
+      ],
+      "media": [
+        {
+          "src": "/media/rice-poster.webp",
+          "alt": "MoistureMate project poster showing rice image analysis and the mobile application",
+          "caption": "MoistureMate · project poster",
+          "kind": "document",
+          "href": "/media/rice-poster.webp"
+        }
+      ],
+      "research": {
+        "title": "Inside the paper",
+        "text": "The camera-ready paper reports 296 rice paddy samples, 38 selected color features, and an 85% training / 15% held-out test split. Reported test results: R² = 0.840, RMSE = 2.270, MAE = 1.703, and MAPE = 9.75%.",
+        "note": "These results describe the paper’s regression model under controlled image-capture conditions. They do not establish the accuracy of the mobile app. The paper notes multicollinearity and the need for broader environmental validation."
+      },
+      "links": [
+        {
+          "label": "Read camera-ready paper (PDF)",
+          "href": "/media/rice-paper.pdf"
+        },
+        {
+          "label": "View NRCT gold certificate (PDF)",
+          "href": "/media/moisturemate-gold.pdf"
+        }
+      ],
+      "displayName": "MoistureMate",
+      "chapter": 2,
+      "contribution": "I used color features extracted from rice paddy photos to estimate moisture and compared the results with measurements from oven drying. The research also led to a Flutter app."
+    },
+    {
+      "id": "nectec-tv-ai",
+      "title": "NBTC Broadcast AI Pipeline",
+      "year": "2025",
+      "category": "Multimodal AI · NECTEC",
+      "metric": "93% Precision",
+      "description": "Automated TV content classification combining EasyOCR (0.91 IoU), fine-tuned BERT (88.5%), zero-shot CLIP, and YOLOv11.",
+      "tags": [
+        "YOLOv11",
+        "BERT",
+        "CLIP",
+        "EasyOCR"
+      ],
+      "displayName": "NBTC Broadcast AI Pipeline",
+      "chapter": 5,
+      "contribution": "At NECTEC, I compared OCR and image classification approaches for broadcast frames and trained a YOLOv11 model on more than 500 frames.",
+      "outcome": "EasyOCR reached 0.91 IoU, fine-tuned BERT reached 88.5% accuracy, and YOLOv11 reached 93% precision. These are separate results for different parts of the pipeline."
+    },
+    {
+      "id": "more-innovations",
+      "title": "FlashEXPress & Hackathons",
+      "year": "2024 — 2025",
+      "category": "Rapid Prototyping",
+      "metric": "Top 20 / Winner",
+      "description": "AI-assisted flashcards (FlashEXPress), Samsung Solve for Tomorrow Top 20, KMITL AI Mystery Box Winner, and micro:bit Finalist.",
+      "tags": [
+        "Vite + React",
+        "micro:bit",
+        "Unreal Engine 5"
+      ],
+      "displayName": "FlashEXPress & Hackathons",
+      "chapter": 6,
+      "contribution": "FlashEXPress was an AI-assisted flashcard prototype. My other competition work included the KMITL AI Mystery Box hackathon.",
+      "outcome": "I was on the winning team at the KMITL AI Mystery Box Hackathon. My other competition results included Samsung Solve for Tomorrow Top 20 and a spot in the micro:bit finals.",
+      "extraMedia": [
+        {
+          "src": "/media/kmitl-award.webp",
+          "href": "/media/kmitl-award.webp",
+          "alt": "Students receiving an award on a KMITL event stage",
+          "caption": "KMITL award ceremony"
+        }
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "2× Gold Medals — Thailand I-New Gen Award 2026",
+      "org": "NRCT",
+      "links": [
+        {
+          "label": "VisionAlign certificate",
+          "href": "/media/visionalign-gold.pdf"
+        },
+        {
+          "label": "MoistureMate certificate",
+          "href": "/media/moisturemate-gold.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Gold Medal — World Youth Invention & Innovation Award 2025",
+      "org": "IYSA Indonesia"
+    },
+    {
+      "title": "Gold Medal — Indonesia Inventors Day 2025",
+      "org": "INNOPA Indonesia"
+    },
+    {
+      "title": "Gold Medal — The 5th PCSHS Science Symposium 2025",
+      "org": "PCSHS"
+    },
+    {
+      "title": "Gold Medal — AI Innovation Project Competition",
+      "org": "NSRU"
+    },
+    {
+      "title": "Gold Medal — Science Quiz (71st National Arts & Crafts)",
+      "org": "Thailand"
+    },
+    {
+      "title": "Winner — AI for [Mystery Box] Hackathon",
+      "org": "KMITL"
+    },
+    {
+      "title": "Bronze Medal — Taiwan Innotech Expo 2025",
+      "org": "TAITRA Taiwan"
+    },
+    {
+      "title": "Top 20 Teams — Samsung Solve for Tomorrow 2025",
+      "org": "Samsung"
+    },
+    {
+      "title": "31st / 500+ Teams — Thailand Cyber Top Talent 2025",
+      "org": "NCSA"
+    }
+  ],
+  "skills": [
+    {
+      "group": "AI & Research",
+      "items": [
+        "Computer Vision",
+        "Image Processing",
+        "Machine Learning",
+        "CLIP",
+        "YOLOv11",
+        "OCR",
+        "Regression"
+      ]
+    },
+    {
+      "group": "Engineering",
+      "items": [
+        "Python",
+        "C++",
+        "Dart",
+        "Flutter",
+        "JavaScript",
+        "HTML / CSS",
+        "Swift",
+        "Vite + React",
+        "Firebase"
+      ]
+    },
+    {
+      "group": "Tools & Languages",
+      "items": [
+        "VS Code",
+        "Xcode",
+        "Unreal Engine 5",
+        "Blender",
+        "SPSS",
+        "Thai (Native)",
+        "English (C1)"
+      ]
+    }
+  ]
+}

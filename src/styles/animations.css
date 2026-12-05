@@ -1,0 +1,240 @@
+/* Top scroll-driven reading progress bar */
+.scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #2875c7, #62b3ff);
+  pointer-events: none;
+}
+
+@keyframes scroll-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Apple-style smooth scale + lift + fade reveal */
+@keyframes apple-scrub-reveal {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.985;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes ambient-parallax-a {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-40px, 160px, 0);
+  }
+}
+
+@keyframes ambient-parallax-b {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(50px, -140px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-enhanced [data-reveal]:focus-within {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+
+  /* Staggered hero entrance (0ms -> 80ms -> 160ms -> 240ms) */
+  .hero-stagger > * {
+    animation: hero-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .hero-stagger > *:nth-child(2) { animation-delay: 80ms; }
+  .hero-stagger > *:nth-child(3) { animation-delay: 160ms; }
+  .hero-stagger > *:nth-child(4) { animation-delay: 240ms; }
+  .hero-stagger > *:nth-child(5) { animation-delay: 320ms; }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: scroll-progress-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .ambient-orb--primary {
+      animation: ambient-parallax-a linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .ambient-orb--secondary {
+      animation: ambient-parallax-b linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* Apple-style scroll-scrubbed view() reveal */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .is-enhanced [data-reveal] {
+      animation: apple-scrub-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+  }
+
+  /* IntersectionObserver fallback with SV-style staggered delays */
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .is-enhanced [data-reveal] {
+      opacity: 0;
+      translate: 0 28px;
+      scale: 0.975;
+      transition:
+        opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        translate 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        scale 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .is-enhanced [data-reveal].is-visible {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* The image moves inside a stable frame so the rest of the page stays in flow. */
+@keyframes hero-photo-scroll {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.24) translateY(-3%); }
+}
+
+@keyframes poster-scroll-reveal {
+  from {
+    opacity: 0.25;
+    clip-path: inset(17% 13% 17% 13% round 18px);
+    translate: 0 45px;
+    scale: 0.88;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry 0% entry 100%)) {
+    .project-image img {
+      animation: poster-scroll-reveal linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 90%;
+    }
+
+    .image-1 img {
+      animation-range: entry 14% entry 100%;
+    }
+
+    .project-image:focus-visible img {
+      animation: none;
+    }
+  }
+
+  @supports ((animation-timeline: scroll()) and (animation-range: 0px 420px)) {
+    .hero-photo-frame img {
+      animation: hero-photo-scroll linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 420px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-enhanced [data-reveal-first] {
+    transition: opacity 560ms ease-out, translate 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .is-enhanced [data-sequence] > * {
+    --sequence-step: 0ms;
+    --item-delay: calc(var(--sequence-start, 0ms) + var(--sequence-step, 0ms));
+    transition:
+      opacity 760ms cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay),
+      translate 760ms cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay);
+  }
+
+  [data-follow-heading] { --sequence-start: 150ms; }
+  .is-enhanced [data-sequence] > :nth-child(2) { --sequence-step: 120ms; }
+  .is-enhanced [data-sequence] > :nth-child(3) { --sequence-step: 240ms; }
+
+  .is-enhanced [data-reveal-first]:not(.has-entered, :focus-within),
+  .is-enhanced [data-sequence] > :not(.has-entered, :focus-within) {
+    opacity: 0.12;
+    translate: 0 30px;
+  }
+
+  .is-enhanced [data-reveal-first]:focus-within,
+  .is-enhanced [data-sequence] > :focus-within { transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 850px) and (min-height: 650px) {
+  @supports (animation-timeline: view()) {
+    .case-scene {
+      padding-block-end: 22svh;
+      view-timeline: --case-scene block;
+    }
+
+    .is-enhanced .case-scene .case-figure[data-reveal] {
+      position: sticky;
+      top: 96px;
+      animation: none;
+    }
+
+    .case-scene .case-figure a { overflow: hidden; }
+
+    .case-scene .case-figure img {
+      max-height: 60svh;
+      object-fit: contain;
+      animation: case-photo-drift linear both;
+      animation-timeline: --case-scene;
+      animation-range: entry 5% exit 30%;
+    }
+
+    .case-scene .case-figure:focus-within img { animation: none; }
+  }
+}
+
+@keyframes case-photo-drift {
+  from { opacity: 0.48; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1.055); }
+}
