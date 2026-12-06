@@ -1,23 +1,46 @@
+import { waitForImages } from './media-ready.js';
+
+const panelForTab = tab => document.getElementById(tab.getAttribute('aria-controls'));
+
 export function initInteractions() {
   const portrait = document.querySelector('#hero-root > .hero-portrait');
   if (portrait) initPortraitZoom(portrait, portrait.closest('.hero'));
   document.querySelectorAll('.rice-image').forEach(image => initPortraitZoom(image, image));
-  initCertificatePreview();
   initProjectPageDetails();
   document.querySelectorAll('[data-project-tabs]').forEach(section => {
     const tablist = section.querySelector('[role="tablist"]');
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-    const select = active => {
+    let selection = 0;
+    const select = async active => {
+      const request = ++selection;
+      const panel = panelForTab(active);
+      const images = [...panel.querySelectorAll('img')];
+      if (images.some(image => !image.complete || image.loading === 'lazy')) {
+        section.setAttribute('aria-busy', 'true');
+        await waitForImages(images);
+      }
+      if (request !== selection) return;
       tabs.forEach(tab => {
         const selected = tab === active;
         tab.setAttribute('aria-selected', String(selected));
         tab.tabIndex = selected ? 0 : -1;
-        document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+        panelForTab(tab).hidden = !selected;
       });
+      section.removeAttribute('aria-busy');
     };
 
-    select(tabs[0]);
     tablist.hidden = false;
+    const initialPanel = panelForTab(tabs[0]);
+    if (!section.hidden && 'IntersectionObserver' in window) {
+      initialPanel.setAttribute('data-pending-tab-image', '');
+      const observer = new IntersectionObserver(async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        await waitForImages(initialPanel.querySelectorAll('img'));
+        initialPanel.removeAttribute('data-pending-tab-image');
+      });
+      observer.observe(initialPanel);
+    }
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => select(tab));
       tab.addEventListener('keydown', event => {
@@ -59,39 +82,47 @@ function initRiceEventGallery() {
   const reset = gallery.querySelector('[data-event-gallery-reset]');
   const groups = [...gallery.querySelectorAll('[data-project-tabs]')];
   let current;
-  const select = link => {
+  let selection = 0;
+  const select = async link => {
+    const request = ++selection;
+    const id = `rice-gallery-${link?.dataset.eventGallery || 'all'}`;
+    const group = document.getElementById(id);
+    const tab = group.querySelector(link ? '[role="tab"]' : '[role="tab"][aria-selected="true"]');
+    gallery.setAttribute('aria-busy', 'true');
+    await waitForImages(panelForTab(tab).querySelectorAll('img'));
+    if (request !== selection) return false;
     current?.removeAttribute('aria-current');
     current = link;
     current?.setAttribute('aria-current', 'true');
-    const id = `rice-gallery-${link?.dataset.eventGallery || 'all'}`;
-    for (const group of groups) group.hidden = group.id !== id;
+    for (const panel of groups) panel.hidden = panel !== group;
     for (const label of titles) label.hidden = label.dataset.galleryTitle !== id;
     reset.hidden = !link;
-    if (link) document.getElementById(id).querySelector('[role="tab"]').click();
+    panelForTab(tab).removeAttribute('data-pending-tab-image');
+    if (link) tab.click();
+    gallery.removeAttribute('aria-busy');
+    return true;
   };
   for (const link of section.querySelectorAll('[data-event-gallery]')) {
-    link.addEventListener('click', event => {
+    link.addEventListener('click', async event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      select(link);
+      if (!await select(link)) return;
       if (matchMedia('(max-width: 760px)').matches) {
         title.focus({ preventScroll: true });
         title.scrollIntoView({ block: 'start' });
       }
     });
   }
-  reset.addEventListener('click', () => {
+  reset.addEventListener('click', async () => {
     const previous = current;
-    select();
-    previous?.focus();
+    if (await select()) previous?.focus();
   });
 }
 
 function initProjectPageDetails() {
   const study = document.querySelector('.rice-study, .vision-study');
   if (!study) return;
-  const flip = study.querySelector('.rice-brochure-flip');
-  if (flip) {
+  for (const flip of study.querySelectorAll('.rice-brochure-flip')) {
     const faces = flip.querySelectorAll('.rice-brochure-face');
     const labels = flip.querySelectorAll('.rice-brochure-action > span');
     flip.addEventListener('click', () => {
@@ -116,38 +147,6 @@ function initProjectPageDetails() {
     rule.classList.add('rice-rule-pending');
     observer.observe(rule);
   }
-}
-
-function initCertificatePreview() {
-  const dialog = document.querySelector('.rice-certificate-preview');
-  if (!dialog || typeof dialog.showModal !== 'function') return;
-  const body = dialog.querySelector('.rice-preview-body');
-  const original = dialog.querySelector('.rice-preview-original');
-  let trigger;
-
-  document.querySelectorAll('.rice-certificate').forEach(link => {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      trigger = link;
-      original.href = link.href;
-      const name = new URL(link.href).pathname.split('/').at(-1);
-      const preview = document.createElement('img');
-      preview.alt = document.getElementById(link.getAttribute('aria-labelledby').split(' ')[0]).textContent.trim();
-      preview.src = link.dataset.certificatePreview || (name.endsWith('.pdf')
-        ? `/media/rice-events/previews/${name.replace(/\.pdf$/, '.webp')}`
-        : link.href);
-      preview.addEventListener('load', () => preview.classList.add('rice-preview-loaded'), { once: true });
-      preview.addEventListener('error', () => preview.remove(), { once: true });
-      body.replaceChildren(preview);
-      dialog.showModal();
-    });
-  });
-  dialog.addEventListener('close', () => {
-    body.replaceChildren();
-    trigger?.focus({ preventScroll: true });
-  });
 }
 
 function initPortraitZoom(portrait, hoverArea) {

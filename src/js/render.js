@@ -43,6 +43,61 @@ export function skillTag(skill) {
  return `<span><span class="skill-tag-mark">${icon}</span><span>${e(skill)}</span></span>`;
 }
 
+function journeyMarkup(journey, projects, events) {
+ const entries = journey.flatMap((chapter, index) => {
+  const number = index + 1;
+  const dated = events.filter(event => event.after === number)
+   .map((event, offset) => ({ ...event, anchor: event.id || `competition-${number}-${offset + 1}` }));
+  return [...(chapter.timelineHidden ? [] : [{ ...chapter, number, anchor: `chapter-${number}` }]), ...dated];
+ });
+ const years = [...new Set(entries.map(chapter => chapter.year))];
+ return `<div class="journey-introduction" data-intro-reveal>
+   <h2>Journey</h2>
+   <p data-reveal-subtitle>School, research, and the projects that took me from Phetchaburi to Chulalongkorn.</p>
+  </div>
+  <div class="journey-layout">
+   <aside class="journey-index">
+    <nav class="year-jumps" aria-label="Jump to a year">
+     ${years.map(year => `<a data-jump-year="${e(year)}" href="#${e(entries.find(chapter => chapter.year === year).anchor)}">${e(year)}</a>`).join('')}
+    </nav>
+    <p class="sticky-year" data-active-year aria-hidden="true">${e(years[0])}</p>
+   </aside>
+   <ol class="timeline">${entries.map((chapter, index) => {
+    const { number, anchor } = chapter;
+    const firstInYear = chapter.year !== entries[index - 1]?.year;
+    const projectLinks = number ? projects.filter(project => project.chapter === number) : [];
+    return `<li id="${e(anchor)}" class="timeline-item${firstInYear ? ' journey-year-start' : ''}" data-year="${e(chapter.year)}">
+     ${firstInYear ? `<p class="journey-year-marker" aria-hidden="true">${e(chapter.year)}</p>` : ''}
+     <article class="timeline-entry${chapter.photos?.length ? ' journey-with-photos' : ''}${!number ? ' journey-competition' : ''}" data-scroll-waveform data-reveal-speed="fast" aria-labelledby="${e(anchor)}-title">
+      <div class="journey-entry-copy">
+      <div class="chapter-heading">
+       <p class="project-meta" data-reveal-subtitle="follow-up">${e(chapter.period)} · ${e(chapter.category)}</p>
+       <h3 id="${e(anchor)}-title">${e(chapter.title)}</h3>
+       ${chapter.org ? `<p class="organization" data-reveal-subtitle="follow-up">${e(chapter.org)}</p>` : ''}
+      </div>
+      <p class="chapter-summary" data-reveal-subtitle="follow-up">${e(chapter.summary)}</p>
+      ${chapter.detail ? `<p class="chapter-detail" data-reveal-subtitle="follow-up">${e(chapter.detail)}</p>` : ''}
+      ${projectLinks.length || chapter.media?.length ? `<div class="chapter-resources">
+       ${projectLinks.map(project => `<a class="chapter-project-link" href="${projectUrl(project.id)}"><span data-waveform-text>View project: ${e(project.displayName)}</span><span class="chapter-link-arrow" aria-hidden="true">→</span></a>`).join('')}
+       ${chapter.media?.length ? `<details>
+        <summary><span data-waveform-text>Photos &amp; documents</span></summary>
+        <div class="chapter-media" data-sequence>${chapter.media.map(item => `<a href="${e(item.href)}" target="_blank" rel="noreferrer">
+         <img src="${e(item.src)}" alt="${e(item.alt)}" loading="lazy" decoding="async">
+         <span data-scroll-waveform><span data-waveform-text>${e(item.caption)}</span></span>
+        </a>`).join('')}</div>
+       </details>` : ''}
+      </div>` : ''}
+      </div>
+      ${chapter.photos?.length ? `<div class="journey-entry-photos">${chapter.photos.map(photo => `<figure${photo.emblem ? ' class="journey-emblem"' : ''}>
+       <img src="${e(photo.src)}" alt="${e(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async">
+       <figcaption>${e(photo.caption)}</figcaption>
+      </figure>`).join('')}</div>` : ''}
+     </article>
+    </li>`;
+   }).join('')}</ol>
+  </div>`;
+}
+
 export function renderPortfolio(data, document = globalThis.document) {
  const {projects, journey, awards, skills} = data;
  document.title = data.meta.title;
@@ -56,7 +111,13 @@ export function renderPortfolio(data, document = globalThis.document) {
  put('hero-root', `<div class="intro home-intro" data-intro-reveal>
   <h1>${e(data.profile.name)}</h1>
   <p class="home-affiliation" data-reveal-subtitle>I study computer engineering at Chulalongkorn University.</p>
-  <p class="intro-copy">I work on computer vision.</p>
+  <p class="intro-copy">I like building things to solve everyday problems.</p>
+  <section class="home-experience" data-waveform-rule aria-labelledby="home-experience-heading">
+    <h2 id="home-experience-heading" data-reveal-subtitle="follow-up">Experience</h2>
+    <p class="home-experience-role" data-reveal-subtitle="follow-up">Student Research Intern at NECTEC</p>
+    <p data-reveal-subtitle="follow-up">Mar — May 2025</p>
+    <p data-reveal-subtitle="follow-up">I tested ways to detect on-screen text and classify TV programs from broadcast frames.</p>
+  </section>
  </div>
  <div class="hero-photo hero-portrait"><div class="portrait-plane"><div class="hero-photo-frame"><div class="portrait-photo"><img src="/media/kirati-portrait-edited.webp" alt="Portrait of Kirati Pothidang" width="780" height="975" fetchpriority="high"></div></div></div></div>
  <div class="home-details">
@@ -122,8 +183,20 @@ export function renderPortfolio(data, document = globalThis.document) {
   </div>
   <figure><img src="/media/about-team-workshop.webp" alt="Students sitting together and discussing ideas at a workshop" width="1261" height="787" loading="lazy"><figcaption>Working through an idea together.</figcaption></figure>
  </article>`);
- put('projects-root', `<div class="section-heading" data-reveal-first data-intro-reveal><h2>Projects</h2><p data-reveal-subtitle>Computer vision research and the apps I built from it.</p></div><div class="featured-projects" data-sequence data-follow-heading>${projects.slice(0,2).map((x,i)=>`<article class="project"><a class="project-image image-${i}" href="${projectUrl(x.id)}"><img src="${e(x.media[0].src)}" alt="${e(x.media[0].alt)}" loading="lazy" width="800" height="1000"><span>View project</span></a><div class="project-body"><p class="project-meta">${e(x.category)} · ${e(x.year)}</p>${projectEntry(x)}</div></article>`).join('')}</div>`);
- put('journey-root', `<div class="journey-layout"><aside><div data-sequence data-intro-reveal><div><p class="eyebrow">THE JOURNEY SO FAR</p><h2>A few chapters<br>along the way.</h2></div><p class="journey-intro" data-reveal-subtitle>School, research, and the places<br>they’ve taken me.</p></div><p class="sticky-year" data-active-year aria-hidden="true">${e(journey[0]?.year)}</p><nav class="year-jumps" aria-label="Jump to a year">${[...new Set(journey.map(chapter => chapter.year))].sort().map(year=>`<a data-jump-year="${e(year)}" href="#chapter-${journey.findIndex(chapter=>chapter.year===year)+1}">${e(year)}</a>`).join('')}</nav></aside><ol class="timeline">${journey.map((x,i)=>`<li id="chapter-${i+1}" class="timeline-item" data-year="${x.year}"><div class="timeline-entry" data-sequence><div class="chapter-heading"><p class="project-meta">${e(x.period)} · ${e(x.category)}</p><h3>${e(x.title)}</h3><p class="organization">${e(x.org)}</p></div><p class="chapter-summary">${e(x.summary)}</p><div class="chapter-resources">${projects.filter(project => project.chapter === i + 1).map(project => `<a class="chapter-project-link" href="${projectUrl(project.id)}">View project: ${e(project.displayName)}</a>`).join("")}${x.media?`<details><summary>Photos &amp; documents</summary><div class="chapter-media" data-sequence>${x.media.map(m=>`<a href="${e(m.href)}" target="_blank" rel="noreferrer"><img src="${e(m.src)}" alt="${e(m.alt)}" loading="lazy"><span>${e(m.caption)}</span></a>`).join('')}</div></details>`:''}</div></div></li>`).join('')}</ol></div>`);
+ put('projects-root', `<div class="section-heading" data-reveal-first data-intro-reveal><h2>Projects</h2><p data-reveal-subtitle>Research, apps, and prototypes.</p></div><div class="featured-projects" data-sequence data-follow-heading>${projects.slice(0,2).map((x,i)=>`<article class="project"><a class="project-image image-${i}" href="${projectUrl(x.id)}"><img src="${e(x.media[0].src)}" alt="${e(x.media[0].alt)}" loading="lazy" width="800" height="1000"><span>View project</span></a><div class="project-body"><p class="project-meta">${e(x.category)} · ${e(x.year)}</p>${projectEntry(x)}</div></article>`).join('')}</div>
+  <section class="other-projects" aria-labelledby="other-projects-heading">
+    <div data-scroll-waveform><h2 id="other-projects-heading">More projects</h2></div>
+    ${projects.filter(project => project.showOnWork).map(project => `<article data-scroll-waveform>
+      <img class="work-project-thumbnail" src="${e(project.media[0].src)}" alt="${e(project.media[0].alt)}" width="160" height="100" loading="lazy" decoding="async">
+      <div class="work-project-summary">
+        <h3>${e(project.displayName || project.title)}</h3>
+        <p data-reveal-subtitle="follow-up">${e(project.description)}</p>
+        ${project.recognition ? `<p class="work-project-recognition" data-reveal-subtitle="follow-up">${e(project.recognition)}</p>` : ''}
+        ${project.links?.length ? `<div class="work-project-links" data-waveform-actions>${links(project.links)}</div>` : ''}
+      </div>
+    </article>`).join('')}
+  </section>`);
+ put('journey-root', journeyMarkup(journey, projects, data.journeyEvents || []));
  put('awards-root', `<div class="recognition-heading" data-reveal-first data-intro-reveal><p class="eyebrow">RECOGNITION</p><h2>Some proud moments.</h2></div><div class="recognition-content" data-sequence data-follow-heading><div class="recognition-photo"><img src="/media/taiwan-invention.webp" alt="Student team holding certificates at Taiwan Innotech Expo" width="1200" height="800" loading="lazy"><p>Taiwan Innotech Expo · 2025</p></div><div><ul class="awards-list" data-sequence>${awards.slice(0,3).map(x=>`<li><h3>${e(x.title)}</h3><p>${e(x.org)}</p><div class="project-links">${links(x.links)}</div></li>`).join('')}</ul><details><summary>More awards &amp; competitions</summary><ul class="awards-list" data-sequence>${awards.slice(3).map(x=>`<li><h3>${e(x.title)}</h3><p>${e(x.org)}</p></li>`).join('')}</ul></details></div></div>`);
  put('skills-root', `<div data-reveal-first data-intro-reveal><h2 class="eyebrow">WHAT I WORK WITH</h2></div><div class="skills-grid" data-sequence data-follow-heading>${skills.map(x=>`<div><h3>${e(x.group)}</h3><p>${x.items.map(e).join(' · ')}</p></div>`).join('')}</div>`);
  put('footer-root', `<span>© ${new Date().getFullYear()} Kirati Pothidang</span>`);

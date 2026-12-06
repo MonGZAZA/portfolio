@@ -20,10 +20,22 @@ export function legacySectionUrl(hash) {
 export function renderSectionPage(html, section, siteTitle) {
   return html
     .replace(/(<main id="main">)([\s\S]*?)(<\/main>)/, (_, start, content, end) => {
-      const keep = new RegExp(`<section id="${section.id}"[^>]*>[\\s\\S]*?<\\/section>`).exec(content);
-      if (!keep) throw new Error('Missing section ' + section.id);
-      if (section.id === 'top') return start + keep[0] + end;
-      const markup = keep[0].replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, (_, attributes, text) => {
+      const opening = `<section id="${section.id}"`;
+      let depth = 0;
+      let sectionStart;
+      let selected;
+      for (const tag of content.matchAll(/<section\b[^>]*>|<\/section>/g)) {
+        if (tag[0] !== '</section>') {
+          if (depth === 0 && tag[0].startsWith(opening)) sectionStart = tag.index;
+          depth++;
+        } else if (--depth === 0 && sectionStart !== undefined) {
+          selected = content.slice(sectionStart, tag.index + tag[0].length);
+          break;
+        }
+      }
+      if (!selected) throw new Error('Missing section ' + section.id);
+      if (section.id === 'top') return start + selected + end;
+      const markup = selected.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, (_, attributes, text) => {
         const classes = attributes.includes('class=')
           ? attributes.replace('class="', 'class="section-page-title ')
           : attributes + ' class="section-page-title"';
@@ -37,7 +49,7 @@ export function renderSectionPage(html, section, siteTitle) {
 export function connectSectionLinks(html, currentSection, current = 'page') {
   return html
     .replace(/href="\/?#([^"]+)"/g, (link, id) => {
-      if (currentSection?.id === 'journey' && /^chapter-\d+$/.test(id)) return link;
+      if (currentSection?.id === 'journey' && /^(?:chapter-\d+|competition-|ysc-2025)/.test(id)) return link;
       const path = legacySectionUrl('#' + id);
       return path ? 'href="' + path + '"' : link;
     })

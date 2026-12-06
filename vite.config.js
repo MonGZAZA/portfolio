@@ -56,7 +56,7 @@ export default defineConfig({
     writeBundle(options) {
       const data = readData();
       const html = readFileSync(resolve(options.dir, 'index.html'), 'utf8');
-      const routes = [...sections.map(section => section.path), ...data.projects.map(project => `/projects/${project.id}/`)];
+      const routes = [...sections.map(section => section.path), ...data.projects.filter(project => project.standalone !== false).map(project => `/projects/${project.id}/`)];
       for (const route of routes) {
         const directory = resolve(options.dir, route.slice(1));
         mkdirSync(directory, { recursive: true });

@@ -9,6 +9,7 @@ import { createLanguageUpdater } from './js/thai.js';
 import { initBodyReveals, initIntroReveal } from './js/intro-reveal.js';
 import { initImageReveals } from './js/image-reveal.js';
 import { initHomeCloud } from './js/home-cloud.js';
+import { firstScreenImages, waitForImages } from './js/media-ready.js';
 
 const root = document.documentElement;
 const preferences = {
@@ -133,7 +134,7 @@ systemTheme.addEventListener('change', reflectTheme);
 // Preserve links shared before each section had its own page.
 const legacyProject = portfolioData.projects.find(project => location.hash === '#project-' + project.id);
 const oldSection = url.pathname === '/' && location.hash !== '#top' && legacySectionUrl(location.hash);
-const legacyPath = legacyProject ? projectUrl(legacyProject.id) : oldSection;
+const legacyPath = legacyProject ? (legacyProject.standalone === false ? '/work/#other-projects-heading' : projectUrl(legacyProject.id)) : oldSection;
 if (legacyPath) {
   const destination = new URL(legacyPath, url);
   destination.search = url.search;
@@ -152,7 +153,16 @@ if (root.lang === 'en') {
 } else {
   document.fonts.load('650 1rem "Roboto Condensed"', 'Kirati Projects').catch(() => {});
 }
-initIntroReveal();
-initImageReveals();
-initBodyReveals();
 initHomeCloud();
+
+async function startPageReveals() {
+  initIntroReveal();
+  const media = firstScreenImages(document.querySelector('main'));
+  // Give cached images a brief head start while keeping navigation responsive.
+  if (media.length) await waitForImages(media, 350);
+  initImageReveals();
+  initBodyReveals();
+  root.removeAttribute('data-media-startup');
+}
+
+startPageReveals();

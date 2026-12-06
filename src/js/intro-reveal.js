@@ -102,6 +102,7 @@ function assignTimeline(lines) {
     } else {
       line.framesPerCharacter = bodyIndex >= 0 ? subtitleFramesPerCharacter : framesPerCharacter;
     }
+    if (line.element.dataset.revealSpeed === 'slow') line.framesPerCharacter *= 1.4;
     character += line.glyphs.length;
     frame += line.glyphs.length * line.framesPerCharacter;
     line.endFrame = frame;
@@ -636,7 +637,7 @@ export function initBodyReveals() {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches || !('IntersectionObserver' in window)) return;
   const targets = document.querySelectorAll(
-    'main p:not(.intro-copy, [data-reveal-subtitle], .eyebrow, .project-meta, .organization, [role="status"], [aria-hidden="true"], .recognition-photo p, [data-reveal-static], [data-reveal-static] p), #journey .chapter-heading > :is(h3, .project-meta, .organization)'
+    'main p:not(.intro-copy, [data-reveal-subtitle], .eyebrow, .project-meta, .organization, [role="status"], [aria-hidden="true"], .recognition-photo p, [data-scroll-waveform] *, [data-reveal-static], [data-reveal-static] p)'
   );
   const active = new Map();
   const pending = new Set();
@@ -740,7 +741,9 @@ function initScrollWaveforms(motion) {
       else visible.delete(target);
       if (!isIntersecting || !target.classList.contains('is-waveform-pending')) continue;
       target.classList.remove('is-waveform-pending');
-      const player = createIntroReveal(target, [...target.querySelectorAll(':is(h2, h3, p, [data-waveform-text]):not([data-reveal-static] *)')]);
+      const text = [...target.querySelectorAll(':is(h2, h3, p, [data-waveform-text]):not([data-reveal-static] *)')]
+        .filter(element => element.closest('[data-scroll-waveform]') === target);
+      const player = createIntroReveal(target, text);
       if (!player) {
         observer.unobserve(target);
         visible.delete(target);
@@ -787,7 +790,6 @@ export function initIntroReveal() {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   initScrollWaveforms(motion);
   if (!intro || motion.matches || location.hash.startsWith('#chapter-')) return;
-  if ('IntersectionObserver' in window && !document.documentElement.hasAttribute('data-body-reveal-startup')) return;
   if (intro.classList.contains('intro-signal-settled')) return;
   if (document.hidden) {
     document.addEventListener('visibilitychange', () => startIntroReveal(intro, motion), { once: true });

@@ -90,15 +90,25 @@
     {
       "year": "2023",
       "period": "May 2023",
-      "category": "Origin",
+      "category": "School",
       "metric": "3.99",
       "metricLabel": "Final GPA / 4.00",
-      "title": "Princess Chulabhorn Science High School",
-      "org": "PCSHS Phetchaburi, Thailand",
-      "summary": "Entered the residential science high school program—building the foundation in mathematics, programming, and scientific research.",
+      "title": "Starting at PCSHS Phetchaburi",
+      "org": "Princess Chulabhorn Science High School Phetchaburi",
+      "summary": "I entered the residential science program in May 2023. Studying mathematics and programming there gave me the foundation to start doing research projects of my own.",
       "tags": [
         "Science High School",
         "Math & CS"
+      ],
+      "photos": [
+        {
+          "src": "/media/pcshs-phetchaburi-emblem.webp",
+          "caption": "PCSHS Phetchaburi emblem",
+          "alt": "Emblem of Princess Chulabhorn Science High School Phetchaburi",
+          "width": 158,
+          "height": 240,
+          "emblem": true
+        }
       ]
     },
     {
@@ -107,9 +117,9 @@
       "category": "Research",
       "metric": "R² 0.84",
       "metricLabel": "IEEE ISAI-NLP 2025",
-      "title": "Rice Paddy Moisture Prediction Model",
-      "org": "IEEE Publication · Non-Destructive AgriTech AI",
-      "summary": "Predicted rice moisture from image color features against lab oven-drying standards, authored an IEEE ISAI-NLP 2025 paper, and shipped a Flutter app.",
+      "title": "MoistureMate",
+      "org": "Rice-moisture research and Flutter app",
+      "summary": "I tested whether the color of rice paddy in a photo could predict moisture measured by oven drying. That work became an iSAI-NLP 2025 paper and a Flutter app that uses image segmentation to isolate the rice.",
       "tags": [
         "Python",
         "Regression",
@@ -124,17 +134,27 @@
           "kind": "photo",
           "href": "/media/wyiia-presentation.webp"
         }
-      ]
+      ],
+      "photos": [
+        {
+          "src": "/media/rice-sample-096.webp",
+          "caption": "Rice paddy sample",
+          "alt": "A sample image of rice paddy used in the moisture project",
+          "width": 435,
+          "height": 365
+        }
+      ],
+      "detail": "The key comparison was between features measured from a photo and the moisture measured in the lab. I used the oven-dried samples as the reference for checking what the model got right."
     },
     {
       "year": "2024",
       "period": "2024",
-      "category": "International",
+      "category": "Engineering camp",
       "metric": "JP",
       "metricLabel": "Ibaraki · JAMSTEC",
-      "title": "KOSEN Global Camp 2024",
+      "title": "KOSEN Global Camp",
       "org": "National Institute of Technology, Ibaraki College, Japan",
-      "summary": "Represented PCSHS in Japan for international engineering & sustainability workshops and research facility visits including JAMSTEC.",
+      "summary": "I represented my school at engineering and sustainability workshops in Ibaraki and visited the Japan Agency for Marine-Earth Science and Technology (JAMSTEC).",
       "tags": [
         "Japan",
         "Engineering",
@@ -148,65 +168,561 @@
           "kind": "document",
           "href": "/media/kosen-certificate.pdf"
         }
-      ]
+      ],
+      "photos": [
+        {
+          "src": "/media/journey-kosen-group.webp",
+          "caption": "KOSEN Global Camp group photo",
+          "alt": "Participants and staff at KOSEN Global Camp",
+          "width": 1200,
+          "height": 606
+        },
+        {
+          "src": "/media/journey-kosen-workshop.webp",
+          "caption": "KOSEN workshop",
+          "alt": "Students collaborating at a workshop table",
+          "width": 1200,
+          "height": 945
+        }
+      ],
+      "detail": "The camp gave me a chance to work through engineering activities with students from other countries. The visit to JAMSTEC also showed me what research looked like outside a school lab."
     },
     {
       "year": "2024",
       "period": "Dec 2024 — Jan 2026",
-      "category": "Flagship Build",
+      "category": "App development",
       "metric": "AI + App",
       "metricLabel": "Flutter · Firebase",
-      "title": "Strabismus Eye-Tracking & Therapy Platform",
-      "org": "Patient Mobile App + Clinician Web Portal",
-      "summary": "Built an AI gaze-estimation Flutter app for strabismus screening and vision therapy, synced with a Firebase clinician monitoring portal.",
+      "title": "VisionAlign",
+      "org": "Eye tracking and clinician follow-up",
+      "summary": "I worked on an app that tracks gaze during eye exercises and a Firebase-backed portal where clinicians can review attempts, follow progress, and send notes.",
       "tags": [
         "Flutter",
         "Computer Vision",
         "Firebase"
-      ]
+      ],
+      "photos": [
+        {
+          "src": "/media/vision-study/taiwan-booth.webp",
+          "caption": "VisionAlign exhibition booth",
+          "alt": "The VisionAlign team with their app and clinician portal at Taiwan Innotech Expo",
+          "width": 1050,
+          "height": 1400
+        }
+      ],
+      "detail": "The two sides of the project had to work together. The app recorded each exercise attempt, and the portal let clinicians check the session history and follow up between visits."
     },
     {
       "year": "2025",
       "period": "Mar — May 2025",
       "category": "Internship",
-      "title": "Student Research Intern at NECTEC",
-      "org": "NECTEC · Image Processing and Understanding Lab",
-      "summary": "During my NECTEC internship, I tested ways to locate on-screen text and classify TV programs from broadcast frames.",
+      "title": "Research internship at NECTEC",
+      "org": "Image Processing and Understanding Lab",
+      "summary": "I compared ways to find on-screen text in TV frames and classify the programs. I evaluated OCR tools against labeled frames and explored how text and image models performed on the same task.",
       "tags": [
         "YOLOv11",
         "BERT",
         "CLIP",
         "OCR"
+      ],
+      "photos": [
+        {
+          "src": "/media/journey-nectec-team.webp",
+          "caption": "NECTEC internship group photo",
+          "alt": "Interns and staff standing in front of the NECTEC sign",
+          "width": 1200,
+          "height": 676
+        }
       ]
     },
     {
       "year": "2025",
       "period": "2025",
-      "category": "Awards",
+      "category": "Competitions",
       "metric": "7×",
       "metricLabel": "Gold Medals",
-      "title": "International & National Competition Streak",
-      "org": "IYSA Indonesia · INNOPA · KMITL · Taiwan Innotech",
-      "summary": "Gold Medals across Indonesia, Thailand, and PCSHS Science Symposium, Winner at KMITL AI Mystery Box Hackathon, and Bronze at Taiwan Innotech Expo.",
+      "title": "Taking projects to competitions",
+      "org": "Indonesia Inventors Day, Taiwan Innotech Expo, and KMITL",
+      "summary": "VisionAlign earned gold at Indonesia Inventors Day and bronze at Taiwan Innotech Expo. MoistureMate earned gold at WYIIA. I also won the AI Mystery Box Hackathon at KMITL.",
       "tags": [
         "IYSA Gold",
         "INNOPA Gold",
         "KMITL Winner"
-      ]
+      ],
+      "timelineHidden": true
     },
     {
       "year": "2026",
-      "period": "Jan — Mar 2026",
+      "period": "Mar 2026",
       "category": "Graduation",
       "metric": "2× Gold",
       "metricLabel": "NRCT I-New Gen",
-      "title": "I-New Gen Award 2026 & High School Graduation",
-      "org": "NRCT Thailand · PCSHS Phetchaburi",
-      "summary": "Closed out high school with 2 Gold Medals at Thailand I-New Gen Award 2026 and graduated from PCSHS Phetchaburi with a 3.99 GPA.",
+      "title": "Graduation",
+      "org": "Princess Chulabhorn Science High School Phetchaburi",
+      "summary": "I graduated from PCSHS Phetchaburi with a GPAX of 3.99 / 4.00.",
       "tags": [
         "NRCT",
         "Class of 2026"
       ],
+      "photos": [
+        {
+          "src": "/media/journey-graduation.webp",
+          "caption": "PCSHS graduation ceremony",
+          "alt": "Kirati receiving a framed certificate on stage at PCSHS Phetchaburi",
+          "width": 1200,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "period": "Apr — May 2026",
+      "category": "Exchange",
+      "metric": "UK",
+      "metricLabel": "Surrey · Google HQ",
+      "title": "ODOS Summer Camp at Surrey",
+      "org": "Surrey Business School, University of Surrey",
+      "summary": "I studied entrepreneurship and global business on a fully funded exchange in the UK. The program included visits to Google in London and an Amazon fulfilment centre.",
+      "tags": [
+        "United Kingdom",
+        "ODOS 2026",
+        "Google London"
+      ],
+      "media": [
+        {
+          "src": "/media/odos-certificate.webp",
+          "alt": "ODOS Summer Camp completion certificate for the University of Surrey",
+          "caption": "University of Surrey · certificate issued 27 June 2026",
+          "kind": "document",
+          "href": "/media/odos-certificate.pdf"
+        }
+      ],
+      "photos": [
+        {
+          "src": "/media/journey-odos-ceremony.webp",
+          "caption": "ODOS closing ceremony",
+          "alt": "Participants holding completion certificates at the Surrey closing ceremony",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "src": "/media/journey-odos-group.webp",
+          "caption": "ODOS group photo at Surrey",
+          "alt": "ODOS participants and staff gathered outdoors",
+          "width": 1200,
+          "height": 675
+        }
+      ],
+      "detail": "The visits put the business classes in context. At Surrey, I could connect what we covered about entrepreneurship to how organizations work in practice."
+    },
+    {
+      "year": "2026",
+      "period": "Aug 2026 — 2030",
+      "category": "University",
+      "metric": "CEDT",
+      "metricLabel": "Chulalongkorn Univ.",
+      "title": "Computer engineering at Chulalongkorn",
+      "org": "B.Eng. Computer Engineering & Digital Technology",
+      "summary": "I started the CEDT program in August 2026. I’m continuing to work on computer vision and learning how to turn research prototypes into applications.",
+      "tags": [
+        "Chulalongkorn",
+        "Computer Engineering"
+      ],
+      "photos": [
+        {
+          "src": "/media/chulalongkorn-emblem.webp",
+          "caption": "Chulalongkorn University emblem",
+          "alt": "Emblem of Chulalongkorn University",
+          "width": 158,
+          "height": 240,
+          "emblem": true
+        }
+      ]
+    }
+  ],
+  "journeyEvents": [
+    {
+      "after": 2,
+      "date": "2024-09-26",
+      "year": "2024",
+      "period": "26 Sep 2024",
+      "title": "Young Scientist Competition (YSC 2025)",
+      "summary": "MoistureMate passed the Western Region proposal review.",
+      "category": "Competitions",
+      "id": "ysc-2025",
+      "photos": [
+        {
+          "src": "/media/rice-events/previews/ysc-certificate.webp",
+          "caption": "YSC regional certificate",
+          "alt": "Certificate from the YSC Western Region proposal round",
+          "width": 1250,
+          "height": 867
+        }
+      ],
+      "detail": "The proposal laid out how we would compare color features from rice photos with moisture measured by oven drying."
+    },
+    {
+      "after": 4,
+      "date": "2025-01-26",
+      "year": "2025",
+      "period": "26 Jan 2025",
+      "title": "The 14th BGU–PCSHS Phetchaburi Projects Fair",
+      "summary": "MoistureMate placed first runner-up in the mathematics oral presentation.",
+      "category": "Competitions",
+      "id": "chapter-6",
+      "photos": [
+        {
+          "src": "/media/rice-events/bgu-award-photo.webp",
+          "caption": "BGU–PCSHS Projects Fair awards",
+          "alt": "The team holding their BGU–PCSHS project fair certificates",
+          "width": 1280,
+          "height": 858
+        }
+      ],
+      "detail": "In the oral presentation, we walked through the model from the measurements it used to the way we checked its predictions against lab results."
+    },
+    {
+      "after": 5,
+      "date": "2025-05-11",
+      "year": "2025",
+      "period": "11 May 2025",
+      "title": "CEDT Innovation Summit 2025 Hackathon",
+      "summary": "VisionAlign received a consolation prize in the Medical Track.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/vision-study/cedt-presentation.webp",
+          "caption": "CEDT Medical Track pitch",
+          "alt": "The VisionAlign team presenting on stage at the CEDT hackathon",
+          "width": 1018,
+          "height": 662
+        }
+      ],
+      "id": "competition-5-1",
+      "detail": "Our pitch covered how a patient could practice eye exercises at home and how a clinician could use the session history to follow up."
+    },
+    {
+      "after": 5,
+      "date": "2025-08-02",
+      "year": "2025",
+      "period": "2 Aug 2025",
+      "title": "Mathematical Modeling Challenge 2025",
+      "summary": "Our community reforestation model received an honorable mention.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/mmc-certificate.webp",
+          "caption": "MMC 2025 honorable mention certificate",
+          "alt": "Honorable mention certificate from Mahidol Wittayanusorn School for MMC 2025",
+          "width": 1400,
+          "height": 990
+        }
+      ],
+      "id": "competition-5-2",
+      "detail": "We compared planting mixes across four slope bands to see which combinations could capture the most carbon over 20 years."
+    },
+    {
+      "after": 5,
+      "date": "2025-08-08",
+      "year": "2025",
+      "period": "8 Aug 2025",
+      "title": "The Artificial Intelligence Innovation Project Competition",
+      "summary": "MoistureMate received an honorable mention at Gold Medal Level.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/rice-events/nsru-presentation.webp",
+          "caption": "Nakhon Sawan Rajabhat University presentation",
+          "alt": "Three students presenting on stage at NSRU",
+          "width": 976,
+          "height": 713
+        }
+      ],
+      "id": "competition-5-3",
+      "detail": "We showed how the app goes from a photo to a moisture estimate and how we checked that estimate against oven-drying measurements."
+    },
+    {
+      "after": 5,
+      "date": "2025-08-15",
+      "year": "2025",
+      "period": "15 Aug 2025",
+      "title": "CHANGE Innovation Awards 2025",
+      "summary": "VisionAlign received silver in the qualifying round and CEIN Standard certification.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/vision-study/cein-certificate.webp",
+          "caption": "CEIN Standard certificate",
+          "alt": "CEIN Standard certificate for VisionAlign",
+          "width": 1250,
+          "height": 884
+        }
+      ],
+      "id": "competition-5-4",
+      "detail": "The project brought camera-based gaze tracking together with guided exercises and a portal for reviewing progress."
+    },
+    {
+      "after": 5,
+      "id": "kmitl-future-innovator",
+      "date": "2025-08-21",
+      "year": "2025",
+      "period": "21–22 Aug 2025",
+      "title": "KMITL Future Innovator 2025",
+      "category": "Competitions",
+      "summary": "Our team placed third runner-up in the agricultural innovation pitch for upper-secondary and vocational students.",
+      "photos": [
+        {
+          "src": "/media/journey-kmitl-future-award.webp",
+          "caption": "KMITL Future Innovator awards",
+          "alt": "Three students receiving their award on stage at KMITL Future Innovator",
+          "width": 1280,
+          "height": 691
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-kmitl-future-pitch.webp",
+          "caption": "Agricultural innovation pitch",
+          "alt": "The team presenting on stage at KMITL Future Innovator",
+          "href": "/media/journey-kmitl-future-pitch.webp"
+        },
+        {
+          "src": "/media/journey-kmitl-future-group.webp",
+          "caption": "Future Innovator group photo",
+          "alt": "Group photo of participants and organizers with their award boards",
+          "href": "/media/journey-kmitl-future-group.webp"
+        },
+        {
+          "src": "/media/journey-kmitl-future-certificate.webp",
+          "caption": "KMITL third runner-up certificate",
+          "alt": "Certificate for third runner-up in the agricultural innovation pitch",
+          "href": "/media/journey-kmitl-future-certificate.webp"
+        }
+      ],
+      "detail": "We pitched a way to use cellulose from leftover sugarcane bagasse to make PLA filament for 3D printing. The idea gave an agricultural by-product a specific use."
+    },
+    {
+      "after": 5,
+      "date": "2025-08-27",
+      "year": "2025",
+      "period": "27 Aug 2025",
+      "title": "Silpakorn University Science Week",
+      "summary": "MoistureMate placed third in applied mathematics.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/rice-events/silpakorn-award-photo.webp",
+          "caption": "Silpakorn University Science Week awards",
+          "alt": "The team holding their certificate folders at Silpakorn University",
+          "width": 1280,
+          "height": 853
+        }
+      ],
+      "id": "competition-5-5",
+      "detail": "We presented MoistureMate as an applied mathematics project, with the regression model linking image color to the measured moisture values."
+    },
+    {
+      "after": 5,
+      "date": "2025-09-11",
+      "year": "2025",
+      "period": "11–14 Sep 2025",
+      "title": "12th Indonesia Inventors Day",
+      "summary": "VisionAlign earned gold.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/vision-study/iid-certificate.webp",
+          "caption": "Indonesia Inventors Day gold certificate",
+          "alt": "Gold medal certificate for VisionAlign at Indonesia Inventors Day",
+          "width": 886,
+          "height": 1250
+        }
+      ],
+      "id": "competition-5-6",
+      "detail": "VisionAlign combined a mobile app for eye exercises with a clinician portal that made the exercise history available for follow-up."
+    },
+    {
+      "after": 5,
+      "date": "2025-10-01",
+      "year": "2025",
+      "period": "1 Oct 2025",
+      "title": "The 5th PCSHS Science Symposium 2025",
+      "summary": "MoistureMate earned gold and second runner-up.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/rice-events/rice-symposium-award.webp",
+          "caption": "PCSHS Science Symposium awards ceremony",
+          "alt": "The award presentation at the PCSHS Science Symposium",
+          "width": 1200,
+          "height": 800
+        }
+      ],
+      "id": "competition-5-7",
+      "detail": "The presentation connected the lab measurements to the app, from taking a photo of the rice to estimating its moisture."
+    },
+    {
+      "after": 5,
+      "date": "2025-10-07",
+      "year": "2025",
+      "period": "7–10 Oct 2025",
+      "title": "World Youth Invention & Innovation Award 2025",
+      "summary": "MoistureMate earned gold in Technology.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/wyiia-presentation.webp",
+          "caption": "MoistureMate presentation at WYIIA",
+          "alt": "Online WYIIA presentation showing the MoistureMate introduction slide",
+          "width": 1500,
+          "height": 690
+        }
+      ],
+      "id": "competition-5-8",
+      "detail": "In the online presentation, we walked through the data collection and demonstrated how the app turns a rice photo into a moisture reading."
+    },
+    {
+      "after": 5,
+      "date": "2025-10-18",
+      "year": "2025",
+      "period": "18 Oct 2025",
+      "title": "Taiwan Innotech Expo 2025",
+      "summary": "VisionAlign earned bronze.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/vision-study/taiwan-medal.webp",
+          "caption": "Taiwan Innotech Expo medal photo",
+          "alt": "The VisionAlign team holding the bronze medal and certificate",
+          "width": 1400,
+          "height": 934
+        }
+      ],
+      "id": "competition-5-9",
+      "detail": "At the booth, visitors could see the phone app and clinician dashboard side by side. That made it easier to show where the exercise data went after each attempt."
+    },
+    {
+      "after": 5,
+      "date": "2025-11-12",
+      "year": "2025",
+      "period": "12 Nov 2025",
+      "title": "Future Invention of Next Gen Entrepreneur (FINE 2025)",
+      "summary": "VisionAlign placed first runner-up.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/vision-study/fine-award.webp",
+          "caption": "FINE 2025 first runner-up award",
+          "alt": "The VisionAlign team holding the first runner-up prize at FINE",
+          "width": 1400,
+          "height": 933
+        }
+      ],
+      "id": "competition-5-10",
+      "detail": "This pitch focused on how VisionAlign could fit into care outside the clinic, with exercises at home and a portal for follow-up."
+    },
+    {
+      "after": 5,
+      "date": "2025-11-12",
+      "year": "2025",
+      "period": "12–14 Nov 2025",
+      "title": "iSAI-NLP 2025",
+      "summary": "I presented the MoistureMate research at the conference.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/rice-events/previews/isai-nlp-certificate.webp",
+          "caption": "iSAI-NLP presentation certificate",
+          "alt": "Certificate from the iSAI-NLP conference",
+          "width": 1250,
+          "height": 884
+        }
+      ],
+      "id": "competition-5-11",
+      "detail": "The paper describes how we extracted color features from rice photos and compared the model’s estimates with measurements from oven-dried samples."
+    },
+    {
+      "after": 5,
+      "id": "kmitl-mystery-box",
+      "year": "2025",
+      "period": "29 Nov 2025",
+      "title": "AI Mystery Box Hackathon",
+      "summary": "I won the AI Mystery Box Hackathon at KMITL.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/journey-kmitl-mystery-box.webp",
+          "caption": "AI Mystery Box Hackathon winners",
+          "alt": "The winning team holding the AI Mystery Box Hackathon award at KMITL",
+          "width": 940,
+          "height": 922
+        }
+      ],
+      "date": "2025-11-29",
+      "detail": "What stands out to me about the mystery-box format is having to agree on what to build before every detail is clear. A small idea the whole team can test and explain is a good place to start."
+    },
+    {
+      "after": 5,
+      "date": "2025-12-16",
+      "year": "2025",
+      "period": "16–20 Dec 2025",
+      "title": "Thailand–Japan Student Science Fair 2025",
+      "summary": "I participated with the rice-moisture project.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/rice-events/tjs-poster-session.webp",
+          "caption": "Thailand–Japan Student Science Fair poster session",
+          "alt": "Kirati discussing the research beside the project poster",
+          "width": 1200,
+          "height": 800
+        }
+      ],
+      "id": "competition-5-12",
+      "detail": "At the poster session, I explained the setup for photographing rice samples and how we used their measured moisture to evaluate the model."
+    },
+    {
+      "after": 5,
+      "id": "samsung-solve-for-tomorrow",
+      "year": "2025",
+      "period": "2025",
+      "title": "Samsung Solve for Tomorrow 2025",
+      "summary": "BioForm placed in the Top 20.",
+      "category": "Competitions",
+      "photos": [
+        {
+          "src": "/media/journey-samsung-bioform.webp",
+          "caption": "Discussing BioForm at Samsung Solve for Tomorrow",
+          "alt": "BioForm team members discussing the project at the event",
+          "width": 1244,
+          "height": 714
+        },
+        {
+          "src": "/media/journey-samsung-workshop.webp",
+          "caption": "Samsung workshop discussion",
+          "alt": "The team in a workshop group discussion",
+          "width": 1261,
+          "height": 787
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/bioform-prototype.webp",
+          "caption": "BioForm prototype",
+          "alt": "BioForm presentation slide showing the food-waste bin and sensors",
+          "href": "/media/bioform-prototype.webp"
+        }
+      ],
+      "detail": "We built BioForm around food scraps from our school. Black soldier fly larvae processed the scraps, and sensors helped us monitor the bin. I also took part in workshops on design thinking and entrepreneurship."
+    },
+    {
+      "after": 6,
+      "date": "2026-01-09",
+      "year": "2026",
+      "period": "9 Jan 2026",
+      "title": "Thailand I-New Gen Award 2026",
+      "summary": "VisionAlign earned gold in Health and Medicine, and MoistureMate earned gold in Agriculture.",
+      "category": "Competitions",
       "media": [
         {
           "src": "/media/visionalign-gold.webp",
@@ -222,45 +738,25 @@
           "kind": "document",
           "href": "/media/moisturemate-gold.pdf"
         }
-      ]
-    },
-    {
-      "year": "2026",
-      "period": "Apr — May 2026",
-      "category": "Exchange",
-      "metric": "UK",
-      "metricLabel": "Surrey · Google HQ",
-      "title": "ODOS Summer Camp — University of Surrey",
-      "org": "Surrey Business School · Royal Thai Gov & British Council",
-      "summary": "Fully funded UK exchange studying entrepreneurship and global business, including visits to Google London HQ and an Amazon Fulfillment Center.",
-      "tags": [
-        "United Kingdom",
-        "ODOS 2026",
-        "Google London"
       ],
-      "media": [
+      "photos": [
         {
-          "src": "/media/odos-certificate.webp",
-          "alt": "ODOS Summer Camp completion certificate for the University of Surrey",
-          "caption": "University of Surrey · certificate issued 27 June 2026",
-          "kind": "document",
-          "href": "/media/odos-certificate.pdf"
+          "src": "/media/vision-study/nrct-team.webp",
+          "caption": "VisionAlign team at Thailand I-New Gen Award",
+          "alt": "The VisionAlign team at their exhibition booth",
+          "width": 1400,
+          "height": 1050
+        },
+        {
+          "src": "/media/rice-events/nrct-medal-team.webp",
+          "caption": "MoistureMate team at Thailand I-New Gen Award",
+          "alt": "The MoistureMate team holding their medal and certificates",
+          "width": 900,
+          "height": 1200
         }
-      ]
-    },
-    {
-      "year": "2026",
-      "period": "Aug 2026 — 2030",
-      "category": "Next Chapter",
-      "metric": "CEDT",
-      "metricLabel": "Chulalongkorn Univ.",
-      "title": "B.Eng. Computer Engineering & Digital Technology",
-      "org": "Chulalongkorn University, Bangkok",
-      "summary": "Starting the next chapter at Chulalongkorn University—scaling computer vision, multimodal AI, and full-stack engineering.",
-      "tags": [
-        "Chulalongkorn",
-        "Computer Engineering"
-      ]
+      ],
+      "id": "competition-6-1",
+      "detail": "The two projects used computer vision in different ways. VisionAlign tracked gaze during exercises, while MoistureMate used photos to estimate the moisture in rice."
     }
   ],
   "projects": [
@@ -307,8 +803,7 @@
       "tags": [
         "Python",
         "Regression",
-        "Flutter",
-        "IEEE"
+        "Flutter"
       ],
       "media": [
         {
@@ -339,33 +834,76 @@
       "contribution": "I used color features extracted from rice paddy photos to estimate moisture and compared the results with measurements from oven drying. The research also led to a Flutter app."
     },
     {
-      "id": "nectec-tv-ai",
-      "title": "TV Program Classification at NECTEC",
+      "id": "mmc-2025",
+      "title": "Mathematical Modeling Challenge 2025",
+      "displayName": "MMC 2025",
       "year": "2025",
-      "category": "Multimodal AI · NECTEC",
-      "description": "Internship research on using broadcast frames to detect on-screen text and classify TV programs.",
-      "tags": [
-        "YOLOv11",
-        "BERT",
-        "CLIP",
-        "EasyOCR"
-      ],
-      "displayName": "TV Program Classification at NECTEC",
-      "chapter": 5,
-      "contribution": "I compared methods for locating on-screen text and classifying TV programs from broadcast frames.",
-      "outcome": "I evaluated Tesseract and EasyOCR against manually labeled text boxes, used YOLOv11 for text detection, and explored classification from OCR text with BERT and from images with CLIP."
+      "category": "Mathematical modeling",
+      "showOnWork": true,
+      "standalone": false,
+      "recognition": "Honorable mention at MMC 2025",
+      "description": "A 20-year model of carbon uptake for community reforestation in northern Thailand.",
+      "contribution": "We modeled growth and carbon uptake for seven land plants and three aquatic plants, factoring in slope, light, temperature, water availability, and seasonal changes.",
+      "outcome": "We compared planting mixes across four slope bands and identified the strongest modeled mix over 20 years. The team earned an honorable mention at the 2025 Mathematical Modeling Challenge.",
+      "media": [
+        {
+          "src": "/media/mmc-heatmap.webp",
+          "href": "/media/mmc-heatmap.webp",
+          "caption": "MMC 2025 model heatmap",
+          "alt": "Color-coded heatmap from the MMC 2025 reforestation model",
+          "kind": "photo"
+        }
+      ]
     },
     {
       "id": "more-innovations",
       "title": "FlashEXPress",
       "category": "Learning app concept",
-      "description": "A learning app concept for AI-generated flashcards and spaced review.",
+      "description": "A Flutter app for AI-generated flashcards and spaced review.",
       "tags": [
         "AI-generated flashcards",
         "Spaced review"
       ],
       "contribution": "I explored how to generate flashcards from a topic or study materials and schedule reviews based on the learner’s answers.",
-      "outcome": "The design calls for earlier review of questions answered incorrectly or slowly, and longer intervals for quick, correct answers."
+      "outcome": "The prototype explored turning topics or study materials into flashcards. The proposed review schedule starts after 20 minutes and extends over several weeks, with earlier retries after mistakes.",
+      "showOnWork": true,
+      "standalone": false,
+      "links": [
+        {
+          "label": "FlashEXPress on GitHub",
+          "href": "https://github.com/MonGZAZA/gemini-integrated-flashcard-app"
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/flashexpress-logo.webp",
+          "href": "/media/flashexpress-logo.webp",
+          "caption": "FlashEXPress logo",
+          "alt": "FlashEXPress logo with stacked flashcards and a yellow lightning bolt",
+          "kind": "photo"
+        }
+      ]
+    },
+    {
+      "id": "bioform",
+      "title": "BioForm",
+      "year": "2025",
+      "category": "IoT · Sustainability",
+      "showOnWork": true,
+      "standalone": false,
+      "recognition": "Top 20 at Samsung Solve for Tomorrow 2025",
+      "description": "A school food-waste prototype that combines black soldier fly larvae with IoT monitoring.",
+      "contribution": "We designed a three-tier bin and instrumented it with an ESP8266, a temperature and humidity sensor, and a camera. The tiers use the larvae’s movement to help separate them for collection.",
+      "outcome": "The team demonstrated the prototype on school food scraps and placed in the Top 20 of Samsung Solve for Tomorrow 2025.",
+      "media": [
+        {
+          "src": "/media/bioform-bin.webp",
+          "href": "/media/bioform-bin.webp",
+          "caption": "BioForm prototype",
+          "alt": "Three-tier BioForm bin with illustrations of food scraps and larvae",
+          "kind": "photo"
+        }
+      ]
     }
   ],
   "awards": [
@@ -392,11 +930,11 @@
       "org": "INNOPA Indonesia"
     },
     {
-      "title": "Gold Medal — The 5th PCSHS Science Symposium 2025",
+      "title": "Gold Medal and Second Runner-up — The 5th PCSHS Science Symposium 2025",
       "org": "PCSHS"
     },
     {
-      "title": "Gold Medal — AI Innovation Project Competition",
+      "title": "Honorable Mention (Gold Medal Level) — AI Innovation Project Competition",
       "org": "NSRU"
     },
     {
@@ -418,6 +956,46 @@
     {
       "title": "31st / 500+ Teams — Thailand Cyber Top Talent 2025",
       "org": "NCSA"
+    },
+    {
+      "title": "First Runner-up — The 14th BGU–PCSHS Phetchaburi Projects Fair",
+      "org": "Mathematics oral presentation · MoistureMate"
+    },
+    {
+      "title": "Consolation Prize — CEDT Innovation Summit 2025 Hackathon",
+      "org": "Medical Track · VisionAlign"
+    },
+    {
+      "title": "Honorable Mention — Mathematical Modeling Challenge 2025",
+      "org": "Community reforestation model"
+    },
+    {
+      "title": "Qualifying-round Silver and CEIN Standard Certification — CHANGE Innovation Awards 2025",
+      "org": "VisionAlign"
+    },
+    {
+      "title": "Third Runner-up — KMITL Future Innovator 2025",
+      "org": "Agricultural innovation pitch"
+    },
+    {
+      "title": "Third Place — Silpakorn University Science Week",
+      "org": "Applied mathematics · MoistureMate"
+    },
+    {
+      "title": "First Runner-up — Future Invention of Next Gen Entrepreneur (FINE 2025)",
+      "org": "VisionAlign"
+    },
+    {
+      "title": "Western Region Proposal Review Passed — Young Scientist Competition (YSC 2025)",
+      "org": "MoistureMate"
+    },
+    {
+      "title": "Research Presentation — iSAI-NLP 2025",
+      "org": "MoistureMate"
+    },
+    {
+      "title": "Poster Presentation — Thailand–Japan Student Science Fair 2025",
+      "org": "MoistureMate"
     }
   ],
   "skills": [
