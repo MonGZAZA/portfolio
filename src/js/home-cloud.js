@@ -51,6 +51,7 @@ export function initHomeCloud() {
   let step;
   let sampleStep;
   let sampleColumns;
+  let scrollPaintInterval;
   let samples;
   let frame;
   let scrollFrame;
@@ -101,8 +102,10 @@ export function initHomeCloud() {
     const bounds = canvas.getBoundingClientRect();
     canvas.width = Math.round(bounds.width);
     canvas.height = Math.round(bounds.height);
-    step = canvas.width < 620 ? 5 : 6;
-    sampleStep = step * 3;
+    const compact = canvas.width < 620;
+    step = 6;
+    sampleStep = step * (compact ? 4 : 3);
+    scrollPaintInterval = compact ? 1000 / 30 : 0;
     sampleColumns = Math.ceil(canvas.width / sampleStep) + 1;
     samples = new Float32Array(sampleColumns * (Math.ceil(canvas.height / sampleStep) + 3));
     cells = [];
@@ -121,11 +124,11 @@ export function initHomeCloud() {
   function tick(now) {
     frame = undefined;
     if (document.hidden || motion.matches) return;
-    if (lastPaint === undefined || now - lastPaint >= 1000 / 24) {
+    const scrolling = paintedScrollY !== Math.max(0, Math.round(window.scrollY));
+    const paintInterval = scrolling ? scrollPaintInterval : 1000 / 24;
+    if (lastPaint === undefined || now - lastPaint >= paintInterval) {
       time = (performance.timeOrigin + now) / 1000;
       lastPaint = now;
-      draw();
-    } else if (paintedScrollY !== Math.max(0, Math.round(window.scrollY))) {
       draw();
     }
     frame = requestAnimationFrame(tick);

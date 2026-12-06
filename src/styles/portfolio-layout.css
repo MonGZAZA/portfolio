@@ -239,7 +239,13 @@ html #hero-root .intro:not(.home-intro) .intro-copy {
 .work-section,
 .recognition-section { background: transparent; }
 
-.work-section .section-heading { gap: 2rem; }
+.work-section .section-heading {
+  display: grid;
+  gap: 0.45rem;
+  margin-block-end: clamp(1.6rem, 3vw, 2.4rem);
+}
+.work-section .section-page-title { font-size: clamp(2.6rem, 5vw, 4.3rem); }
+.work-section .section-heading > p { color: var(--portfolio-muted); }
 .featured-projects { gap: clamp(1.1rem, 3.5vw, 2.75rem); }
 
 .featured-projects .project,
@@ -280,8 +286,7 @@ html #hero-root .intro:not(.home-intro) .intro-copy {
 .recognition-photo p { margin: 0; padding: 0.8rem 1rem; }
 
 @media (min-width: 901px) {
-  .featured-projects { grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); align-items: start; }
-  .featured-projects .project:nth-child(2) { margin-top: clamp(1.25rem, 4vw, 3.5rem); }
+  .featured-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .journey-layout {
@@ -413,8 +418,6 @@ html[data-theme="dark"] #journey { --journey-blue: #71b9ff; }
 @media (max-width: 760px) {
   .journey-layout { grid-template-columns: minmax(0, 1fr); }
   .journey-layout aside .sticky-year { display: none; }
-  .work-section .section-heading { display: block; }
-  .work-section .section-heading > p { margin-top: 1rem; }
 }
 
 @media (max-width: 650px) {
@@ -976,7 +979,7 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
 .rice-segmentation-example .image-reveal-frame {
   overflow: hidden;
   border-radius: 0.45rem;
-  border: 1px solid var(--portfolio-rule);
+  clip-path: inset(1.5% round 0.36rem);
   margin-bottom: 0.3rem;
 }
 .rice-segmentation-arrow { color: var(--rice-accent); }
