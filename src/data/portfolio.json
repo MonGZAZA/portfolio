@@ -169,11 +169,9 @@
       "year": "2025",
       "period": "Mar — May 2025",
       "category": "Internship",
-      "metric": "93%",
-      "metricLabel": "YOLOv11 · 0.91 IoU",
       "title": "Student Research Intern at NECTEC",
-      "org": "NBTC Automated TV Content Classification",
-      "summary": "Evaluated Tesseract/EasyOCR (0.91 IoU), fine-tuned BERT (88.5% acc), benchmarked zero-shot CLIP, and trained YOLOv11 on 500+ frames. Rated Outstanding.",
+      "org": "NECTEC · Image Processing and Understanding Lab",
+      "summary": "During my NECTEC internship, I tested ways to locate on-screen text and classify TV programs from broadcast frames.",
       "tags": [
         "YOLOv11",
         "BERT",
@@ -342,46 +340,32 @@
     },
     {
       "id": "nectec-tv-ai",
-      "title": "NBTC Broadcast AI Pipeline",
+      "title": "TV Program Classification at NECTEC",
       "year": "2025",
       "category": "Multimodal AI · NECTEC",
-      "metric": "93% Precision",
-      "description": "Automated TV content classification combining EasyOCR (0.91 IoU), fine-tuned BERT (88.5%), zero-shot CLIP, and YOLOv11.",
+      "description": "Internship research on using broadcast frames to detect on-screen text and classify TV programs.",
       "tags": [
         "YOLOv11",
         "BERT",
         "CLIP",
         "EasyOCR"
       ],
-      "displayName": "NBTC Broadcast AI Pipeline",
+      "displayName": "TV Program Classification at NECTEC",
       "chapter": 5,
-      "contribution": "At NECTEC, I compared OCR and image classification approaches for broadcast frames and trained a YOLOv11 model on more than 500 frames.",
-      "outcome": "EasyOCR reached 0.91 IoU, fine-tuned BERT reached 88.5% accuracy, and YOLOv11 reached 93% precision. These are separate results for different parts of the pipeline."
+      "contribution": "I compared methods for locating on-screen text and classifying TV programs from broadcast frames.",
+      "outcome": "I evaluated Tesseract and EasyOCR against manually labeled text boxes, used YOLOv11 for text detection, and explored classification from OCR text with BERT and from images with CLIP."
     },
     {
       "id": "more-innovations",
-      "title": "FlashEXPress & Hackathons",
-      "year": "2024 — 2025",
-      "category": "Rapid Prototyping",
-      "metric": "Top 20 / Winner",
-      "description": "AI-assisted flashcards (FlashEXPress), Samsung Solve for Tomorrow Top 20, KMITL AI Mystery Box Winner, and micro:bit Finalist.",
+      "title": "FlashEXPress",
+      "category": "Learning app concept",
+      "description": "A learning app concept for AI-generated flashcards and spaced review.",
       "tags": [
-        "Vite + React",
-        "micro:bit",
-        "Unreal Engine 5"
+        "AI-generated flashcards",
+        "Spaced review"
       ],
-      "displayName": "FlashEXPress & Hackathons",
-      "chapter": 6,
-      "contribution": "FlashEXPress was an AI-assisted flashcard prototype. My other competition work included the KMITL AI Mystery Box hackathon.",
-      "outcome": "I was on the winning team at the KMITL AI Mystery Box Hackathon. My other competition results included Samsung Solve for Tomorrow Top 20 and a spot in the micro:bit finals.",
-      "extraMedia": [
-        {
-          "src": "/media/kmitl-award.webp",
-          "href": "/media/kmitl-award.webp",
-          "alt": "Students receiving an award on a KMITL event stage",
-          "caption": "KMITL award ceremony"
-        }
-      ]
+      "contribution": "I explored how to generate flashcards from a topic or study materials and schedule reviews based on the learner’s answers.",
+      "outcome": "The design calls for earlier review of questions answered incorrectly or slowly, and longer intervals for quick, correct answers."
     }
   ],
   "awards": [

@@ -4,11 +4,6 @@ export const projectFromPath = (path, projects) =>
   projects.find(project => projectUrl(project.id) === path.replace(/\/?$/, '/'));
 export const caseStudyTitle = project => project.research?.title || project.displayName || project.title;
 
-const highlights = {
-  'nectec-tv-ai': [['0.91', 'EasyOCR IoU'], ['88.5%', 'BERT accuracy'], ['93%', 'YOLOv11 precision']],
-  'more-innovations': [['Winner', 'KMITL AI Mystery Box'], ['Top 20', 'Samsung Solve for Tomorrow'], ['Finalist', 'micro:bit']],
-};
-
 const dimensions = {
   '/media/visionalign-poster.webp': [1058, 1500],
   '/media/vision-study/taiwan-ceremony.webp': [1113, 880],
@@ -280,7 +275,7 @@ function riceResearchPage(project, chapter) {
             <p class="rice-app-collection" data-reveal-subtitle="follow-up">For segmentation, we collected 74 photos and 17 videos and extracted 703 frames. The images have no pixel-level labels.</p>
             <p class="rice-app-features" data-reveal-subtitle="follow-up">The Flutter app shows the moisture estimate and an indicative price, and keeps photo readings in an offline history.</p>
             <div class="rice-source-links rice-app-source" data-waveform-actions>
-              <a href="${appUrl}" target="_blank" rel="noreferrer" aria-label="App GitHub repository (private)" title="App GitHub repository (private)">${githubIcon}</a>
+              <a href="${appUrl}" target="_blank" rel="noreferrer" aria-label="MoistureMate source code on GitHub">${githubIcon}</a>
             </div>
           </div>
           <div class="rice-app-screens rice-image-group">
@@ -417,23 +412,16 @@ export function projectMarkup(project, data) {
   const chapter = data.journey[project.chapter - 1];
   if (project.id === 'rice-moisture-ieee') return riceResearchPage(project, chapter);
   if (project.id === 'strabismus-platform') return visionAlignPage(project);
-  const [lead, ...materials] = [...(project.extraMedia || []), ...(chapter.media || []), ...(project.media || [])];
+  const [lead, ...materials] = [...(project.extraMedia || []), ...(chapter?.media || []), ...(project.media || [])];
   const title = caseStudyTitle(project);
-  const results = highlights[project.id] || [];
   return `
     <article class="container case-study">
       <header class="case-header hero-stagger" data-intro-reveal>
         <a class="text-link" href="/#projects">All projects</a>
-        <p class="eyebrow">${e(project.category)} · ${e(project.year)}</p>
+        <p class="eyebrow">${e([project.category, project.year].filter(Boolean).join(' · '))}</p>
         <h1>${e(title)}</h1>
         <p class="case-description" data-reveal-subtitle>${e(project.description)}</p>
       </header>
-      <section class="case-results" aria-labelledby="case-results-heading">
-        <h2 id="case-results-heading">Key results</h2>
-        <ul class="result-list" data-sequence>${results.map(([value, label]) => `
-          <li><strong>${e(value)}</strong><span>${e(label)}</span></li>
-        `).join('')}</ul>
-      </section>
       ${lead ? leadEvidence(lead) : ''}
       <div class="case-content" data-reveal>
         <section class="case-narrative"><h2>What I did</h2><p>${e(project.contribution)}</p></section>
@@ -448,7 +436,7 @@ export function projectMarkup(project, data) {
           ${materials.length ? `<div class="case-gallery">${materials.map(item => evidenceFigure(item)).join('')}</div>` : ''}
         </section>` : ''}
       <nav class="case-nav" aria-label="Related pages">
-        <a href="/#chapter-${project.chapter}">Related timeline entry</a>
+        ${chapter ? `<a href="/journey/#chapter-${project.chapter}">Related timeline entry</a>` : ''}
         <a href="/#projects">All projects</a>
       </nav>
     </article>`;

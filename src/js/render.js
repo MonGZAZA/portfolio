@@ -14,7 +14,7 @@ function projectEntry(project) {
 function projectSummary(project) {
   const title = e(project.displayName || project.title);
   return `<article>
-    <p class="project-meta">${e(project.year)}</p>
+    <p class="project-meta">${e(project.year || project.category)}</p>
     <h3><a href="${projectUrl(project.id)}">${title}</a></h3>
     <p>${e(project.contribution || project.description)}</p>
   </article>`;

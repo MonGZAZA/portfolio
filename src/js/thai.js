@@ -121,7 +121,7 @@ const labels = {
   'Presented': 'นำเสนอ',
   'Thailand–Japan Student Science Fair 2025': 'งานมหกรรมวิทยาศาสตร์นักเรียนไทย–ญี่ปุ่น 2025',
   'Participated': 'เข้าร่วม',
-  'App GitHub repository (private)': 'ซอร์สโค้ดแอปบน GitHub (ส่วนตัว)',
+  'MoistureMate source code on GitHub': 'ซอร์สโค้ด MoistureMate บน GitHub',
   'Home and history': 'หน้าแรกและประวัติการวัด',
   'Moisture reading': 'ผลการวัดความชื้น',
   'Certificate preview': 'ตัวอย่างเกียรติบัตร',
@@ -168,6 +168,8 @@ const labels = {
   'Computer Vision · HealthTech': 'คอมพิวเตอร์วิทัศน์ · เทคโนโลยีสุขภาพ',
   'Research · AgriTech AI': 'งานวิจัย · AI เพื่อการเกษตร',
   'Multimodal AI · NECTEC': 'AI หลายรูปแบบ · เนคเทค', 'Rapid Prototyping': 'การทำต้นแบบอย่างรวดเร็ว',
+  'TV Program Classification at NECTEC': 'การจำแนกประเภทรายการโทรทัศน์ที่เนคเทค',
+  'Learning app concept': 'แนวคิดแอปเพื่อการเรียนรู้',
   Origin: 'จุดเริ่มต้น', Research: 'งานวิจัย', International: 'ต่างประเทศ', 'Flagship Build': 'โปรเจกต์หลัก',
   Internship: 'ฝึกงาน', Awards: 'รางวัล', Graduation: 'จบมัธยม', Exchange: 'แลกเปลี่ยน', 'Next Chapter': 'เข้ามหาวิทยาลัย',
 };
@@ -185,14 +187,14 @@ const projectThai = [
     'ตัวเลขนี้เป็นผลของแบบจำลองในบทความภายใต้สภาพถ่ายภาพที่ควบคุมไว้ ความแม่นยำของแอปยังต้องประเมินแยกกัน บทความระบุด้วยว่าตัวแปรบางตัวสัมพันธ์กันสูงและควรทดสอบในสภาพแวดล้อมที่หลากหลายขึ้น',
   ],
   [
-    'ระบบจำแนกเนื้อหารายการโทรทัศน์โดยใช้ EasyOCR, BERT, CLIP และ YOLOv11',
-    'ตอนฝึกงานที่เนคเทค ผมเปรียบเทียบวิธีอ่านข้อความและจำแนกภาพจากรายการโทรทัศน์ และฝึก YOLOv11 ด้วยภาพมากกว่า 500 เฟรม',
-    'EasyOCR ได้ IoU 0.91, BERT ที่ปรับเพิ่มได้ความแม่นยำ 88.5% และ YOLOv11 ได้ precision 93% ตัวเลขแต่ละค่ามาจากการวัดคนละส่วนของระบบ',
+    'งานวิจัยระหว่างฝึกงานเรื่องการตรวจจับข้อความบนจอและจำแนกประเภทรายการโทรทัศน์จากภาพออกอากาศ',
+    'ผมเปรียบเทียบวิธีหาตำแหน่งข้อความบนจอและจำแนกประเภทรายการโทรทัศน์จากภาพออกอากาศ',
+    'ผมเปรียบเทียบ Tesseract และ EasyOCR กับกรอบข้อความที่กำกับด้วยมือ ใช้ YOLOv11 ตรวจจับข้อความ และทดลองจำแนกรายการด้วย BERT จากข้อความ OCR และด้วย CLIP จากภาพ',
   ],
   [
-    'ต้นแบบแฟลชการ์ดที่ใช้ AI (FlashEXPress) และผลงานในการแข่งขัน Samsung Solve for Tomorrow, KMITL AI Mystery Box และ micro:bit',
-    'ผมทำต้นแบบแฟลชการ์ดที่ใช้ AI ชื่อ FlashEXPress และร่วมแข่งขัน KMITL AI Mystery Box Hackathon',
-    'ทีมผมชนะ KMITL AI Mystery Box Hackathon นอกจากนี้ผลงานยังติด 20 ทีมสุดท้ายของ Samsung Solve for Tomorrow และเข้ารอบสุดท้ายของ micro:bit',
+    'แนวคิดแอปสร้างแฟลชการ์ดด้วย AI และทบทวนแบบเว้นระยะ',
+    'ผมศึกษาวิธีสร้างแฟลชการ์ดจากหัวข้อหรือสื่อการเรียน และจัดรอบทบทวนตามคำตอบของผู้เรียน',
+    'แนวคิดคือให้ทบทวนคำถามที่ตอบผิดหรือตอบช้าเร็วขึ้น และเว้นระยะให้นานขึ้นเมื่อตอบได้เร็วและถูกต้อง',
   ],
 ];
 
@@ -201,7 +203,7 @@ const journeyThai = [
   ['แบบจำลองทำนายความชื้นข้าวเปลือก', 'บทความ IEEE · AI เพื่อการเกษตร', 'ผมใช้ค่าสีจากภาพทำนายความชื้นของข้าว เทียบกับการอบแห้งในห้องปฏิบัติการ ตีพิมพ์ใน IEEE ISAI-NLP 2025 และพัฒนาแอป Flutter'],
   ['KOSEN Global Camp 2024', 'วิทยาลัยเทคโนโลยีแห่งชาติอิบารากิ ประเทศญี่ปุ่น', 'ผมเป็นตัวแทนโรงเรียนไปเข้าค่ายด้านวิศวกรรมและความยั่งยืนที่ญี่ปุ่น และเยี่ยมชมหน่วยงานวิจัยอย่าง JAMSTEC'],
   ['ระบบติดตามสายตาและฝึกการมองเห็น', 'แอปมือถือและเว็บสำหรับบุคลากรทางการแพทย์', 'ผมพัฒนาแอป Flutter ที่ใช้ AI ประเมินทิศทางสายตา และเชื่อมข้อมูลกับเว็บติดตามผลบน Firebase'],
-  ['นักศึกษาฝึกงานวิจัยที่เนคเทค', 'ระบบจำแนกเนื้อหารายการโทรทัศน์ของ กสทช.', 'ผมทดสอบ Tesseract และ EasyOCR ปรับ BERT ทดสอบ CLIP แบบ zero-shot และฝึก YOLOv11 จากภาพกว่า 500 เฟรม ผลประเมินการฝึกงานอยู่ในระดับดีเด่น'],
+  ['นักศึกษาฝึกงานวิจัยที่เนคเทค', 'เนคเทค · ทีมวิจัยประมวลผลและเข้าใจภาพ', 'ระหว่างฝึกงานที่เนคเทค ผมทดลองหาตำแหน่งข้อความบนจอและจำแนกประเภทรายการโทรทัศน์จากภาพออกอากาศ'],
   ['การแข่งขันในประเทศและต่างประเทศ', 'IYSA · INNOPA · KMITL · Taiwan Innotech', 'ผมได้รับเหรียญทองจากการแข่งขันในอินโดนีเซียและไทย ชนะ KMITL AI Mystery Box Hackathon และได้เหรียญทองแดงจาก Taiwan Innotech Expo'],
   ['รางวัล I-New Gen 2026 และจบมัธยม', 'สำนักงานการวิจัยแห่งชาติ · จภ.เพชรบุรี', 'ผมได้รับสองเหรียญทองจาก Thailand I-New Gen Award 2026 และจบมัธยมปลายด้วยเกรดเฉลี่ย 3.99'],
   ['ODOS Summer Camp ที่ University of Surrey', 'Surrey Business School · รัฐบาลไทยและ British Council', 'ผมได้รับทุนไปเรียนเรื่องการเป็นผู้ประกอบการและธุรกิจที่สหราชอาณาจักร และได้เยี่ยมชมสำนักงาน Google ในลอนดอนกับศูนย์จัดการสินค้าของ Amazon'],
@@ -227,7 +229,7 @@ export function createLanguageUpdater(data) {
     add(project.research?.note, note);
     const title = project.displayName || project.title;
     add('View project: ' + title, 'ดูโปรเจกต์ ' + title);
-    add(project.category + ' · ' + project.year, (labels[project.category] || project.category) + ' · ' + project.year);
+    if (project.year) add(project.category + ' · ' + project.year, (labels[project.category] || project.category) + ' · ' + project.year);
   });
   data.journey.forEach((entry, index) => {
     const [title, organization, summary] = journeyThai[index];

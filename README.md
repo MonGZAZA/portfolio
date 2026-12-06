@@ -4,6 +4,8 @@ An English and Thai portfolio covering my computer engineering projects, researc
 
 [Visit the portfolio](https://mongzaza.github.io/)
 
+[MoistureMate app source](https://github.com/MonGZAZA/finding-rice-moisture-with-picture-a-moblie-phone-adaptation-)
+
 ## Run locally
 
 ```sh
