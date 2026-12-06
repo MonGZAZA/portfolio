@@ -58,7 +58,15 @@ languageButton.addEventListener('click', () => {
     let anchorTop;
     let nearest = Infinity;
     if (scrollY > 0 && !atEnd) {
-      for (const element of document.querySelectorAll('main :is(h1, h2, h3, p, summary, figcaption, img)')) {
+      const events = document.querySelector('[data-project-recognition]');
+      const eventBounds = events?.getBoundingClientRect();
+      if (eventBounds && eventBounds.top <= readingLine && eventBounds.bottom > readingLine) {
+        anchor = events;
+        anchorTop = eventBounds.top;
+      }
+    }
+    if (scrollY > 0 && !atEnd && !anchor) {
+      for (const element of document.querySelectorAll('main :is(h1, h2, h3, p, summary, figcaption, img):not([aria-hidden="true"] *)')) {
         const { top, bottom, height } = element.getBoundingClientRect();
         if (!height || bottom <= readingLine - 16 || top >= innerHeight) continue;
         const distance = Math.abs(top - readingLine);

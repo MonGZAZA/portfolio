@@ -3,6 +3,7 @@ export function initInteractions() {
   if (portrait) initPortraitZoom(portrait, portrait.closest('.hero'));
   document.querySelectorAll('.rice-image').forEach(image => initPortraitZoom(image, image));
   initCertificatePreview();
+  initProjectPageDetails();
   document.querySelectorAll('[data-project-tabs]').forEach(section => {
     const tablist = section.querySelector('[role="tablist"]');
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];
@@ -33,6 +34,7 @@ export function initInteractions() {
       });
     });
   });
+  initRiceEventGallery();
 
   // Pointer-tracking spotlight glow on cards
   const cards = document.querySelectorAll('.card[data-spotlight]');
@@ -46,6 +48,74 @@ export function initInteractions() {
       card.style.setProperty('--pointer-y', `${y}%`);
     });
   });
+}
+
+function initRiceEventGallery() {
+  const section = document.querySelector('[data-rice-events]');
+  if (!section) return;
+  const gallery = section.querySelector('#rice-event-gallery');
+  const title = gallery.querySelector('h3');
+  const titles = [...title.querySelectorAll('[data-gallery-title]')];
+  const reset = gallery.querySelector('[data-event-gallery-reset]');
+  const groups = [...gallery.querySelectorAll('[data-project-tabs]')];
+  let current;
+  const select = link => {
+    current?.removeAttribute('aria-current');
+    current = link;
+    current?.setAttribute('aria-current', 'true');
+    const id = `rice-gallery-${link?.dataset.eventGallery || 'all'}`;
+    for (const group of groups) group.hidden = group.id !== id;
+    for (const label of titles) label.hidden = label.dataset.galleryTitle !== id;
+    reset.hidden = !link;
+    if (link) document.getElementById(id).querySelector('[role="tab"]').click();
+  };
+  for (const link of section.querySelectorAll('[data-event-gallery]')) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      select(link);
+      if (matchMedia('(max-width: 760px)').matches) {
+        title.focus({ preventScroll: true });
+        title.scrollIntoView({ block: 'start' });
+      }
+    });
+  }
+  reset.addEventListener('click', () => {
+    const previous = current;
+    select();
+    previous?.focus();
+  });
+}
+
+function initProjectPageDetails() {
+  const study = document.querySelector('.rice-study, .vision-study');
+  if (!study) return;
+  const flip = study.querySelector('.rice-brochure-flip');
+  if (flip) {
+    const faces = flip.querySelectorAll('.rice-brochure-face');
+    const labels = flip.querySelectorAll('.rice-brochure-action > span');
+    flip.addEventListener('click', () => {
+      const reversed = flip.classList.toggle('is-flipped');
+      faces[0].setAttribute('aria-hidden', String(reversed));
+      faces[1].setAttribute('aria-hidden', String(!reversed));
+      labels[0].hidden = reversed;
+      labels[1].hidden = !reversed;
+    });
+  }
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const rules = study.querySelectorAll('.rice-citation, .rice-section, .rice-results, .rice-results > div, .rice-event + .rice-event, .rice-footer');
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('rice-rule-drawn');
+      observer.unobserve(target);
+    }
+  });
+  for (const rule of rules) {
+    rule.classList.add('rice-rule-pending');
+    observer.observe(rule);
+  }
 }
 
 function initCertificatePreview() {
@@ -65,9 +135,10 @@ function initCertificatePreview() {
       const name = new URL(link.href).pathname.split('/').at(-1);
       const preview = document.createElement('img');
       preview.alt = document.getElementById(link.getAttribute('aria-labelledby').split(' ')[0]).textContent.trim();
-      preview.src = name.endsWith('.pdf')
+      preview.src = link.dataset.certificatePreview || (name.endsWith('.pdf')
         ? `/media/rice-events/previews/${name.replace(/\.pdf$/, '.webp')}`
-        : link.href;
+        : link.href);
+      preview.addEventListener('load', () => preview.classList.add('rice-preview-loaded'), { once: true });
       preview.addEventListener('error', () => preview.remove(), { once: true });
       body.replaceChildren(preview);
       dialog.showModal();

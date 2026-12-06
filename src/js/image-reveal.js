@@ -1,6 +1,6 @@
 import { prepareImagePixels } from './image-reveal-pixels.js';
 
-const duration = 1400;
+const duration = Math.round(1400 / 1.3);
 const maxActive = 2;
 
 function canvasFor(width, height, className = '') {
@@ -146,6 +146,7 @@ function revealImageGroup(group, loadPixels, motion) {
     if (!entry.isIntersecting) return;
     observer.disconnect();
     const pixels = await Promise.allSettled(photos.map(async photo => {
+      if (photo.loading === 'lazy') photo.loading = 'eager';
       await photo.decode();
       return loadPixels(photo);
     }));
@@ -172,7 +173,7 @@ function revealImageGroup(group, loadPixels, motion) {
 export function initImageReveals() {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches || !('IntersectionObserver' in window)) return;
-  const images = [...document.querySelectorAll('main img:not(.skill-tag-icon, .education-emblem, .rice-event-logo)')]
+  const images = [...document.querySelectorAll('main img:not(.skill-tag-icon, .education-emblem, .rice-event-logo, .rice-gallery-thumb)')]
     .filter(photo => !photo.closest('[data-image-reveal-group]'));
   const groups = document.querySelectorAll('[data-image-reveal-group]');
   if (!images.length && !groups.length) return;
@@ -200,12 +201,14 @@ export function initImageReveals() {
           settle(frame);
           schedule();
         };
-        active.set(frame, complete);
+        // If the frame leaves view during decoding, let it retry on re-entry.
+        const cancelPreparation = () => active.delete(frame);
+        active.set(frame, cancelPreparation);
         photo.decode().then(() => {
-          if (active.get(frame) === complete) return loadPixels(photo);
+          if (active.get(frame) === cancelPreparation) return loadPixels(photo);
         }).then(pixels => {
           requestAnimationFrame(() => {
-            if (active.get(frame) !== complete) return;
+            if (active.get(frame) !== cancelPreparation) return;
             try {
               const finish = pixels && playImageReveal(frame, photo, pixels, complete);
               if (finish) active.set(frame, finish);
@@ -216,7 +219,7 @@ export function initImageReveals() {
             }
           });
         }).catch(() => {
-          if (active.get(frame) === complete) complete();
+          if (active.get(frame) === cancelPreparation) complete();
         });
         if (active.size < maxActive) schedule();
         break;

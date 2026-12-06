@@ -11,6 +11,7 @@ const framesPerCharacter = referenceFrameRate * introPlaybackRate / introCharact
 export const introSubtitleCharactersPerSecond = 100;
 const subtitleFramesPerCharacter = referenceFrameRate * introPlaybackRate / introSubtitleCharactersPerSecond;
 const followUpFramesPerCharacter = referenceFrameRate * introPlaybackRate / 130;
+const fastFollowUpFramesPerCharacter = referenceFrameRate * introPlaybackRate / 160;
 const trailingCursorFrames = 15;
 const textureCache = new Map();
 
@@ -95,8 +96,12 @@ function assignTimeline(lines) {
     const bodyIndex = profileLines.indexOf(line);
     line.firstCharacter = character;
     line.startFrame = frame;
-    line.framesPerCharacter = isFollowUp ? followUpFramesPerCharacter
-      : bodyIndex >= 0 ? subtitleFramesPerCharacter : framesPerCharacter;
+    if (isFollowUp) {
+      line.framesPerCharacter = line.element.closest('[data-reveal-speed="fast"]')
+        ? fastFollowUpFramesPerCharacter : followUpFramesPerCharacter;
+    } else {
+      line.framesPerCharacter = bodyIndex >= 0 ? subtitleFramesPerCharacter : framesPerCharacter;
+    }
     character += line.glyphs.length;
     frame += line.glyphs.length * line.framesPerCharacter;
     line.endFrame = frame;
@@ -504,6 +509,8 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
 
   const endFrame = assignTimeline(lines);
   const hasActions = intro.querySelector('[data-waveform-actions]');
+  const rule = intro.querySelector('[data-waveform-rule]');
+  const ruleStart = rule && lines.find(line => rule.contains(line.element))?.startFrame;
   const characterAtFrame = frame => {
     const line = lines.find(line => frame < line.endFrame) ?? lines.at(-1);
     return line.firstCharacter + (frame - line.startFrame) / line.framesPerCharacter;
@@ -544,6 +551,7 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
     lastFrame: endFrame + trailingCursorFrames,
     characterAtFrame,
     render(frame, updateText = true, updateWave = true) {
+      if (ruleStart != null && frame >= ruleStart) rule.classList.add('rice-rule-in-sync');
       if (hasActions && frame >= endFrame && !intro.classList.contains('waveform-actions-ready')) {
         intro.classList.add('waveform-actions-ready');
       }
@@ -730,7 +738,7 @@ function initScrollWaveforms(motion) {
       if (!isIntersecting || !target.classList.contains('is-waveform-pending')) continue;
       observer.unobserve(target);
       target.classList.remove('is-waveform-pending');
-      const player = createIntroReveal(target, [...target.querySelectorAll('h2, h3, p, [data-waveform-text]')]);
+      const player = createIntroReveal(target, [...target.querySelectorAll(':is(h2, h3, p, [data-waveform-text]):not([data-reveal-static] *)')]);
       if (!player) continue;
       const finish = () => {
         cancel();

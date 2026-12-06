@@ -40,7 +40,7 @@ const skillSymbols = {
  'English (C1)': 'M2 4h12v7H8l-3 2v-2H2z M5 7h6',
 };
 
-function skillTag(skill) {
+export function skillTag(skill) {
  const logos = skillLogos[skill];
  const symbol = skillSymbols[skill];
  let icon = '';
