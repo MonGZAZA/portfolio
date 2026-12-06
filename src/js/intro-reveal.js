@@ -611,7 +611,7 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
   };
 }
 
-function playReveal(player, finish, firstFrame = 0) {
+function playReveal(player, finish, firstFrame = 0, shouldPaint = () => true) {
   const start = performance.now();
   let callback;
   let previousFrame = -1;
@@ -621,7 +621,7 @@ function playReveal(player, finish, firstFrame = 0) {
     if (frame > player.lastFrame) return finish();
     const animationFrame = Math.floor(frame);
     const character = Math.floor(player.characterAtFrame(frame));
-    if (animationFrame !== previousFrame || character !== previousCharacter) {
+    if (shouldPaint() && (animationFrame !== previousFrame || character !== previousCharacter)) {
       player.render(frame, character !== previousCharacter, animationFrame !== previousFrame);
       previousFrame = animationFrame;
       previousCharacter = character;
@@ -733,20 +733,28 @@ function initScrollWaveforms(motion) {
   const rows = document.querySelectorAll('[data-scroll-waveform]');
   if (!rows.length) return;
   const playing = new Map();
+  const visible = new Set();
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visible.add(target);
+      else visible.delete(target);
       if (!isIntersecting || !target.classList.contains('is-waveform-pending')) continue;
-      observer.unobserve(target);
       target.classList.remove('is-waveform-pending');
       const player = createIntroReveal(target, [...target.querySelectorAll(':is(h2, h3, p, [data-waveform-text]):not([data-reveal-static] *)')]);
-      if (!player) continue;
+      if (!player) {
+        observer.unobserve(target);
+        visible.delete(target);
+        continue;
+      }
       const finish = () => {
         cancel();
         player.destroy();
         playing.delete(target);
+        observer.unobserve(target);
+        visible.delete(target);
       };
       player.render(startFrame);
-      const cancel = playReveal(player, finish, startFrame);
+      const cancel = playReveal(player, finish, startFrame, () => visible.has(target));
       playing.set(target, finish);
     }
   }, { threshold: 0.2, rootMargin: '0px 0px -24px' });
