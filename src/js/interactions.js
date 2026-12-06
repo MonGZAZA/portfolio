@@ -82,40 +82,35 @@ function initRiceEventGallery() {
   const reset = gallery.querySelector('[data-event-gallery-reset]');
   const groups = [...gallery.querySelectorAll('[data-project-tabs]')];
   let current;
-  let selection = 0;
-  const select = async link => {
-    const request = ++selection;
+  const select = link => {
     const id = `rice-gallery-${link?.dataset.eventGallery || 'all'}`;
     const group = document.getElementById(id);
     const tab = group.querySelector(link ? '[role="tab"]' : '[role="tab"][aria-selected="true"]');
-    gallery.setAttribute('aria-busy', 'true');
-    await waitForImages(panelForTab(tab).querySelectorAll('img'));
-    if (request !== selection) return false;
     current?.removeAttribute('aria-current');
     current = link;
     current?.setAttribute('aria-current', 'true');
     for (const panel of groups) panel.hidden = panel !== group;
     for (const label of titles) label.hidden = label.dataset.galleryTitle !== id;
     reset.hidden = !link;
-    panelForTab(tab).removeAttribute('data-pending-tab-image');
+    const panel = panelForTab(tab);
+    waitForImages(panel.querySelectorAll('img')).then(() => panel.removeAttribute('data-pending-tab-image'));
     if (link) tab.click();
-    gallery.removeAttribute('aria-busy');
-    return true;
   };
   for (const link of section.querySelectorAll('[data-event-gallery]')) {
-    link.addEventListener('click', async event => {
+    link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (!await select(link)) return;
+      select(link);
       if (matchMedia('(max-width: 760px)').matches) {
         title.focus({ preventScroll: true });
         title.scrollIntoView({ block: 'start' });
       }
     });
   }
-  reset.addEventListener('click', async () => {
+  reset.addEventListener('click', () => {
     const previous = current;
-    if (await select()) previous?.focus();
+    select();
+    previous?.focus();
   });
 }
 
