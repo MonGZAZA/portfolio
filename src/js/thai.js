@@ -47,7 +47,7 @@ const labels = {
   'BioForm prototype': 'ต้นแบบ BioForm',
   'Three-tier BioForm bin with illustrations of food scraps and larvae': 'ถัง BioForm สามชั้นพร้อมภาพประกอบเศษอาหารและตัวอ่อน',
   Projects: 'โปรเจกต์',
-  'Open CV (PDF)': 'เปิดประวัติการศึกษาและผลงาน (PDF)',
+  'Open Resume (PDF)': 'เปิดประวัติการศึกษาและผลงาน (PDF)',
   'View project': 'ดูรายละเอียดโปรเจกต์', 'All projects': 'ผลงานทั้งหมด', 'What I did': 'สิ่งที่ผมทำ',
   Results: 'ผลลัพธ์', 'Photos and documents': 'ภาพและเอกสาร', 'Related timeline entry': 'ดูเหตุการณ์ที่เกี่ยวข้อง',
   'Key results': 'ผลลัพธ์สำคัญ',
