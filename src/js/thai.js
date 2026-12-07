@@ -244,7 +244,6 @@ const labels = {
   "PCSHS Phetchaburi emblem": "ตราโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย เพชรบุรี",
   "Emblem of Princess Chulabhorn Science High School Phetchaburi": "ตราโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย เพชรบุรี",
   "A sample image of rice paddy used in the moisture project": "ภาพตัวอย่างข้าวเปลือกที่ใช้ในโครงงานวัดความชื้น",
-  "Chulalongkorn University emblem": "ตราจุฬาลงกรณ์มหาวิทยาลัย",
   "Emblem of Chulalongkorn University": "ตราจุฬาลงกรณ์มหาวิทยาลัย",
   "YSC regional certificate": "เกียรติบัตร YSC รอบภูมิภาค",
   "Certificate from the YSC Western Region proposal round": "เกียรติบัตรโครงการ YSC รอบพิจารณาข้อเสนอภาคตะวันตก",

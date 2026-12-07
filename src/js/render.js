@@ -90,7 +90,7 @@ function journeyMarkup(journey, projects, events) {
       </div>
       ${chapter.photos?.length ? `<div class="journey-entry-photos">${chapter.photos.map(photo => `<figure${photo.emblem ? ' class="journey-emblem"' : ''}>
        <img src="${e(photo.src)}" alt="${e(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async">
-       <figcaption>${e(photo.caption)}</figcaption>
+       ${photo.caption ? `<figcaption>${e(photo.caption)}</figcaption>` : ''}
       </figure>`).join('')}</div>` : ''}
      </article>
     </li>`;
@@ -137,7 +137,7 @@ export function renderPortfolio(data, document = globalThis.document) {
   <div data-scroll-waveform><h2 id="home-education-heading">Education</h2></div>
   <ul role="list">
    <li data-scroll-waveform>
-    <img class="education-emblem" src="/media/chulalongkorn-emblem.webp" alt="" width="48" height="48">
+    <img class="education-emblem university-emblem" src="/media/chulalongkorn-emblem.webp" alt="" width="158" height="240">
     <div>
      <h3>Chulalongkorn University</h3>
      <p data-reveal-subtitle>B.Eng. Computer Engineering &amp; Digital Technology</p>
