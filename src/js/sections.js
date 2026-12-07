@@ -1,7 +1,7 @@
 export const sections = [
   { id: 'top', path: '/', en: 'Home', th: 'หน้าแรก' },
   { id: 'about', path: '/about/', en: 'About', th: 'เกี่ยวกับผม' },
-  { id: 'projects', path: '/work/', en: 'Work', th: 'ผลงาน' },
+  { id: 'projects', path: '/work/', en: 'Projects', th: 'ผลงาน' },
   { id: 'journey', path: '/journey/', en: 'Journey', th: 'เส้นทางของผม' },
   { id: 'awards', path: '/awards/', en: 'Awards', th: 'รางวัล' },
   { id: 'skills', path: '/skills/', en: 'Skills', th: 'ทักษะ' },

@@ -1,6 +1,6 @@
 const labels = {
   'Portrait of Kirati Pothidang': 'ภาพถ่ายของกิรติ โพธิแดง',
-  Home: 'หน้าแรก', About: 'เกี่ยวกับผม', Work: 'ผลงาน', Journey: 'เส้นทาง',
+  Home: 'หน้าแรก', About: 'เกี่ยวกับผม', Journey: 'เส้นทาง',
   Skills: 'ทักษะ',
   Education: 'การศึกษา',
   'Sa-nguan Ying School': 'โรงเรียนสงวนหญิง',
