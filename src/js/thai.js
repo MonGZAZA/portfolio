@@ -241,7 +241,6 @@ const labels = {
   'VisionAlign placed first runner-up.': 'VisionAlign ได้รองชนะเลิศอันดับ 1',
   'I presented the MoistureMate research at the conference.': 'ผมนำเสนองานวิจัย MoistureMate ในงานประชุม',
   'I participated with the rice-moisture project.': 'ผมเข้าร่วมงานด้วยโครงงานประเมินความชื้นข้าวเปลือก',
-  "PCSHS Phetchaburi emblem": "ตราโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย เพชรบุรี",
   "Emblem of Princess Chulabhorn Science High School Phetchaburi": "ตราโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย เพชรบุรี",
   "A sample image of rice paddy used in the moisture project": "ภาพตัวอย่างข้าวเปลือกที่ใช้ในโครงงานวัดความชื้น",
   "Emblem of Chulalongkorn University": "ตราจุฬาลงกรณ์มหาวิทยาลัย",
