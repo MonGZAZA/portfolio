@@ -174,7 +174,7 @@ export function initImageReveals() {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches || !('IntersectionObserver' in window)) return;
   const images = [...document.querySelectorAll('main img:not(.skill-tag-icon, .education-emblem, .rice-event-logo, .rice-gallery-thumb)')]
-    .filter(photo => !photo.closest('[data-image-reveal-group]'));
+    .filter(photo => !photo.closest('[data-image-reveal-group], .journey-emblem'));
   const groups = document.querySelectorAll('[data-image-reveal-group]');
   if (!images.length && !groups.length) return;
   const loadPixels = imagePixelLoader();
