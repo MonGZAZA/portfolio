@@ -627,6 +627,9 @@ html[data-theme="dark"] #journey { --journey-accent: #9dc9ed; }
   font-size: 1.1rem;
   font-weight: 650;
 }
+.home-experience-entry + .home-experience-entry {
+  margin-block-start: 0.9rem;
+}
 #hero-root > .hero-portrait {
   --portrait-effect-center: 34%;
   grid-area: 1 / 2;

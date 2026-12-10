@@ -1,0 +1,231 @@
+%-------------------------
+% Curriculum Vitae in LaTeX
+% Author : Sourabh Bajaj
+% License : MIT
+%------------------------
+
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+
+\pagestyle{fancy}
+\fancyhf{} % Clear all header and footer fields
+\fancyfoot[C]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.35in}
+\addtolength{\evensidemargin}{-0.35in}
+\addtolength{\textwidth}{0.7in}
+\addtolength{\topmargin}{-.45in}
+\addtolength{\textheight}{0.9in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generated PDF is machine readable/ATS parsable
+
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[2]{
+    \item\normalsize{
+    \textbf{#1}{: #2 \vspace{0pt}}
+  }
+}
+
+% Just in case someone needs a heading that does not need to be in a list
+\newcommand{\resumeHeading}[4]{
+    \begin{tabular*}{0.99\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\normalsize #3} & \textit{\normalsize #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\normalsize #3} & \textit{\normalsize #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small #1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeItemPlain}[1]{
+  \item\normalsize{
+    {#1 \vspace{0pt}}
+  }
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=11pt,itemsep=3pt,topsep=6pt,parsep=0pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=22pt,itemsep=2pt,topsep=4pt,parsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\newcommand{\projectHeading}[2]{%
+  \item\begin{tabularx}{\linewidth}[t]{@{}>{\raggedright\arraybackslash}X@{\hspace{12pt}}r@{}}
+  \textbf{#1} & \textit{\normalsize #2}
+  \end{tabularx}\vspace{-3pt}}
+\hypersetup{pdftitle={Kirati Pothidang - Curriculum Vitae},pdfauthor={Kirati Pothidang}}
+
+\newcommand{\datedRow}[2]{%
+  \begin{tabularx}{\linewidth}[t]{@{}>{\raggedright\arraybackslash}X@{\hspace{10pt}}r@{}}
+  #1 & \textit{\normalsize #2}
+  \end{tabularx}}
+\newcommand{\datedItem}[2]{\item\normalsize\datedRow{#1}{#2}}
+\newcommand{\datedHeading}[2]{\item\datedRow{\textbf{#1}}{#2}}
+\begin{document}
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\Large Kirati Pothidang} & Email: \href{mailto:pkirati711@gmail.com}{pkirati711@gmail.com}\\
+  \href{https://www.linkedin.com/in/kirati-pothidang}{linkedin.com/in/kirati-pothidang} & Mobile: \href{tel:+66626626431}{+66 62 662 6431}\\
+  Bangkok, Thailand & Website: \href{https://mongzaza.github.io/}{mongzaza.github.io}
+\end{tabular*}
+\section{Education}
+\resumeSubHeadingListStart
+\resumeSubheading{Chulalongkorn University}{Thailand}{Bachelor of Engineering in Computer Engineering and Digital Technology}{Expected graduation: 2030}
+\resumeSubheading{Surrey Business School, University of Surrey}{United Kingdom}{ODOS fully funded exchange program}{Apr 2026 - May 2026}
+\resumeItemListStart
+\resumeItemPlain{Studied entrepreneurship, innovation, and global business.}
+\resumeItemListEnd
+\resumeSubheading{Princess Chulabhorn Science High School, Phetchaburi}{Thailand}{GPA: 3.99 / 4.00}{May 2023 - Mar 2026}
+\resumeSubHeadingListEnd
+\section{Experience}
+\resumeSubHeadingListStart
+\resumeSubheading{True Innovation Center}{Bangkok, Thailand}{True Alpha Co-Build - Computer Vision Team Member}{Sep 2026 - Present}
+\resumeItemListStart
+\resumeItemPlain{Developing human detection and tracking for a humanoid robot that greets visitors and guides them to exhibition booths.}
+\resumeItemPlain{Designing visitor recognition to help the robot distinguish among people during interactions.}
+\resumeItemPlain{Defining the vision module so it can integrate with the robot's shared interaction system.}
+\resumeItemListEnd
+\resumeSubheading{National Electronics and Computer Technology Center (NECTEC)}{Pathum Thani, Thailand}{Student Research Intern}{Mar 2025 - May 2025}
+\resumeItemListStart
+\resumeItemPlain{Compared OCR tools and image-based approaches for detecting on-screen text and classifying TV programs from broadcast frames for NBTC research.}
+\resumeItemPlain{Evaluated image-processing methods including preprocessing, object detection, multimodal AI, and feature analysis.}
+\resumeItemPlain{Received an Excellent performance evaluation from the supervising researcher.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\section{Projects}
+\resumeSubHeadingListStart
+\projectHeading{Rice Paddy Moisture Estimation - Statistical Prediction Model}{Mar 2024 - Feb 2026}
+\resumeItemListStart
+\resumeItemPlain{Developed a statistical model to estimate rice paddy moisture from image-based color features without destructive sampling.}
+\resumeItemPlain{Evaluated model performance with regression metrics (R\textsuperscript{2} = 0.84).}
+\resumeItemPlain{Authored and presented the research at the 20th IEEE International Joint Symposium on Artificial Intelligence and Natural Language Processing (ISAI-NLP 2025).}
+\resumeItemPlain{Integrated the model into a Flutter mobile application for agricultural use.}
+\resumeItemListEnd
+\projectHeading{VisionAlign - Eye-Tracking Strabismus Screening and Therapy}{Dec 2024 - Jan 2026}
+\resumeItemListStart
+\resumeItemPlain{Built a cross-platform Flutter app for AI-assisted strabismus screening and interactive vision therapy using gaze estimation.}
+\resumeItemPlain{Built a clinician portal to review therapy attempts, monitor progress, and manage treatment records remotely.}
+\resumeItemPlain{Integrated Firebase for account management and clinician follow-up.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\section{Skills}
+\resumeSubHeadingListStart
+\resumeItem{Technical Areas}{Computer Vision, Image Processing, Machine Learning, Full-Stack Development, Mobile Development, Data Analysis}
+\resumeItem{Programming Languages}{Python, C++, Dart, HTML, CSS, Swift, JavaScript}
+\resumeItem{Tools and Frameworks}{Firebase, Flutter, React, Vite, SPSS, Visual Studio Code, Xcode, Unreal Engine 5, Blender}
+\resumeItem{Languages}{Thai (Native), English (Professional)}
+\resumeSubHeadingListEnd
+
+\newpage
+\renewcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=11pt,itemsep=0pt,topsep=4pt,parsep=0pt]}
+\renewcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=19pt,itemsep=0pt,topsep=1pt,parsep=0pt]}
+\renewcommand{\resumeItemListEnd}{\end{itemize}\vspace{0pt}}
+\section{Honors, Awards and Competitions}
+\resumeSubHeadingListStart
+\datedItem{Selected for the High School Visit Program at CERN by the Synchrotron Light Research Institute; declined due to a schedule conflict}{Mar 2026}
+\datedItem{Two Gold Medals, Thailand I-New Gen Award 2026 by NRCT, Thailand}{Jan 2026}
+\datedItem{Participant, Thailand-Japan Student Science Fair 2025 by OBEC, Thailand}{Dec 2025}
+\datedItem{Winner, AI Mystery Box Hackathon at KMITL}{Nov 2025}
+\datedItem{First Runner-up, Future Invention of Next Gen Entrepreneur (FINE 2025), UTCC}{Nov 2025}
+\datedItem{Gold Medal, World Youth Invention and Innovation Award 2025 by IYSA, Indonesia}{Oct 2025}
+\datedItem{Gold Medal, 5th PCSHS Science Symposium 2025, Thailand}{Oct 2025}
+\datedItem{Bronze Medal, Taiwan Innotech Expo 2025 by TAITRA, Taiwan}{Oct 2025}
+\datedItem{Gold Medal, Indonesia Inventors Day 2025 by INNOPA, Indonesia}{Sep 2025}
+\datedItem{Third Runner-up, Agricultural Innovation Idea Pitching, KMITL Future Innovator 2025}{Aug 2025}
+\datedItem{Second Runner-up, Mathematics Project Presentation Contest by Silpakorn University, Thailand}{Aug 2025}
+\datedItem{Silver Medal, Change Innovation Awards 2025 by Change Education, Thailand}{Aug 2025}
+\datedItem{Gold Medal, AI Innovation Project Competition, Nakhon Sawan Rajabhat University}{Aug 2025}
+\datedItem{Top 20 Teams, Samsung Solve for Tomorrow 2025}{Aug 2025}
+\datedItem{Consolation Award, Mathematics Competition by Phetchaburi Rajabhat University}{Aug 2025}
+\datedItem{Consolation Award, Mathematical Modelling Challenge 2025 by MWIT}{Jul - Aug 2025}
+\datedItem{Consolation Award, CEDT Innovation Summit 2025 by Chulalongkorn University, Thailand}{May 2025}
+\datedItem{Participant, SUT Astro Coding Challenge by Suranaree University of Technology}{Mar 2025}
+\datedItem{Bronze Medal, 13th Thailand Mathematics Contest}{Feb 2025}
+\datedItem{First Runner-up, Mathematics Oral Project Presentation at the 14th BGU-PCSHS Phetchaburi Project Fair}{Jan 2025}
+\datedItem{Finalist, Micro:bit Innovation Contest by KMITL}{Aug 2024}
+\datedItem{Gold Medal, Science Academic Quiz Competition at the 71st National Student Arts and Crafts Fair}{Jan 2024}
+\datedItem{Participant, Creating and Controlling Arduino-Based Tractor Competition by KU Kamphaeng Saen Campus}{Dec 2023}
+\resumeSubHeadingListEnd
+\section{Academic Programs}
+\resumeSubHeadingListStart
+\datedHeading{Carbon Literacy Project by Manchester Metropolitan University (The Pagoda)}{Jul 2025}
+\resumeItemListStart
+\resumeItemPlain{Selected as a school representative for certified training in climate science, carbon reduction, and sustainable decision-making.}
+\resumeItemPlain{Completed the assessment and earned Carbon Literate status.}
+\resumeItemListEnd
+\datedHeading{KOSEN Global Camp 2024 at National Institute of Technology, Ibaraki College, Japan}{2024}
+\resumeItemListStart
+\resumeItemPlain{Represented the school at an international camp focused on engineering, sustainability, and cross-cultural collaboration.}
+\resumeItemPlain{Joined engineering workshops, visited KOSEN Ibaraki College and JAMSTEC, and worked on projects with students from other countries.}
+\resumeItemListEnd
+\datedHeading{Young Innovators Development Program at PCSHS, Arkki International}{May 2024 - Feb 2025}
+\resumeItemListStart
+\resumeItemPlain{Completed design-thinking workshops in creative problem-solving and human-centered design.}
+\resumeItemPlain{Developed solutions through collaborative, project-based learning.}
+\resumeItemListEnd
+\datedHeading{NARIT Astronomical Society Camp (NARIT)}{Jan - Jun 2024}
+\resumeItemListStart
+\resumeItemPlain{Took part in astronomy workshops and observing activities covering astrophysics, telescope operation, and astronomical research.}
+\resumeItemPlain{Practiced observational techniques and scientific inquiry.}
+\resumeItemListEnd
+\datedHeading{The 8th Space Camp by Geo-Informatics and Space Technology Development Agency}{May 2024}
+\resumeItemListStart
+\resumeItemPlain{Studied space technology, satellite applications, remote sensing, and aerospace innovation.}
+\resumeItemPlain{Collaborated on team projects applying space science.}
+\resumeItemListEnd
+\datedHeading{Game Academy with Unreal Engine 5 by CAMT, Chiang Mai University}{Apr 2024}
+\resumeItemListStart
+\resumeItemPlain{Built game-development skills with Unreal Engine 5 through environment design and interactive gameplay exercises.}
+\resumeItemPlain{Explored development workflows through project work and technical workshops.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\section{Leadership, Service and Volunteering}
+\resumeSubHeadingListStart
+\datedItem{Invited to speak with junior students about mathematics project development}{Nov 2025}
+\datedItem{Helped organize an educational support initiative for students at an under-resourced school}{Aug 2025}
+\datedItem{Tutored chemistry for upper secondary school entrance examinations as part of a team}{Dec 2023}
+\resumeSubHeadingListEnd
+\end{document}

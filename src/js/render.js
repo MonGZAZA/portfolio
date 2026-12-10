@@ -114,9 +114,16 @@ export function renderPortfolio(data, document = globalThis.document) {
   <p class="intro-copy">I like building things to solve everyday problems.</p>
   <section class="home-experience" data-waveform-rule aria-labelledby="home-experience-heading">
     <h2 id="home-experience-heading" data-reveal-subtitle="follow-up">Experience</h2>
-    <p class="home-experience-role" data-reveal-subtitle="follow-up">Student Research Intern at NECTEC</p>
-    <p data-reveal-subtitle="follow-up">Mar — May 2025</p>
-    <p data-reveal-subtitle="follow-up">I tested ways to detect on-screen text and classify TV programs from broadcast frames.</p>
+    <div class="home-experience-entry">
+      <p class="home-experience-role" data-reveal-subtitle="follow-up">Computer Vision Team Member · True Alpha Co-Build</p>
+      <p data-reveal-subtitle="follow-up">True Innovation Center · Sep 2026 — Present</p>
+      <p data-reveal-subtitle="follow-up">I’m working on human detection, tracking, and recognition for a humanoid greeter and booth guide.</p>
+    </div>
+    <div class="home-experience-entry">
+      <p class="home-experience-role" data-reveal-subtitle="follow-up">Student Research Intern at NECTEC</p>
+      <p data-reveal-subtitle="follow-up">Mar — May 2025</p>
+      <p data-reveal-subtitle="follow-up">I tested ways to detect on-screen text and classify TV programs from broadcast frames.</p>
+    </div>
   </section>
  </div>
  <div class="hero-photo hero-portrait"><div class="portrait-plane"><div class="hero-photo-frame"><div class="portrait-photo"><img src="/media/kirati-portrait-edited.webp" alt="Portrait of Kirati Pothidang" width="780" height="975" fetchpriority="high"></div></div></div></div>
