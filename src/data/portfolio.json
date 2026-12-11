@@ -998,19 +998,21 @@
   ],
   "skills": [
     {
-      "group": "AI & Research",
+      "group": "Technical Expertise",
       "items": [
         "Computer Vision",
         "Image Processing",
         "Machine Learning",
-        "CLIP",
-        "YOLOv11",
         "OCR",
-        "Regression"
+        "Regression",
+        "Data Analysis",
+        "Statistical Modeling",
+        "Full-Stack Development",
+        "Mobile App Development"
       ]
     },
     {
-      "group": "Engineering",
+      "group": "Programming & Development",
       "items": [
         "Python",
         "C++",
@@ -1024,7 +1026,7 @@
       ]
     },
     {
-      "group": "Tools & Languages",
+      "group": "Tools & Spoken Languages",
       "items": [
         "VS Code",
         "Xcode",

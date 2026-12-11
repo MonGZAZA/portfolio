@@ -12,6 +12,10 @@ export const introSubtitleCharactersPerSecond = 100;
 const subtitleFramesPerCharacter = referenceFrameRate * introPlaybackRate / introSubtitleCharactersPerSecond;
 const followUpFramesPerCharacter = referenceFrameRate * introPlaybackRate / 130;
 const fastFollowUpFramesPerCharacter = referenceFrameRate * introPlaybackRate / 160;
+// Journey entries contain several paragraphs. Keep their character reveal
+// legible, while avoiding the long, nearly-static pause on deep links.
+const journeyFollowUpFramesPerCharacter = referenceFrameRate * introPlaybackRate / 110;
+const journeyFastFollowUpFramesPerCharacter = referenceFrameRate * introPlaybackRate / 130;
 const trailingCursorFrames = 15;
 const textureCache = new Map();
 
@@ -97,10 +101,15 @@ function assignTimeline(lines) {
     line.firstCharacter = character;
     line.startFrame = frame;
     if (isFollowUp) {
-      line.framesPerCharacter = line.element.closest('[data-reveal-speed="fast"]')
-        ? fastFollowUpFramesPerCharacter : followUpFramesPerCharacter;
+      const isFast = line.element.closest('[data-reveal-speed="fast"]');
+      const isJourney = line.element.closest('#journey');
+      line.framesPerCharacter = isJourney
+        ? (isFast ? journeyFastFollowUpFramesPerCharacter : journeyFollowUpFramesPerCharacter)
+        : (isFast ? fastFollowUpFramesPerCharacter : followUpFramesPerCharacter);
     } else {
-      line.framesPerCharacter = bodyIndex >= 0 ? subtitleFramesPerCharacter : framesPerCharacter;
+      line.framesPerCharacter = line.element.matches('.journey-year-marker')
+        ? referenceFrameRate * introPlaybackRate / 12
+        : bodyIndex >= 0 ? subtitleFramesPerCharacter : framesPerCharacter;
     }
     if (line.element.dataset.revealSpeed === 'slow') line.framesPerCharacter *= 1.4;
     character += line.glyphs.length;
@@ -735,32 +744,56 @@ function initScrollWaveforms(motion) {
   if (!rows.length) return;
   const playing = new Map();
   const visible = new Set();
+  const delayed = new Map();
+  const reveal = target => {
+    if (!visible.has(target) || !target.classList.contains('is-waveform-pending')) return;
+    target.classList.remove('is-waveform-pending');
+    const selector = ':is(h2, h3, p, [data-waveform-text]):not([data-reveal-static] *)';
+    const text = [
+      ...(target.matches(selector) ? [target] : []),
+      ...target.querySelectorAll(selector),
+    ]
+      .filter(element => element.closest('[data-scroll-waveform]') === target);
+    const player = createIntroReveal(target, text);
+    if (!player) {
+      observer.unobserve(target);
+      visible.delete(target);
+      return;
+    }
+    const finish = () => {
+      cancel();
+      player.destroy();
+      playing.delete(target);
+      observer.unobserve(target);
+      visible.delete(target);
+    };
+    player.render(startFrame);
+    const cancel = playReveal(player, finish, startFrame, () => visible.has(target));
+    playing.set(target, finish);
+  };
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (isIntersecting) visible.add(target);
-      else visible.delete(target);
-      if (!isIntersecting || !target.classList.contains('is-waveform-pending')) continue;
-      target.classList.remove('is-waveform-pending');
-      const text = [...target.querySelectorAll(':is(h2, h3, p, [data-waveform-text]):not([data-reveal-static] *)')]
-        .filter(element => element.closest('[data-scroll-waveform]') === target);
-      const player = createIntroReveal(target, text);
-      if (!player) {
-        observer.unobserve(target);
+      else {
         visible.delete(target);
+        const timer = delayed.get(target);
+        if (timer) clearTimeout(timer);
+        delayed.delete(target);
         continue;
       }
-      const finish = () => {
-        cancel();
-        player.destroy();
-        playing.delete(target);
-        observer.unobserve(target);
-        visible.delete(target);
-      };
-      player.render(startFrame);
-      const cancel = playReveal(player, finish, startFrame, () => visible.has(target));
-      playing.set(target, finish);
+      if (!target.classList.contains('is-waveform-pending')) continue;
+      const delay = Math.max(0, Number(target.dataset.revealDelay) || 0);
+      if (delay && !delayed.has(target)) {
+        delayed.set(target, setTimeout(() => {
+          delayed.delete(target);
+          reveal(target);
+        }, delay));
+      } else reveal(target);
     }
-  }, { threshold: 0.2, rootMargin: '0px 0px -24px' });
+  // Journey rows can be taller than a mobile viewport, especially when their
+  // photo galleries are open. Start on first entry instead of waiting for an
+  // impossible 20% of the entire row to fit on screen.
+  }, { threshold: 0, rootMargin: '0px 0px -24px' });
 
   for (const row of rows) {
     row.classList.add('is-waveform-pending');
@@ -780,6 +813,8 @@ function initScrollWaveforms(motion) {
   motion.addEventListener('change', () => {
     if (!motion.matches) return;
     finishPlaying();
+    for (const timer of delayed.values()) clearTimeout(timer);
+    delayed.clear();
     observer.disconnect();
     for (const row of rows) row.classList.remove('is-waveform-pending');
   });
@@ -789,7 +824,7 @@ export function initIntroReveal() {
   const intro = document.querySelector('#hero-root .intro, [data-intro-reveal]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   initScrollWaveforms(motion);
-  if (!intro || motion.matches || location.hash.startsWith('#chapter-')) return;
+  if (!intro || motion.matches) return;
   if (intro.classList.contains('intro-signal-settled')) return;
   if (document.hidden) {
     document.addEventListener('visibilitychange', () => startIntroReveal(intro, motion), { once: true });

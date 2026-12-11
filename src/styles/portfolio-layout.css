@@ -317,6 +317,7 @@ html #hero-root .intro:not(.home-intro) .intro-copy {
 html[data-theme="dark"] #journey { --journey-accent: #9dc9ed; }
 
 .journey-introduction {
+  position: relative;
   padding-block-end: clamp(1.6rem, 4vw, 2.75rem);
   border-block-end: 1px solid var(--portfolio-rule);
 }
@@ -362,6 +363,56 @@ html[data-theme="dark"] #journey { --journey-accent: #9dc9ed; }
   color: var(--journey-accent);
   border-color: currentColor;
 }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes journey-divider-draw {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes journey-index-enter {
+    from { opacity: 0; transform: translateY(0.7rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes journey-year-change {
+    0% { opacity: 0.35; transform: translateY(0.35rem); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes journey-timeline-draw {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes journey-dot-arrive {
+    0% { opacity: 0; transform: scale(0.25); }
+    68% { opacity: 1; transform: scale(1.28); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .journey-introduction { border-block-end-color: transparent; }
+  .journey-introduction::after {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 1px;
+    background: var(--portfolio-rule);
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: journey-divider-draw 850ms cubic-bezier(.2,.75,.25,1) 560ms both;
+  }
+  #journey .year-jumps a {
+    opacity: 0;
+    animation: journey-index-enter 560ms cubic-bezier(.2,.75,.25,1) both;
+  }
+  #journey .year-jumps a:nth-child(1) { animation-delay: 680ms; }
+  #journey .year-jumps a:nth-child(2) { animation-delay: 770ms; }
+  #journey .year-jumps a:nth-child(3) { animation-delay: 860ms; }
+  #journey .year-jumps a:nth-child(4) { animation-delay: 950ms; }
+  #journey .sticky-year {
+    opacity: 0;
+    animation: journey-index-enter 680ms cubic-bezier(.2,.75,.25,1) 820ms both;
+  }
+  #journey .sticky-year.is-year-changing {
+    animation: journey-year-change 360ms cubic-bezier(.2,.75,.25,1) both;
+  }
+}
 #journey .timeline { position: relative; min-inline-size: 0; }
 #journey .timeline::before, #journey .timeline::after {
   content: '';
@@ -373,9 +424,16 @@ html[data-theme="dark"] #journey { --journey-accent: #9dc9ed; }
   pointer-events: none;
 }
 #journey .timeline::before { inset-block-end: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  #journey .timeline::before {
+    transform-origin: top center;
+    animation: journey-timeline-draw 850ms cubic-bezier(.2,.75,.25,1) 560ms both;
+  }
+}
 #journey .timeline::after {
   block-size: var(--journey-progress, 0px);
   background: var(--journey-accent);
+  transition: block-size 520ms ease-out;
 }
 #journey .timeline-item {
   padding: 0 0 clamp(1.4rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem);
@@ -395,6 +453,12 @@ html[data-theme="dark"] #journey { --journey-accent: #9dc9ed; }
 #journey .timeline-item:target::before {
   background: var(--journey-accent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--journey-accent) 22%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #journey .timeline-item.is-current::before {
+    animation: journey-dot-arrive 420ms cubic-bezier(.2,.75,.25,1) both;
+  }
+  #journey .timeline-item:first-child.is-current::before { animation-delay: 560ms; }
 }
 #journey .journey-year-marker {
   margin-block-end: 0.8rem;
@@ -453,11 +517,36 @@ html[data-theme="dark"] #journey { --journey-accent: #9dc9ed; }
 }
 #journey .journey-competition { padding-block-end: 0.85rem; }
 #journey .journey-competition h3 { font-size: clamp(1.12rem, 2vw, 1.5rem); }
+@media (prefers-reduced-motion: no-preference) {
+  #journey .journey-year-marker,
+  #journey .timeline-entry :is(h3, p, [data-waveform-text]) {
+    transition: opacity 460ms ease-out, transform 460ms ease-out;
+  }
+  #journey .journey-year-marker.is-waveform-pending,
+  #journey .timeline-entry.is-waveform-pending :is(h3, p, [data-waveform-text]) {
+    opacity: 0.18;
+    transform: translateY(9px);
+  }
+}
 #journey .chapter-resources details {
   margin-block-start: 0.55rem;
   padding-block-start: 0.25rem;
   border: 0;
 }
+#journey .chapter-resources summary {
+  display: inline-flex;
+  align-items: baseline;
+  list-style: none;
+}
+#journey .chapter-resources summary::-webkit-details-marker { display: none; }
+#journey .chapter-resources summary::marker { content: ""; }
+#journey .chapter-resources summary::after {
+  content: "▸";
+  flex: none;
+  margin-inline-start: 0.45em;
+  transition: transform 160ms ease;
+}
+#journey .chapter-resources details[open] > summary::after { transform: rotate(90deg); }
 #journey .chapter-media { display: flex; flex-wrap: wrap; max-inline-size: 100%; }
 #journey .chapter-media a { max-inline-size: 100%; }
 #journey :is(.chapter-media, .journey-entry-photos) img {
@@ -540,6 +629,24 @@ html[data-theme="dark"] #journey { --journey-accent: #9dc9ed; }
   inline-size: calc(100% + 40px);
   block-size: var(--wave-height, calc(100% + 40px));
   pointer-events: none;
+}
+
+/* Keep animated copy crisp on small screens: transparent text with a fine
+   scanline fill and even a fractional blur can rasterize softly on mobile. */
+@media (max-width: 650px) {
+  #hero-root .intro .intro-copy,
+  [data-intro-reveal] :is(h1, [data-reveal-subtitle]),
+  [data-scroll-waveform] :is(h2, h3, [data-reveal-subtitle]) {
+    background-image: none;
+    background-clip: border-box;
+    -webkit-background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .hero .intro-signal > .intro-copy,
+  [data-intro-reveal].intro-signal :is(h1, [data-reveal-subtitle]) {
+    filter: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -764,6 +871,7 @@ html #hero-root .home-intro h1 {
 
 @media (prefers-reduced-motion: no-preference) {
   [data-body-reveal-startup] :is(.rice-study, .vision-study) [data-scroll-waveform]:not(.intro-signal) :is(h2, h3, p, [data-waveform-text]),
+  [data-scroll-waveform].is-waveform-pending:is(h2, h3, p, [data-waveform-text]),
   [data-scroll-waveform].is-waveform-pending :is(h2, h3, p, [data-waveform-text]) {
     clip-path: inset(0 100% 0 0);
   }

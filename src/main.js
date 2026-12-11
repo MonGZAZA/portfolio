@@ -163,6 +163,10 @@ async function startPageReveals() {
   initImageReveals();
   initBodyReveals();
   root.removeAttribute('data-media-startup');
+  const anchor = location.hash.startsWith('#chapter-')
+    ? document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    : null;
+  if (anchor) requestAnimationFrame(() => anchor.scrollIntoView({ block: 'start', behavior: 'instant' }));
 }
 
 startPageReveals();

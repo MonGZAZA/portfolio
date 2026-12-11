@@ -316,7 +316,7 @@ const labels = {
   'School, research, and the places': 'ทั้งการเรียน การทำวิจัย', 'they’ve taken me.': 'และสถานที่ที่ได้ไป',
   'Jump to a year': 'ข้ามไปยังปี', All: 'ทั้งหมด', 'Photos & documents': 'ภาพและเอกสาร',
   RECOGNITION: 'รางวัล', 'Some proud moments.': 'รางวัลและการแข่งขัน', 'More awards & competitions': 'ดูรางวัลและการแข่งขันเพิ่มเติม',
-  'WHAT I WORK WITH': 'เครื่องมือและทักษะ', 'AI & Research': 'AI และงานวิจัย', Engineering: 'วิศวกรรม', 'Tools & Languages': 'เครื่องมือและภาษา',
+  'WHAT I WORK WITH': 'เครื่องมือและทักษะ', 'Technical Skills': 'ทักษะทางเทคนิค', 'Technical Expertise': 'ความเชี่ยวชาญทางเทคนิค', 'Research & Development': 'การวิจัยและพัฒนา', 'AI & Research': 'AI และงานวิจัย', 'AI & Data': 'AI และข้อมูล', Engineering: 'วิศวกรรม', 'Programming & Development': 'การเขียนโปรแกรมและพัฒนา', 'Tools & Languages': 'เครื่องมือและภาษา', 'Tools & Spoken Languages': 'เครื่องมือและภาษาที่ใช้สื่อสาร',
   'Bangkok, Thailand': 'กรุงเทพฯ ประเทศไทย', 'Back to top': 'กลับขึ้นด้านบน',
   'View NRCT gold certificate (PDF)': 'ดูเกียรติบัตรเหรียญทองจาก วช. (PDF)',
   'Read camera-ready paper (PDF)': 'อ่านบทความวิจัยฉบับเต็ม (PDF)',

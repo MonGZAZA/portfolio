@@ -27,6 +27,10 @@ const skillSymbols = {
  YOLOv11: 'M5 2H2v3m9-3h3v3M2 11v3h3m9-3v3h-3 M6 6h4v4H6z',
  OCR: 'M5 2H2v3m9-3h3v3M2 11v3h3m9-3v3h-3 M5 6h6M8 6v5',
  Regression: 'M2 2v12h12 M4 11l3-4 3 1 4-5',
+ 'Data Analysis': 'M2 14h12 M4 12V8h2v4 M7 12V4h2v8 M10 12V6h2v6',
+ 'Statistical Modeling': 'M2 13h12 M3 10l2-3 3 2 3-5 2 2 M3 10h.1 M5 7h.1 M8 9h.1 M11 4h.1',
+ 'Full-Stack Development': 'M2 3h12v4H2z M2 9h12v4H2z M4 5h.1 M4 11h.1 M7 5h5 M7 11h5',
+ 'Mobile App Development': 'M5 1.5h6a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z M7 3h2 M7 12.5h2',
  'Thai (Native)': 'M2 4h12v7H8l-3 2v-2H2z M5 7h6',
  'English (C1)': 'M2 4h12v7H8l-3 2v-2H2z M5 7h6',
 };
@@ -67,8 +71,8 @@ function journeyMarkup(journey, projects, events) {
     const firstInYear = chapter.year !== entries[index - 1]?.year;
     const projectLinks = number ? projects.filter(project => project.chapter === number) : [];
     return `<li id="${e(anchor)}" class="timeline-item${firstInYear ? ' journey-year-start' : ''}" data-year="${e(chapter.year)}">
-     ${firstInYear ? `<p class="journey-year-marker" aria-hidden="true">${e(chapter.year)}</p>` : ''}
-     <article class="timeline-entry${chapter.photos?.length ? ' journey-with-photos' : ''}${!number ? ' journey-competition' : ''}" data-scroll-waveform data-reveal-speed="fast" aria-labelledby="${e(anchor)}-title">
+     ${firstInYear ? `<p class="journey-year-marker" data-scroll-waveform data-reveal-speed="fast"${number === 1 ? ' data-reveal-delay="1550"' : ''} aria-hidden="true">${e(chapter.year)}</p>` : ''}
+     <article class="timeline-entry${chapter.photos?.length ? ' journey-with-photos' : ''}${!number ? ' journey-competition' : ''}" data-scroll-waveform data-reveal-speed="fast"${number === 1 ? ' data-reveal-delay="1550"' : ''} aria-labelledby="${e(anchor)}-title">
       <div class="journey-entry-copy">
       <div class="chapter-heading">
        <p class="project-meta" data-reveal-subtitle="follow-up">${e(chapter.period)} · ${e(chapter.category)}</p>
@@ -78,7 +82,7 @@ function journeyMarkup(journey, projects, events) {
       <p class="chapter-summary" data-reveal-subtitle="follow-up">${e(chapter.summary)}</p>
       ${chapter.detail ? `<p class="chapter-detail" data-reveal-subtitle="follow-up">${e(chapter.detail)}</p>` : ''}
       ${projectLinks.length || chapter.media?.length ? `<div class="chapter-resources">
-       ${projectLinks.map(project => `<a class="chapter-project-link" href="${projectUrl(project.id)}"><span data-waveform-text>View project: ${e(project.displayName)}</span><span class="chapter-link-arrow" aria-hidden="true">→</span></a>`).join('')}
+       ${projectLinks.map(project => `<a class="chapter-project-link" href="${projectUrl(project.id)}"><span data-waveform-text>View project: ${e(project.displayName)}</span><span class="chapter-link-arrow" data-waveform-actions aria-hidden="true">→</span></a>`).join('')}
        ${chapter.media?.length ? `<details>
         <summary><span data-waveform-text>Photos &amp; documents</span></summary>
         <div class="chapter-media" data-sequence>${chapter.media.map(item => `<a href="${e(item.href)}" target="_blank" rel="noreferrer">
@@ -115,8 +119,8 @@ export function renderPortfolio(data, document = globalThis.document) {
   <section class="home-experience" data-waveform-rule aria-labelledby="home-experience-heading">
     <h2 id="home-experience-heading" data-reveal-subtitle="follow-up">Experience</h2>
     <div class="home-experience-entry">
-      <p class="home-experience-role" data-reveal-subtitle="follow-up">Computer Vision Team Member · True Alpha Co-Build</p>
-      <p data-reveal-subtitle="follow-up">True Innovation Center · Sep 2026 — Present</p>
+      <p class="home-experience-role" data-reveal-subtitle="follow-up">Computer Vision Research Intern · True Innovation Center</p>
+      <p data-reveal-subtitle="follow-up">True Alpha Co-Build · Sep 2026 — Present</p>
       <p data-reveal-subtitle="follow-up">I’m working on human detection, tracking, and recognition for a humanoid greeter and booth guide.</p>
     </div>
     <div class="home-experience-entry">

@@ -84,6 +84,7 @@ function initJourneyProgress() {
   const yearLinks = [...document.querySelectorAll('[data-jump-year]')];
   let activeChapter;
   let frame = 0;
+  let hasInitializedProgress = false;
 
   const refresh = () => {
     const readingLine = window.innerHeight * 0.43;
@@ -95,18 +96,33 @@ function initJourneyProgress() {
     }
     const nextChapter = chapters[activeIndex];
     if (nextChapter && nextChapter !== activeChapter) {
+      const nextYear = nextChapter.dataset.year;
+      const yearChanged = activeChapter && yearLabel.textContent !== nextYear;
       activeChapter?.classList.remove('is-current');
       nextChapter.classList.add('is-current');
-      const year = nextChapter.dataset.year;
-      yearLabel.textContent = year;
+      yearLabel.textContent = nextYear;
+      if (yearChanged) {
+        yearLabel.classList.remove('is-year-changing');
+        void yearLabel.offsetWidth;
+        yearLabel.classList.add('is-year-changing');
+      }
       for (const link of yearLinks) {
-        if (link.dataset.jumpYear === year) link.setAttribute('aria-current', 'location');
+        if (link.dataset.jumpYear === nextYear) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       }
       activeChapter = nextChapter;
     }
     const distance = Math.max(0, Math.min(readingLine, positions[positions.length - 1]) - positions[0]);
-    timeline.style.setProperty('--journey-progress', (distance || 0) + 'px');
+    const progress = (distance || 0) + 'px';
+    if (!hasInitializedProgress) {
+      hasInitializedProgress = true;
+      timeline.style.setProperty('--journey-progress', '0px');
+      requestAnimationFrame(() => {
+        if (timeline.isConnected) timeline.style.setProperty('--journey-progress', progress);
+      });
+    } else {
+      timeline.style.setProperty('--journey-progress', progress);
+    }
   };
 
   const scheduleRefresh = () => {
