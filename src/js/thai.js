@@ -42,6 +42,26 @@ const labels = {
   'MMC 2025 model heatmap': 'แผนที่ความร้อนจากแบบจำลอง MMC 2025',
   'Color-coded heatmap from the MMC 2025 reforestation model': 'แผนที่ความร้อนแสดงผลจากแบบจำลองการฟื้นฟูป่า MMC 2025',
   'FlashEXPress on GitHub': 'FlashEXPress บน GitHub',
+  'micro:bit Fall-alert Project': 'โครงงาน micro:bit แจ้งเตือนการหกล้ม',
+  'A fall-alert device for older adults at home, developed for KMITL’s micro:bit competition.': 'อุปกรณ์แจ้งเตือนการหกล้มสำหรับผู้สูงอายุที่บ้าน พัฒนาสำหรับการแข่งขัน micro:bit ของ สจล.',
+  'Advanced in KMITL’s micro:bit competition': 'ผ่านเข้ารอบการแข่งขัน micro:bit ของ สจล.',
+  'View on Journey': 'ดูในเส้นทาง',
+  'View project poster (PDF)': 'ดูโปสเตอร์โครงงาน (PDF)',
+  'View project poster': 'ดูโปสเตอร์โครงงาน',
+  'I took part in the school open house as a member of the PCSHS Phetchaburi astronomy team.': 'ผมร่วมจัดงานเปิดบ้านวิชาการในฐานะสมาชิกทีมดาราศาสตร์ของ จภ. เพชรบุรี',
+  'In an online session, we explored how changes in energy, transport, and other policies affect projected emissions and warming using the En-ROADS climate simulator.': 'ในกิจกรรมออนไลน์ เราใช้แบบจำลองสภาพภูมิอากาศ En-ROADS เพื่อสำรวจว่าการเปลี่ยนแปลงนโยบายด้านพลังงาน การขนส่ง และด้านอื่น ๆ ส่งผลต่อการปล่อยก๊าซเรือนกระจกและอุณหภูมิที่คาดการณ์อย่างไร',
+  'En-ROADS online session': 'กิจกรรมออนไลน์ En-ROADS',
+  'En-ROADS climate simulator during an online session': 'แบบจำลองสภาพภูมิอากาศ En-ROADS ระหว่างกิจกรรมออนไลน์',
+  'Volunteer camp at Ban Tha Lao School': 'ค่ายอาสาที่โรงเรียนบ้านท่าลาว',
+  'I joined a volunteer camp at Ban Tha Lao School with fellow PCSHS Phetchaburi students.': 'ผมร่วมค่ายอาสาที่โรงเรียนบ้านท่าลาวกับเพื่อนนักเรียน จภ. เพชรบุรี',
+  '1 Aug 2025 · Service': '1 ส.ค. 2025 · กิจกรรมเพื่อส่วนรวม',
+  'Mega Food competition': 'การแข่งขันเมกะฟู้ดส์',
+  'Our team received second runner-up in the Mega Food competition at Kasetsart University Kamphaeng Saen.': 'ทีมของผมได้รับรางวัลรองชนะเลิศอันดับ 2 ในการแข่งขันเมกะฟู้ดส์ที่มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน',
+  '6 Dec 2024 · Competitions': '6 ธ.ค. 2024 · การแข่งขัน',
+  'Water-quality Monitoring Prototype': 'ต้นแบบระบบติดตามคุณภาพน้ำ',
+  'A faucet-mounted prototype using pH and TDS sensors to monitor water quality at a school dormitory.': 'ต้นแบบติดตั้งกับก๊อกน้ำ ใช้เซนเซอร์ pH และ TDS เพื่อตรวจสอบคุณภาพน้ำในหอพักโรงเรียน',
+  'Poster for the water-quality monitoring prototype': 'โปสเตอร์โครงงานต้นแบบระบบติดตามคุณภาพน้ำ',
+  'The fall-alert project team at the micro:bit competition': 'ทีมโครงงานแจ้งเตือนการหกล้มในการแข่งขัน micro:bit',
   'FlashEXPress logo': 'โลโก้ FlashEXPress',
   'FlashEXPress logo with stacked flashcards and a yellow lightning bolt': 'โลโก้ FlashEXPress รูปแฟลชการ์ดซ้อนกันและสายฟ้าสีเหลือง',
   'BioForm prototype': 'ต้นแบบ BioForm',
@@ -58,6 +78,8 @@ const labels = {
   'View media': 'ดูภาพ',
   'View event media': 'ดูภาพของกิจกรรม',
   Certificate: 'เกียรติบัตร',
+  'Phetchaburi student arts and crafts event · 2024': 'งานศิลปหัตถกรรมนักเรียน เพชรบุรี · 2024',
+  'KMITL · 2024': 'สจล. · 2024',
   'Eye-tracking exercises on the phone, with a web portal for clinicians to review progress.': 'แบบฝึกสายตาด้วยการติดตามการมองบนมือถือ พร้อมเว็บให้ผู้เชี่ยวชาญดูความคืบหน้า',
   'Patient app': 'แอปสำหรับผู้ใช้',
   'VisionAlign patient home screen with exercises, statistics, and calibration': 'หน้าแรกของ VisionAlign พร้อมแบบฝึก สถิติ และการปรับเทียบสายตา',
@@ -305,6 +327,8 @@ const labels = {
   'VisionAlign earned gold in Health and Medicine, and MoistureMate earned gold in Agriculture.': 'VisionAlign ได้เหรียญทองสาขาสุขภาพและการแพทย์ ส่วน MoistureMate ได้เหรียญทองสาขาเกษตร',
   Experience: 'ประสบการณ์',
   'Mar — May 2025': 'มี.ค. — พ.ค. 2025',
+  'NSTDA Summer Research Experience Program · Mar — May 2025': 'โครงการฝึกทักษะวิจัยภาคฤดูร้อน สวทช. · มี.ค. — พ.ค. 2025',
+  'I’m working on human detection, tracking, and recognition for a humanoid greeter and booth guide.': 'ผมกำลังพัฒนาระบบตรวจจับ ติดตาม และจดจำบุคคลสำหรับหุ่นยนต์ต้อนรับและแนะนำบูธ',
   'I tested ways to detect on-screen text and classify TV programs from broadcast frames.': 'ผมทดลองวิธีตรวจจับข้อความบนหน้าจอและจำแนกประเภทรายการโทรทัศน์จากภาพออกอากาศ',
   School: 'มัธยมศึกษา',
   'Engineering camp': 'ค่ายวิศวกรรม', 'Mar 2025': 'มี.ค. 2025',
@@ -316,19 +340,137 @@ const labels = {
   'School, research, and the places': 'ทั้งการเรียน การทำวิจัย', 'they’ve taken me.': 'และสถานที่ที่ได้ไป',
   'Jump to a year': 'ข้ามไปยังปี', All: 'ทั้งหมด', 'Photos & documents': 'ภาพและเอกสาร',
   RECOGNITION: 'รางวัล', 'Some proud moments.': 'รางวัลและการแข่งขัน', 'More awards & competitions': 'ดูรางวัลและการแข่งขันเพิ่มเติม',
+  'At a glance': 'สรุปรางวัล', 'Gold medals': 'เหรียญทอง', 'Silver medals': 'เหรียญเงิน', 'Bronze medals': 'เหรียญทองแดง',
+  'Honorable mentions & consolation': 'รางวัลชมเชย', 'Activities & presentations': 'กิจกรรมและการนำเสนอผลงาน',
+  'Gold-medal-level honorable mention is counted as an honorable mention. The silver medal was awarded in a qualifying round.': 'รางวัลชมเชยระดับเหรียญทองนับเป็นรางวัลชมเชย ส่วนเหรียญเงินได้รับในรอบคัดเลือก',
   'WHAT I WORK WITH': 'เครื่องมือและทักษะ', 'Technical Skills': 'ทักษะทางเทคนิค', 'Technical Expertise': 'ความเชี่ยวชาญทางเทคนิค', 'Research & Development': 'การวิจัยและพัฒนา', 'AI & Research': 'AI และงานวิจัย', 'AI & Data': 'AI และข้อมูล', Engineering: 'วิศวกรรม', 'Programming & Development': 'การเขียนโปรแกรมและพัฒนา', 'Tools & Languages': 'เครื่องมือและภาษา', 'Tools & Spoken Languages': 'เครื่องมือและภาษาที่ใช้สื่อสาร',
   'Bangkok, Thailand': 'กรุงเทพฯ ประเทศไทย', 'Back to top': 'กลับขึ้นด้านบน',
   'View NRCT gold certificate (PDF)': 'ดูเกียรติบัตรเหรียญทองจาก วช. (PDF)',
   'Read camera-ready paper (PDF)': 'อ่านบทความวิจัยฉบับเต็ม (PDF)',
   'VisionAlign certificate': 'เกียรติบัตร VisionAlign', 'MoistureMate certificate': 'เกียรติบัตร MoistureMate',
   'Computer Vision · HealthTech': 'คอมพิวเตอร์วิทัศน์ · เทคโนโลยีสุขภาพ',
+  'Innovation · HealthTech': 'นวัตกรรม · เทคโนโลยีสุขภาพ',
   'Research · AgriTech AI': 'งานวิจัย · AI เพื่อการเกษตร',
+  'Research · AgriTech': 'งานวิจัย · เทคโนโลยีการเกษตร',
+  'A strabismus screening and interactive vision therapy app with gaze estimation and a Firebase clinician portal.': 'แอปคัดกรองภาวะตาเหล่และฝึกการมองเห็นแบบโต้ตอบ พร้อมระบบประเมินทิศทางการมองและพอร์ทัล Firebase สำหรับผู้เชี่ยวชาญ',
   'Multimodal AI · NECTEC': 'AI หลายรูปแบบ · เนคเทค', 'Rapid Prototyping': 'การทำต้นแบบอย่างรวดเร็ว',
   'TV Program Classification at NECTEC': 'การจำแนกประเภทรายการโทรทัศน์ที่เนคเทค',
   'Learning app concept': 'แนวคิดแอปเพื่อการเรียนรู้',
   Origin: 'จุดเริ่มต้น', Research: 'งานวิจัย', International: 'ต่างประเทศ', 'Flagship Build': 'โปรเจกต์หลัก',
   Internship: 'ฝึกงาน', Awards: 'รางวัล', Graduation: 'จบมัธยม', Exchange: 'แลกเปลี่ยน', 'Next Chapter': 'เข้ามหาวิทยาลัย',
 };
+
+Object.assign(labels, {
+  "Service": "กิจกรรมเพื่อส่วนรวม",
+  "Learning": "การเรียนรู้",
+  "Projects": "โครงงาน",
+  "Certificate": "เกียรติบัตร",
+  "Certificate for this activity": "เกียรติบัตรกิจกรรมนี้",
+  "Aug 2023": "ส.ค. 2023",
+  "Dec 2023": "ธ.ค. 2023",
+  "Jan 2024": "ม.ค. 2024",
+  "27–28 Jan 2024": "27–28 ม.ค. 2024",
+  "26–28 Apr 2024": "26–28 เม.ย. 2024",
+  "1–3 May 2024": "1–3 พ.ค. 2024",
+  "15 May 2024": "15 พ.ค. 2024",
+  "May–Sep 2024": "พ.ค.–ก.ย. 2024",
+  "12–15 Jun 2024": "12–15 มิ.ย. 2024",
+  "2–3 Aug 2024": "2–3 ส.ค. 2024",
+  "3–4 Aug 2024": "3–4 ส.ค. 2024",
+  "10 Mar 2025": "10 มี.ค. 2025",
+  "14 Mar 2025": "14 มี.ค. 2025",
+  "Jul 2025": "ก.ค. 2025",
+  "30 Aug 2025": "30 ส.ค. 2025",
+  "31 Aug 2025": "31 ส.ค. 2025",
+  "School open house": "งานเปิดบ้านวิชาการโรงเรียน",
+  "I helped organize the PCSHS Phetchaburi academic open house.": "ผมช่วยจัดงานเปิดบ้านวิชาการของโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย เพชรบุรี",
+  "Arduino tractor-control competition": "การแข่งขันควบคุมรถแทรกเตอร์ด้วย Arduino",
+  "I participated in an Arduino-controlled tractor simulation competition at Kasetsart University Kamphaeng Saen.": "ผมเข้าร่วมแข่งขันควบคุมรถแทรกเตอร์จำลองด้วย Arduino ที่มหาวิทยาลัยเกษตรศาสตร์ กำแพงแสน",
+  "Chemistry entrance-exam tutoring": "ติวเคมีเตรียมสอบเข้ามัธยมปลาย",
+  "I helped run chemistry preparation activities for students applying to upper secondary school.": "ผมช่วยจัดกิจกรรมเตรียมความพร้อมวิชาเคมีให้รุ่นน้องที่เตรียมสอบเข้ามัธยมปลาย",
+  "Science academic competition": "การแข่งขันอัจฉริยภาพทางวิทยาศาสตร์",
+  "I received a gold medal and first runner-up in the upper-secondary science competition at the Phetchaburi student arts and crafts event.": "ผมได้รับเหรียญทองและรางวัลรองชนะเลิศอันดับ 1 ในการแข่งขันอัจฉริยภาพทางวิทยาศาสตร์ระดับมัธยมปลาย งานศิลปหัตถกรรมนักเรียนระดับเขตพื้นที่เพชรบุรี",
+  "NARIT Astronomical Society online camp": "ค่ายดาราศาสตร์ออนไลน์ NARIT",
+  "I completed the online astronomy camp for school astronomy clubs organized by NARIT.": "ผมเข้าร่วมค่ายดาราศาสตร์ออนไลน์สำหรับชุมนุมดาราศาสตร์ในโรงเรียน จัดโดยสถาบันวิจัยดาราศาสตร์แห่งชาติ",
+  "Game Academy at Chiang Mai University": "Game Academy มหาวิทยาลัยเชียงใหม่",
+  "I joined a game-development workshop using Unreal Engine 5 at Chiang Mai University.": "ผมเข้าร่วมเวิร์กช็อปพัฒนาเกมด้วย Unreal Engine 5 ที่มหาวิทยาลัยเชียงใหม่",
+  "DO CODE DRONE CAMP": "DO CODE DRONE CAMP",
+  "I joined NSTDA’s hands-on drone coding camp for secondary-school students.": "ผมเข้าร่วมค่ายอบรมเชิงปฏิบัติการเขียนโปรแกรมโดรนสำหรับนักเรียนมัธยมศึกษา จัดโดย สวทช.",
+  "GISTDA Space Camp 2024": "Space Camp 2024 ของ GISTDA",
+  "I participated in the eighth Space Camp, “Space Innovator Camp,” organized by GISTDA.": "ผมเข้าร่วม Space Camp รุ่นที่ 8 “Space Innovator Camp” จัดโดย GISTDA",
+  "Young Innovators Development Program": "โครงการพัฒนานักคิดนักประดิษฐ์",
+  "I joined Arkki International’s young innovator activities for PCSHS students.": "ผมเข้าร่วมกิจกรรมพัฒนานักคิดนักประดิษฐ์สำหรับนักเรียนโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย โดย Arkki International",
+  "NARIT astronomy camp in Songkhla": "ค่ายดาราศาสตร์ NARIT ที่สงขลา",
+  "I attended NARIT’s in-person astronomy camp for school astronomy clubs in Songkhla.": "ผมเข้าร่วมค่ายดาราศาสตร์สำหรับชุมนุมดาราศาสตร์ในโรงเรียน จัดโดย NARIT ที่จังหวัดสงขลา",
+  "micro:bit fall-alert competition": "การแข่งขัน micro:bit ระบบแจ้งเตือนการหกล้ม",
+  "Our project, a fall-alert device for older adults at home, advanced in KMITL’s micro:bit competition.": "โครงงานเครื่องแจ้งเตือนการหกล้มสำหรับผู้สูงอายุในบ้านของทีมผมผ่านเข้ารอบการแข่งขัน micro:bit ของ สจล.",
+  "Microcontroller fundamentals workshop": "อบรมพื้นฐานไมโครคอนโทรลเลอร์",
+  "I attended a workshop on microcontroller fundamentals and applications at PCSHS Phetchaburi.": "ผมเข้าร่วมอบรมพื้นฐานและการประยุกต์ใช้ไมโครคอนโทรลเลอร์ที่โรงเรียน",
+  "SUT ASTRO Coding Challenge": "SUT ASTRO Coding Challenge",
+  "I completed an online coding activity introducing computational astrophysics.": "ผมเข้าร่วมกิจกรรมเขียนโปรแกรมออนไลน์เพื่อเรียนรู้พื้นฐานดาราศาสตร์เชิงคำนวณ",
+  "Water-quality monitoring prototype": "ต้นแบบระบบติดตามคุณภาพน้ำ",
+  "I developed a water-quality monitoring and alert system using pH and TDS sensors; it was recognized for its application at the PCSHS young innovators forum.": "ผมพัฒนาระบบตรวจสอบและแจ้งเตือนคุณภาพน้ำด้วยเซนเซอร์ pH และ TDS ซึ่งได้รับการยกย่องด้านการประยุกต์ใช้งานในเวทีนักคิดนักประดิษฐ์",
+  "Carbon Literacy Project": "โครงการ Carbon Literacy",
+  "I earned Carbon Literate status through the Carbon Literacy Project with Pagoda Projects and Manchester Metropolitan University.": "ผมได้รับสถานะ Carbon Literate จากโครงการ Carbon Literacy ของ Pagoda Projects และ Manchester Metropolitan University",
+  "Thailand Cyber Talent 2025": "Thailand Cyber Talent 2025",
+  "I participated in Thailand Cyber Talent 2025 as a member of team happycat12.": "ผมเข้าร่วม Thailand Cyber Talent 2025 ในทีม happycat12",
+  "Hack Hed Dee hackathon": "แฮกกาธอน Hack Hed Dee",
+  "I joined a KMUTT hackathon focused on innovation and technology to support disability organizations.": "ผมเข้าร่วมแฮกกาธอนของ มจธ. เพื่อสร้างแนวคิดนวัตกรรมและเทคโนโลยีสนับสนุนองค์กรสำหรับคนพิการ"
+});
+
+Object.assign(labels, {
+  "Meteor-impact mini research project": "โครงงานศึกษาการตกของอุกกาบาต",
+  "Our team studied simulated meteor impacts by comparing crater dimensions in sand across different objects, drop heights, and impact angles.": "ทีมผมจำลองการตกของอุกกาบาตและเปรียบเทียบขนาดหลุมในทราย โดยเปลี่ยนวัตถุ ความสูง และมุมตกกระทบ",
+  "The study appeared in the 2023 SINOS Mini Projects Journal at PCSHS Phetchaburi.": "โครงงานนี้เผยแพร่ใน SINOS Mini Projects Journal ปี 2023 ของโรงเรียน",
+  "Our team developed a water-monitoring and alert prototype using pH and TDS sensors for the school dormitory.": "ทีมผมพัฒนาต้นแบบระบบตรวจวัดและแจ้งเตือนคุณภาพน้ำสำหรับหอพักโรงเรียนด้วยเซนเซอร์ pH และ TDS",
+  "We designed a faucet attachment, built a circuit with an ESP32, and revised the prototype after testing its fit and leaks.": "เราออกแบบชิ้นส่วนต่อกับก๊อกน้ำ สร้างวงจรด้วย ESP32 และปรับต้นแบบหลังทดสอบขนาดและการรั่วซึม"
+});
+
+Object.assign(labels, {
+  "Game Academy at Chiang Mai University": "Game Academy มหาวิทยาลัยเชียงใหม่",
+  "Fall-alert project team": "ทีมโครงงานเครื่องแจ้งเตือนการหกล้ม",
+  "Nov 2025": "พ.ย. 2025",
+  "Sharing math project experience": "แบ่งปันประสบการณ์ทำโครงงานคณิตศาสตร์",
+  "I spoke with younger students at PCSHS Phetchaburi about developing mathematics projects.": "ผมพูดคุยกับรุ่นน้องที่โรงเรียนเกี่ยวกับประสบการณ์พัฒนาโครงงานคณิตศาสตร์",
+  "Speaking to students about mathematics projects": "พูดคุยกับนักเรียนเกี่ยวกับโครงงานคณิตศาสตร์",
+  "Math project talk": "บรรยายเรื่องโครงงานคณิตศาสตร์"
+});
+
+Object.assign(labels, {
+  "Sep 2026 — Present": "ก.ย. 2026 — ปัจจุบัน",
+  "Computer vision at True Innovation Center": "งานคอมพิวเตอร์วิทัศน์ที่ True Innovation Center",
+  "I work on human detection, tracking, and recognition for a humanoid robot that greets visitors and guides them to booths.": "ผมทำงานด้านการตรวจจับ ติดตาม และจดจำบุคคลสำหรับหุ่นยนต์ฮิวแมนนอยด์ที่ต้อนรับผู้เข้าชมและแนะนำบูธ",
+  "The work is part of True Alpha Co-Build and connects the vision module with the robot’s wider interaction system.": "งานนี้เป็นส่วนหนึ่งของ True Alpha Co-Build โดยเชื่อมโมดูลวิชันเข้ากับระบบโต้ตอบของหุ่นยนต์"
+});
+
+Object.assign(labels, {"I earned Carbon Literate status through the Carbon Literacy Project via Pagoda Projects.": "ผมได้รับสถานะ Carbon Literate จากโครงการ Carbon Literacy ผ่าน Pagoda Projects"});
+
+Object.assign(labels, {
+  'May 2023': 'พ.ค. 2023',
+  'Mar 2024 — Feb 2026': 'มี.ค. 2024 — ก.พ. 2026',
+  'Dec 2024 — Jan 2026': 'ธ.ค. 2024 — ม.ค. 2026',
+  'Mar 2025': 'มี.ค. 2025',
+  'Mar 2026': 'มี.ค. 2026',
+  'Apr — May 2026': 'เม.ย. — พ.ค. 2026',
+  'Aug 2026 — 2030': 'ส.ค. 2026 — 2030',
+  '2 Aug 2025': '2 ส.ค. 2025',
+  'PCSHS astronomy team at the school open house': 'ทีมดาราศาสตร์ จภ. เพชรบุรี ในงานเปิดบ้านวิชาการ',
+  'Astronomy team at the school open house': 'ทีมดาราศาสตร์ในงานเปิดบ้านวิชาการ',
+  'Students at the tractor-control competition': 'นักเรียนในการแข่งขันควบคุมรถแทรกเตอร์',
+  'Tractor competition team': 'ทีมแข่งขันควบคุมรถแทรกเตอร์',
+  'Student operating a controller during the drone camp': 'นักเรียนใช้เครื่องควบคุมในค่ายโดรน',
+  'Drone camp activity': 'กิจกรรมค่ายโดรน',
+  'Students working at computers during Space Camp': 'นักเรียนทำกิจกรรมที่คอมพิวเตอร์ใน Space Camp',
+  'Space Camp activity': 'กิจกรรม Space Camp',
+  'Students and an instructor examining a telescope at astronomy camp': 'นักเรียนและผู้สอนศึกษากล้องโทรทรรศน์ในค่ายดาราศาสตร์',
+  'Astronomy camp telescope activity': 'กิจกรรมกล้องโทรทรรศน์ในค่ายดาราศาสตร์',
+  'Student volunteers at Ban Tha Lao School': 'นักเรียนอาสาที่โรงเรียนบ้านท่าลาว',
+  'Volunteer camp group at Ban Tha Lao School': 'ภาพหมู่ค่ายอาสาที่โรงเรียนบ้านท่าลาว',
+  'Team receiving their second runner-up award': 'ทีมรับรางวัลรองชนะเลิศอันดับ 2',
+  'Mega Food competition award': 'รางวัลการแข่งขันเมกะฟู้ดส์',
+  'Poster describing the water-quality prototype': 'โปสเตอร์อธิบายต้นแบบระบบตรวจสอบคุณภาพน้ำ',
+  'Water-quality prototype poster': 'โปสเตอร์ต้นแบบระบบตรวจสอบคุณภาพน้ำ',
+});
 
 const projectThai = {
   'strabismus-platform': [
@@ -399,7 +541,7 @@ const journeyThai = [
 const awardsThai = [
   '2 เหรียญทอง · Thailand I-New Gen Award 2026', 'เหรียญทอง · World Youth Invention & Innovation Award 2025',
   'เหรียญทอง · Indonesia Inventors Day 2025', 'เหรียญทองและรองชนะเลิศอันดับ 2 · งานประชุมวิชาการ จภ. ครั้งที่ 5 ปี 2025',
-  'รางวัลชมเชยระดับเหรียญทอง · การประกวดโครงงานนวัตกรรม AI', 'เหรียญทอง · ตอบปัญหาวิทยาศาสตร์ งานศิลปหัตถกรรมนักเรียนครั้งที่ 71',
+  'รางวัลชมเชยระดับเหรียญทอง · การประกวดโครงงานนวัตกรรม AI', 'เหรียญทองและรองชนะเลิศอันดับ 1 · การแข่งขันอัจฉริยภาพทางวิทยาศาสตร์',
   'ชนะเลิศ · AI Mystery Box Hackathon', 'เหรียญทองแดง · Taiwan Innotech Expo 2025',
   '20 ทีมสุดท้าย · Samsung Solve for Tomorrow 2025', 'อันดับ 31 จากกว่า 500 ทีม · Thailand Cyber Top Talent 2025',
   'รองชนะเลิศอันดับ 1 · BGU–PCSHS Phetchaburi Projects Fair ครั้งที่ 14',
@@ -412,6 +554,8 @@ const awardsThai = [
   'ผ่านการพิจารณาข้อเสนอโครงงานภาคตะวันตก · YSC 2025',
   'นำเสนองานวิจัย · iSAI-NLP 2025',
   'นำเสนอโปสเตอร์ · งานมหกรรมวิทยาศาสตร์นักเรียนไทย–ญี่ปุ่น 2025',
+  'ผ่านเข้ารอบ · การแข่งขัน micro:bit ระบบแจ้งเตือนการหกล้ม',
+  'รองชนะเลิศอันดับ 2 · การแข่งขันเมกะฟู้ดส์ 2024',
 ];
 
 export function createLanguageUpdater(data) {
@@ -428,14 +572,15 @@ export function createLanguageUpdater(data) {
     if (project.year) add(project.category + ' · ' + project.year, (labels[project.category] || project.category) + ' · ' + project.year);
   });
   for (const event of data.journeyEvents || []) {
-    add(event.period + ' · ' + event.category, (labels[event.period] || event.period) + ' · ' + (labels[event.category] || event.category));
+    const combined = event.period + ' · ' + event.category;
+    add(combined, labels[combined] || (labels[event.period] || event.period) + ' · ' + (labels[event.category] || event.category));
   }
   data.journey.forEach((entry, index) => {
     const [title, organization, summary] = journeyThai[index];
     add(entry.title, title);
     add(entry.org, organization);
     add(entry.summary, summary);
-    add(entry.period + ' · ' + entry.category, entry.period + ' · ' + (labels[entry.category] || entry.category));
+    add(entry.period + ' · ' + entry.category, (labels[entry.period] || entry.period) + ' · ' + (labels[entry.category] || entry.category));
   });
   data.awards.forEach((award, index) => add(award.title, awardsThai[index]));
 

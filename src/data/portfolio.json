@@ -340,6 +340,367 @@
   ],
   "journeyEvents": [
     {
+      "after": 1,
+      "date": "2023-08-04",
+      "year": "2023",
+      "period": "Aug 2023",
+      "title": "School open house",
+      "summary": "I took part in the school open house as a member of the PCSHS Phetchaburi astronomy team.",
+      "category": "Service",
+      "id": "20240228213809",
+      "photos": [
+        {
+          "src": "/media/journey-extra/open-house-astronomy-team.webp",
+          "caption": "Astronomy team at the school open house",
+          "alt": "PCSHS astronomy team at the school open house",
+          "width": 1109,
+          "height": 1479
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/20240228213809.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/20240228213809.pdf"
+        }
+      ]
+    },
+    {
+      "after": 1,
+      "date": "2023-12-06",
+      "year": "2023",
+      "period": "Dec 2023",
+      "title": "Arduino tractor-control competition",
+      "summary": "I participated in an Arduino-controlled tractor simulation competition at Kasetsart University Kamphaeng Saen.",
+      "category": "Competitions",
+      "id": "tractor",
+      "photos": [
+        {
+          "src": "/media/journey-extra/tractor-team.webp",
+          "caption": "Tractor competition team",
+          "alt": "Students at the tractor-control competition",
+          "width": 1478,
+          "height": 1108
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/tractor-activity.webp",
+          "caption": "Tractor competition",
+          "alt": "Activity at the tractor-control competition",
+          "kind": "photo",
+          "href": "/media/journey-extra/tractor-activity.webp"
+        },
+        {
+          "src": "/media/journey-extra/tractor.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/tractor.pdf"
+        }
+      ]
+    },
+    {
+      "after": 1,
+      "date": "2023-12-26",
+      "year": "2023",
+      "period": "Dec 2023",
+      "title": "Chemistry entrance-exam tutoring",
+      "summary": "I helped run chemistry preparation activities for students applying to upper secondary school.",
+      "category": "Service",
+      "id": "chemistry-tutoring",
+      "photos": [
+        {
+          "src": "/media/journey-extra/chemistry-tutoring.webp",
+          "caption": "Certificate",
+          "alt": "Certificate for this activity",
+          "width": 1100,
+          "height": 779
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/chemistry-tutoring.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/chemistry-tutoring.pdf"
+        }
+      ]
+    },
+    {
+      "after": 1,
+      "date": "2023-12-31",
+      "year": "2023",
+      "period": "2023",
+      "title": "Meteor-impact mini research project",
+      "summary": "Our team studied simulated meteor impacts by comparing crater dimensions in sand across different objects, drop heights, and impact angles.",
+      "category": "Research",
+      "id": "meteor-impact-study",
+      "detail": "The study appeared in the 2023 SINOS Mini Projects Journal at PCSHS Phetchaburi."
+    },
+    {
+      "after": 1,
+      "date": "2024-01-17",
+      "year": "2024",
+      "period": "Jan 2024",
+      "title": "Science academic competition",
+      "summary": "I received a gold medal and first runner-up in the upper-secondary science competition at the Phetchaburi student arts and crafts event.",
+      "category": "Competitions",
+      "id": "science-academic",
+      "photos": [
+        {
+          "src": "/media/journey-extra/science-academic.webp",
+          "caption": "Certificate",
+          "alt": "Certificate for this activity",
+          "width": 1100,
+          "height": 778
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/science-academic.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/science-academic.pdf"
+        }
+      ]
+    },
+    {
+      "after": 1,
+      "date": "2024-01-27",
+      "year": "2024",
+      "period": "27–28 Jan 2024",
+      "title": "NARIT Astronomical Society online camp",
+      "summary": "I completed the online astronomy camp for school astronomy clubs organized by NARIT.",
+      "category": "Learning",
+      "id": "nas-online",
+      "photos": [
+        {
+          "src": "/media/journey-extra/nas-online.webp",
+          "caption": "Certificate",
+          "alt": "Certificate for this activity",
+          "width": 1100,
+          "height": 779
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/nas-online.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/nas-online.pdf"
+        }
+      ]
+    },
+    {
+      "after": 2,
+      "date": "2024-04-26",
+      "year": "2024",
+      "period": "26–28 Apr 2024",
+      "title": "Game Academy at Chiang Mai University",
+      "summary": "I joined a game-development workshop using Unreal Engine 5 at Chiang Mai University.",
+      "category": "Learning",
+      "id": "cmu-game",
+      "photos": [
+        {
+          "src": "/media/journey-extra/cmu-game-photo.jpg",
+          "alt": "Game Academy at Chiang Mai University",
+          "caption": "Game Academy at Chiang Mai University",
+          "width": 2048,
+          "height": 1365
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/cmu-game-group.webp",
+          "caption": "Game Academy group photo",
+          "alt": "Participants at Chiang Mai University Game Academy",
+          "kind": "photo",
+          "href": "/media/journey-extra/cmu-game-group.webp"
+        },
+        {
+          "src": "/media/journey-extra/cmu-game.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/cmu-game.pdf"
+        }
+      ]
+    },
+    {
+      "after": 2,
+      "date": "2024-05-01",
+      "year": "2024",
+      "period": "1–3 May 2024",
+      "title": "DO CODE DRONE CAMP",
+      "summary": "I joined NSTDA’s hands-on drone coding camp for secondary-school students.",
+      "category": "Learning",
+      "id": "drone-camp",
+      "photos": [
+        {
+          "src": "/media/journey-extra/drone-camp-activity.webp",
+          "caption": "Drone camp activity",
+          "alt": "Student operating a controller during the drone camp",
+          "width": 1800,
+          "height": 1200
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/drone-camp.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/drone-camp.pdf"
+        }
+      ]
+    },
+    {
+      "after": 2,
+      "date": "2024-05-15",
+      "year": "2024",
+      "period": "15 May 2024",
+      "title": "GISTDA Space Camp 2024",
+      "summary": "I participated in the eighth Space Camp, “Space Innovator Camp,” organized by GISTDA.",
+      "category": "Learning",
+      "id": "space-camp",
+      "photos": [
+        {
+          "src": "/media/journey-extra/space-camp-activity.webp",
+          "caption": "Space Camp activity",
+          "alt": "Students working at computers during Space Camp",
+          "width": 1477,
+          "height": 1108
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/space-camp.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/space-camp.pdf"
+        }
+      ]
+    },
+    {
+      "after": 2,
+      "date": "2024-05-16",
+      "year": "2024",
+      "period": "May–Sep 2024",
+      "title": "Young Innovators Development Program",
+      "summary": "I joined Arkki International’s young innovator activities for PCSHS students.",
+      "category": "Learning",
+      "id": "arkki-design",
+      "photos": [
+        {
+          "src": "/media/journey-extra/arkki-design.webp",
+          "caption": "Certificate",
+          "alt": "Certificate for this activity",
+          "width": 1100,
+          "height": 778
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/arkki-design.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/arkki-design.pdf"
+        }
+      ]
+    },
+    {
+      "after": 2,
+      "date": "2024-06-12",
+      "year": "2024",
+      "period": "12–15 Jun 2024",
+      "title": "NARIT astronomy camp in Songkhla",
+      "summary": "I attended NARIT’s in-person astronomy camp for school astronomy clubs in Songkhla.",
+      "category": "Learning",
+      "id": "nas-songkhla",
+      "photos": [
+        {
+          "src": "/media/journey-extra/nas-songkhla-telescope.webp",
+          "caption": "Astronomy camp telescope activity",
+          "alt": "Students and an instructor examining a telescope at astronomy camp",
+          "width": 1800,
+          "height": 1200
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/nas-songkhla.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/nas-songkhla.pdf"
+        }
+      ]
+    },
+    {
+      "after": 2,
+      "date": "2024-08-02",
+      "year": "2024",
+      "period": "2–3 Aug 2024",
+      "title": "micro:bit fall-alert competition",
+      "summary": "Our project, a fall-alert device for older adults at home, advanced in KMITL’s micro:bit competition.",
+      "category": "Competitions",
+      "id": "microbit",
+      "photos": [
+        {
+          "src": "/media/journey-extra/microbit-team.jpg",
+          "alt": "Fall-alert project team",
+          "caption": "Fall-alert project team",
+          "width": 1706,
+          "height": 960
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/microbit.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/microbit.pdf"
+        }
+      ]
+    },
+    {
+      "after": 2,
+      "date": "2024-08-03",
+      "year": "2024",
+      "period": "3–4 Aug 2024",
+      "title": "Microcontroller fundamentals workshop",
+      "summary": "I attended a workshop on microcontroller fundamentals and applications at PCSHS Phetchaburi.",
+      "category": "Learning",
+      "id": "microcontroller",
+      "photos": [
+        {
+          "src": "/media/journey-extra/microcontroller.webp",
+          "caption": "Certificate",
+          "alt": "Certificate for this activity",
+          "width": 1100,
+          "height": 762
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/microcontroller.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/microcontroller.pdf"
+        }
+      ]
+    },
+    {
       "after": 2,
       "date": "2024-09-26",
       "year": "2024",
@@ -358,6 +719,41 @@
         }
       ],
       "detail": "The proposal laid out how we would compare color features from rice photos with moisture measured by oven drying."
+    },
+    {
+      "after": 4,
+      "date": "2024-12-06",
+      "year": "2024",
+      "period": "6 Dec 2024",
+      "title": "Mega Food competition",
+      "summary": "Our team received second runner-up in the Mega Food competition at Kasetsart University Kamphaeng Saen.",
+      "category": "Competitions",
+      "id": "megafood-2024",
+      "photos": [
+        {
+          "src": "/media/journey-extra/megafood-award.webp",
+          "caption": "Mega Food competition award",
+          "alt": "Team receiving their second runner-up award",
+          "width": 1800,
+          "height": 1197
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/megafood-team.webp",
+          "caption": "Mega Food competition",
+          "alt": "Students at the competition",
+          "kind": "photo",
+          "href": "/media/journey-extra/megafood-team.webp"
+        },
+        {
+          "src": "/media/journey-extra/megafood-certificate.webp",
+          "caption": "Second runner-up certificate",
+          "alt": "Mega Food second runner-up certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/megafood-certificate.pdf"
+        }
+      ]
     },
     {
       "after": 4,
@@ -380,6 +776,63 @@
       "detail": "In the oral presentation, we walked through the model from the measurements it used to the way we checked its predictions against lab results."
     },
     {
+      "after": 4,
+      "date": "2025-03-10",
+      "year": "2025",
+      "period": "10 Mar 2025",
+      "title": "SUT ASTRO Coding Challenge",
+      "summary": "I completed an online coding activity introducing computational astrophysics.",
+      "category": "Learning",
+      "id": "sut-astro",
+      "photos": [
+        {
+          "src": "/media/journey-extra/sut-astro.webp",
+          "caption": "Certificate",
+          "alt": "Certificate for this activity",
+          "width": 1100,
+          "height": 778
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/sut-astro.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/sut-astro.pdf"
+        }
+      ]
+    },
+    {
+      "after": 4,
+      "date": "2025-03-14",
+      "year": "2025",
+      "period": "14 Mar 2025",
+      "title": "Water-quality monitoring prototype",
+      "summary": "Our team developed a water-monitoring and alert prototype using pH and TDS sensors for the school dormitory.",
+      "category": "Projects",
+      "id": "water-quality",
+      "photos": [
+        {
+          "src": "/media/journey-extra/water-quality-poster.webp",
+          "caption": "Water-quality prototype poster",
+          "alt": "Poster describing the water-quality prototype",
+          "width": 1342,
+          "height": 1800
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/water-quality.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/water-quality.pdf"
+        }
+      ],
+      "detail": "We designed a faucet attachment, built a circuit with an ESP32, and revised the prototype after testing its fit and leaks."
+    },
+    {
       "after": 5,
       "date": "2025-05-11",
       "year": "2025",
@@ -398,6 +851,63 @@
       ],
       "id": "competition-5-1",
       "detail": "Our pitch covered how a patient could practice eye exercises at home and how a clinician could use the session history to follow up."
+    },
+    {
+      "after": 5,
+      "date": "2025-07-16",
+      "year": "2025",
+      "period": "Jul 2025",
+      "title": "Carbon Literacy Project",
+      "summary": "I earned Carbon Literate status through the Carbon Literacy Project via Pagoda Projects.",
+      "detail": "In an online session, we explored how changes in energy, transport, and other policies affect projected emissions and warming using the En-ROADS climate simulator.",
+      "category": "Learning",
+      "id": "carbon-literacy",
+      "photos": [
+        {
+          "src": "/media/journey-extra/carbon-literacy-session.png",
+          "caption": "En-ROADS online session",
+          "alt": "En-ROADS climate simulator during an online session",
+          "width": 977,
+          "height": 609
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/carbon-literacy.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/carbon-literacy.pdf"
+        }
+      ]
+    },
+    {
+      "after": 5,
+      "date": "2025-08-01",
+      "year": "2025",
+      "period": "1 Aug 2025",
+      "title": "Volunteer camp at Ban Tha Lao School",
+      "summary": "I joined a volunteer camp at Ban Tha Lao School with fellow PCSHS Phetchaburi students.",
+      "category": "Service",
+      "id": "ban-tha-lao-volunteer",
+      "photos": [
+        {
+          "src": "/media/journey-extra/charity-group.webp",
+          "caption": "Volunteer camp group at Ban Tha Lao School",
+          "alt": "Student volunteers at Ban Tha Lao School",
+          "width": 1666,
+          "height": 1090
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/charity-activity.webp",
+          "caption": "Volunteer camp activity",
+          "alt": "Student volunteer at the school activity",
+          "kind": "photo",
+          "href": "/media/journey-extra/charity-activity.webp"
+        }
+      ]
     },
     {
       "after": 5,
@@ -521,6 +1031,62 @@
     },
     {
       "after": 5,
+      "date": "2025-08-30",
+      "year": "2025",
+      "period": "30 Aug 2025",
+      "title": "Thailand Cyber Talent 2025",
+      "summary": "I participated in Thailand Cyber Talent 2025 as a member of team happycat12.",
+      "category": "Competitions",
+      "id": "cyber-talent",
+      "photos": [
+        {
+          "src": "/media/journey-extra/cyber-talent.webp",
+          "caption": "Certificate",
+          "alt": "Certificate for this activity",
+          "width": 1100,
+          "height": 1556
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/cyber-talent.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/cyber-talent.pdf"
+        }
+      ]
+    },
+    {
+      "after": 5,
+      "date": "2025-08-31",
+      "year": "2025",
+      "period": "31 Aug 2025",
+      "title": "Hack Hed Dee hackathon",
+      "summary": "I joined a KMUTT hackathon focused on innovation and technology to support disability organizations.",
+      "category": "Competitions",
+      "id": "hack-hed-dee",
+      "photos": [
+        {
+          "src": "/media/journey-extra/hack-hed-dee.webp",
+          "caption": "Certificate",
+          "alt": "Certificate for this activity",
+          "width": 1100,
+          "height": 779
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/hack-hed-dee.webp",
+          "alt": "Certificate for this activity",
+          "caption": "Certificate",
+          "kind": "document",
+          "href": "/media/journey-extra/hack-hed-dee.pdf"
+        }
+      ]
+    },
+    {
+      "after": 5,
       "date": "2025-09-11",
       "year": "2025",
       "period": "11–14 Sep 2025",
@@ -598,6 +1164,25 @@
       ],
       "id": "competition-5-9",
       "detail": "At the booth, visitors could see the phone app and clinician dashboard side by side. That made it easier to show where the exercise data went after each attempt."
+    },
+    {
+      "after": 5,
+      "date": "2025-11-01",
+      "year": "2025",
+      "period": "Nov 2025",
+      "title": "Sharing math project experience",
+      "summary": "I spoke with younger students at PCSHS Phetchaburi about developing mathematics projects.",
+      "category": "Service",
+      "id": "math-project-talk",
+      "photos": [
+        {
+          "src": "/media/journey-extra/math-project-talk.png",
+          "alt": "Speaking to students about mathematics projects",
+          "caption": "Math project talk",
+          "width": 1032,
+          "height": 996
+        }
+      ]
     },
     {
       "after": 5,
@@ -755,6 +1340,17 @@
       ],
       "id": "competition-6-1",
       "detail": "The two projects used computer vision in different ways. VisionAlign tracked gaze during exercises, while MoistureMate used photos to estimate the moisture in rice."
+    },
+    {
+      "after": 9,
+      "date": "2026-09-01",
+      "year": "2026",
+      "period": "Sep 2026 — Present",
+      "title": "Computer vision at True Innovation Center",
+      "summary": "I work on human detection, tracking, and recognition for a humanoid robot that greets visitors and guides them to booths.",
+      "category": "Internship",
+      "id": "true-vision-internship",
+      "detail": "The work is part of True Alpha Co-Build and connects the vision module with the robot’s wider interaction system."
     }
   ],
   "projects": [
@@ -762,14 +1358,16 @@
       "id": "strabismus-platform",
       "title": "Strabismus Eye-Tracking & Therapy",
       "year": "2024 — 2026",
-      "category": "Computer Vision · HealthTech",
+      "category": "Innovation · HealthTech",
       "metric": "Flutter + Web",
-      "description": "AI-assisted strabismus screening and interactive vision therapy mobile app with gaze estimation and a Firebase clinician portal.",
+      "description": "A strabismus screening and interactive vision therapy app with gaze estimation and a Firebase clinician portal.",
       "tags": [
         "Flutter",
         "Dart",
         "Computer Vision",
-        "Firebase"
+        "Firebase",
+        "Xcode",
+        "Vite + React"
       ],
       "media": [
         {
@@ -795,13 +1393,16 @@
       "id": "rice-moisture-ieee",
       "title": "Rice Moisture Prediction (IEEE)",
       "year": "2024 — 2026",
-      "category": "Research · AgriTech AI",
+      "category": "Research · AgriTech",
       "metric": "R² = 0.84",
       "description": "Non-destructive image-based rice paddy moisture estimation validated against oven-drying standards, published at IEEE ISAI-NLP 2025.",
       "tags": [
         "Python",
+        "Machine Learning",
         "Regression",
-        "Flutter"
+        "Image Processing",
+        "Flutter",
+        "SPSS"
       ],
       "media": [
         {
@@ -883,6 +1484,33 @@
       ]
     },
     {
+      "id": "fall-alert",
+      "title": "micro:bit Fall-alert Project",
+      "year": "2024",
+      "category": "Assistive technology",
+      "showOnWork": true,
+      "standalone": false,
+      "description": "A fall-alert device for older adults at home, developed for KMITL’s micro:bit competition.",
+      "recognition": "Advanced in KMITL’s micro:bit competition",
+      "links": [
+        {
+          "label": "View on Journey",
+          "href": "/journey/#microbit"
+        },
+        {
+          "label": "View project poster (PDF)",
+          "href": "/media/journey-extra/fall-alert-poster-redacted.pdf"
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/microbit-team.jpg",
+          "alt": "The fall-alert project team at the micro:bit competition",
+          "kind": "photo"
+        }
+      ]
+    },
+    {
       "id": "bioform",
       "title": "BioForm",
       "year": "2025",
@@ -899,6 +1527,32 @@
           "href": "/media/bioform-bin.webp",
           "caption": "BioForm prototype",
           "alt": "Three-tier BioForm bin with illustrations of food scraps and larvae",
+          "kind": "photo"
+        }
+      ]
+    },
+    {
+      "id": "water-quality",
+      "title": "Water-quality Monitoring Prototype",
+      "year": "2025",
+      "category": "IoT · Water quality",
+      "showOnWork": true,
+      "standalone": false,
+      "description": "A faucet-mounted prototype using pH and TDS sensors to monitor water quality at a school dormitory.",
+      "links": [
+        {
+          "label": "View on Journey",
+          "href": "/journey/#water-quality"
+        },
+        {
+          "label": "View project poster",
+          "href": "/media/journey-extra/water-quality-poster.webp"
+        }
+      ],
+      "media": [
+        {
+          "src": "/media/journey-extra/water-quality-poster.webp",
+          "alt": "Poster for the water-quality monitoring prototype",
           "kind": "photo"
         }
       ]
@@ -936,8 +1590,14 @@
       "org": "NSRU"
     },
     {
-      "title": "Gold Medal — Science Quiz (71st National Arts & Crafts)",
-      "org": "Thailand"
+      "title": "Gold Medal and First Runner-up — Science Academic Competition",
+      "org": "Phetchaburi student arts and crafts event · 2024",
+      "links": [
+        {
+          "label": "Certificate",
+          "href": "/media/journey-extra/science-academic.pdf"
+        }
+      ]
     },
     {
       "title": "Winner — AI for [Mystery Box] Hackathon",
@@ -994,6 +1654,26 @@
     {
       "title": "Poster Presentation — Thailand–Japan Student Science Fair 2025",
       "org": "MoistureMate"
+    },
+    {
+      "title": "Advanced in Competition — micro:bit Fall-alert Project",
+      "org": "KMITL · 2024",
+      "links": [
+        {
+          "label": "Certificate",
+          "href": "/media/journey-extra/microbit.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Second Runner-up — Mega Food Competition 2024",
+      "org": "Kasetsart University Kamphaeng Saen",
+      "links": [
+        {
+          "label": "Certificate",
+          "href": "/media/journey-extra/megafood-certificate.pdf"
+        }
+      ]
     }
   ],
   "skills": [

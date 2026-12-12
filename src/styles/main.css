@@ -205,7 +205,8 @@ html[data-theme="dark"] .case-gallery img { background: transparent; }
 
 @media (prefers-reduced-motion: no-preference) {
   .site-header { view-transition-name: cv-header; }
-  ::view-transition { pointer-events: none; }
+  ::view-transition { pointer-events: none; background: #fcfcfa; }
+  html[data-theme="dark"]::view-transition { background: #000; }
 
   ::view-transition-group(root),
   ::view-transition-group(cv-header) { animation: none; }

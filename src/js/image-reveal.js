@@ -56,9 +56,12 @@ function playImageReveal(frame, photo, { photo: source, mosaic: pixels, mosaicAl
   let request;
   let nextTile = 0;
   let mosaicComplete = false;
+  let finished = false;
   let lastPaint = -Infinity;
   const start = performance.now();
   const finish = () => {
+    if (finished) return;
+    finished = true;
     cancelAnimationFrame(request);
     mosaic.remove();
     tiles.remove();
@@ -103,7 +106,12 @@ function imagePixelLoader() {
   if (!window.Worker || !window.OffscreenCanvas || !window.createImageBitmap) {
     return async photo => prepareImagePixels(photo, canvasFor);
   }
-  const worker = new Worker(new URL('./image-reveal-worker.js', import.meta.url), { type: 'module' });
+  let worker;
+  try {
+    worker = new Worker(new URL('./image-reveal-worker.js', import.meta.url), { type: 'module' });
+  } catch {
+    return async photo => prepareImagePixels(photo, canvasFor);
+  }
   const jobs = new Map();
   let nextId = 0;
   let failed = false;
@@ -170,21 +178,79 @@ function revealImageGroup(group, loadPixels, motion) {
   observer.observe(group);
 }
 
+function revealProjectCovers(group, heading, loadPixels, motion) {
+  const photos = [...group.querySelectorAll('.project-screen-pair img')];
+  const frames = photos.map(photo => {
+    const frame = document.createElement('div');
+    frame.className = 'image-reveal-frame is-image-pending';
+    photo.before(frame);
+    frame.append(photo);
+    return frame;
+  });
+  let visible = false;
+  let ready = false;
+  let started = false;
+  let pixels;
+  const finishers = [];
+  const headingReady = () => !heading?.classList.contains('intro-signal') || heading.classList.contains('waveform-text-ready');
+  const start = () => {
+    if (started || !visible || !ready || !headingReady() || document.hidden) return;
+    started = true;
+    observer.disconnect();
+    headingObserver.disconnect();
+    requestAnimationFrame(() => {
+      photos.forEach((photo, index) => {
+        const frame = frames[index];
+        const settle = () => frame.classList.remove('is-image-pending');
+        if (motion.matches || document.hidden || pixels[index].status !== 'fulfilled' || !pixels[index].value) return settle();
+        try {
+          const finish = playImageReveal(frame, photo, pixels[index].value, settle);
+          if (finish) finishers.push(finish); else settle();
+        } catch { settle(); }
+      });
+    });
+  };
+  const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); }, { threshold: 0.08 });
+  const headingObserver = new MutationObserver(start);
+  if (heading) headingObserver.observe(heading, { attributes: true, attributeFilter: ['class'] });
+  observer.observe(group);
+  Promise.allSettled(photos.map(async photo => {
+    photo.loading = 'eager';
+    await photo.decode();
+    return loadPixels(photo);
+  })).then(result => { pixels = result; ready = true; start(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) finishers.splice(0).forEach(finish => finish());
+    else start();
+  });
+  motion.addEventListener('change', () => {
+    if (!motion.matches) return;
+    finishers.splice(0).forEach(finish => finish());
+    frames.forEach(frame => frame.classList.remove('is-image-pending'));
+    started = true;
+    observer.disconnect();
+    headingObserver.disconnect();
+  });
+}
+
 export function initImageReveals() {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches || !('IntersectionObserver' in window)) return;
   const images = [...document.querySelectorAll('main img:not(.skill-tag-icon, .education-emblem, .rice-event-logo, .rice-gallery-thumb)')]
-    .filter(photo => !photo.closest('[data-image-reveal-group]'));
+    .filter(photo => !photo.closest('[data-image-reveal-group], .featured-projects .project-screen-pair'));
   const groups = document.querySelectorAll('[data-image-reveal-group]');
   if (!images.length && !groups.length) return;
   const loadPixels = imagePixelLoader();
   const visible = new Set();
   const active = new Map();
   const photos = new Map();
+  const projectHeading = document.querySelector('#projects-root > .section-heading[data-intro-reveal]');
   let queued = false;
   let stopped = false;
   document.documentElement.style.setProperty('--image-reveal-duration', `${duration}ms`);
   groups.forEach(group => revealImageGroup(group, loadPixels, motion));
+  const projectCovers = document.querySelector('.featured-projects');
+  if (projectCovers) revealProjectCovers(projectCovers, projectHeading, loadPixels, motion);
 
   const schedule = () => {
     if (queued || stopped || document.hidden) return;
@@ -194,6 +260,11 @@ export function initImageReveals() {
       if (stopped || document.hidden || active.size >= maxActive) return;
       // Start at most one image per frame, even when several load together.
       for (const frame of visible) {
+        // The project cards wait for their heading; don't spend the image
+        // animation behind an invisible card while that heading is revealing.
+        if (frame.closest('.featured-projects') && projectHeading?.classList.contains('intro-signal') && !projectHeading.classList.contains('waveform-text-ready')) continue;
+        const emblemEntry = frame.closest('.journey-emblem')?.closest('.timeline-entry');
+        if (emblemEntry && (emblemEntry.classList.contains('is-waveform-pending') || (emblemEntry.classList.contains('intro-signal') && !emblemEntry.classList.contains('waveform-title-ready')))) continue;
         const photo = photos.get(frame);
         if (!photo?.complete || !photo.naturalWidth || active.has(frame)) continue;
         const complete = () => {
@@ -226,6 +297,15 @@ export function initImageReveals() {
       }
     });
   };
+
+  if (projectHeading) {
+    const headingObserver = new MutationObserver(() => schedule());
+    headingObserver.observe(projectHeading, { attributes: true, attributeFilter: ['class'] });
+  }
+  const emblemObserver = new MutationObserver(() => schedule());
+  document.querySelectorAll('.timeline-entry:has(.journey-emblem)').forEach(entry => {
+    emblemObserver.observe(entry, { attributes: true, attributeFilter: ['class'] });
+  });
 
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {

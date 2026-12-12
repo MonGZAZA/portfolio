@@ -518,12 +518,24 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
   }
 
   const endFrame = assignTimeline(lines);
+  const titleEnd = intro.matches('.timeline-entry')
+    ? lines.filter(line => line.element.matches('h3')).at(-1)?.endFrame
+    : undefined;
+  const experienceLogos = [...intro.querySelectorAll('.home-experience-heading')].map(heading => ({
+    logo: heading.querySelector('.home-experience-logo'),
+    title: heading.querySelector('.home-experience-role'),
+  })).filter(item => item.logo && item.title);
+  for (const item of experienceLogos) {
+    const index = lines.findLastIndex(line => line.element === item.title);
+    if (index < 0) continue;
+    item.startFrame = lines[index].endFrame;
+  }
   const hasActions = intro.querySelector('[data-waveform-actions]');
   const rule = intro.querySelector('[data-waveform-rule]');
   const ruleStart = rule && lines.find(line => rule.contains(line.element))?.startFrame;
   const characterAtFrame = frame => {
     const line = lines.find(line => frame < line.endFrame) ?? lines.at(-1);
-    return line.firstCharacter + (frame - line.startFrame) / line.framesPerCharacter;
+    return line.firstCharacter + Math.max(0, frame - line.startFrame) / line.framesPerCharacter;
   };
   const actionsDelay = endFrame / (referenceFrameRate * introPlaybackRate);
   intro.style.setProperty('--intro-actions-delay', actionsDelay + 's');
@@ -539,6 +551,16 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
     line.width = line.glyphs[line.glyphs.length - 1].right;
     line.y = line.origin.top - bounds.top + line.top + line.height * .51;
     line.baselineY = line.origin.top - bounds.top + line.baseline;
+    // Centre the cursor on the ink itself: line boxes and baselines include
+    // extra space that varies with font, language, and font size.
+    ctx.font = line.font;
+    const ink = ctx.measureText(line.glyphs.map(glyph => glyph.text).join(''));
+    const ascent = ink.actualBoundingBoxAscent || line.size * .75;
+    line.cursorTop = line.baselineY - ascent;
+    // Descenders such as g and y extend below the body of the line. Including
+    // them shifts the entire cursor down, even though most letters sit above
+    // the baseline.
+    line.cursorHeight = ascent;
     line.clipWidth = line.element.clientWidth;
     waveTop = Math.min(waveTop, Math.floor(line.y - line.height * 2.23));
     waveBottom = Math.max(waveBottom, Math.ceil(line.y + line.height * 2.89));
@@ -561,6 +583,14 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
     lastFrame: endFrame + trailingCursorFrames,
     characterAtFrame,
     render(frame, updateText = true, updateWave = true) {
+      if (frame >= endFrame && !intro.classList.contains('waveform-text-ready')) {
+        intro.classList.add('waveform-text-ready');
+        if (intro.matches('.journey-introduction')) intro.dispatchEvent(new Event('journey-intro-finished'));
+      }
+      if (titleEnd != null && frame >= titleEnd) intro.classList.add('waveform-title-ready');
+      for (const { logo, startFrame } of experienceLogos) {
+        if (startFrame != null && frame >= startFrame) logo.classList.add('is-revealing');
+      }
       if (ruleStart != null && frame >= ruleStart) rule.classList.add('rice-rule-in-sync');
       if (hasActions && frame >= endFrame && !intro.classList.contains('waveform-actions-ready')) {
         intro.classList.add('waveform-actions-ready');
@@ -601,7 +631,7 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
           ctx.globalAlpha = .90;
           const width = Math.max(1.5, line.height * .043);
           const gap = Math.min(11, Math.max(7, line.height * .18 + 2));
-          ctx.fillRect(line.x + line.width + gap, line.y - line.height * .43, width, line.height * .85);
+          ctx.fillRect(line.x + line.width + gap, line.cursorTop, width, line.cursorHeight);
         }
       }
       if (updateText) {
@@ -613,6 +643,7 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
     destroy() {
       intro.classList.remove('intro-signal', 'waveform-actions-ready');
       intro.style.removeProperty('--intro-actions-delay');
+      for (const { logo } of experienceLogos) logo.classList.remove('is-revealing');
       for (const element of text) {
         element.style.removeProperty('clip-path');
       }
@@ -745,8 +776,10 @@ function initScrollWaveforms(motion) {
   const playing = new Map();
   const visible = new Set();
   const delayed = new Map();
+  const journeyIntro = document.querySelector('#journey .journey-introduction');
   const reveal = target => {
     if (!visible.has(target) || !target.classList.contains('is-waveform-pending')) return;
+    if (journeyIntro && target.closest('#journey') && !journeyIntro.matches('.waveform-text-ready, .intro-signal-settled')) return;
     target.classList.remove('is-waveform-pending');
     const selector = ':is(h2, h3, p, [data-waveform-text]):not([data-reveal-static] *)';
     const text = [
@@ -804,6 +837,15 @@ function initScrollWaveforms(motion) {
       playing.get(row)?.();
     });
   }
+  journeyIntro?.addEventListener('journey-intro-finished', () => {
+    for (const target of visible) {
+      if (target.closest('#journey')) {
+        clearTimeout(delayed.get(target));
+        delayed.delete(target);
+        reveal(target);
+      }
+    }
+  });
   const finishPlaying = () => {
     for (const finish of playing.values()) finish();
   };
@@ -849,7 +891,9 @@ function startIntroReveal(intro, motion) {
     cancel?.();
     player?.destroy();
     intro.classList.remove('intro-signal');
+    intro.classList.remove('waveform-text-ready');
     intro.classList.add('intro-signal-settled');
+    if (intro.matches('.journey-introduction')) intro.dispatchEvent(new Event('journey-intro-finished'));
     intro.removeEventListener('focusin', interrupt);
     document.removeEventListener('visibilitychange', interrupt);
     window.removeEventListener('resize', handleResize);
