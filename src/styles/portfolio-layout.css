@@ -60,6 +60,7 @@ html body:has(.home-details) {
     background-size: 44vw 21svh;
   }
 }
+
 html body:has(> .home-cloud) {
   isolation: isolate;
   background: var(--home-ink, var(--portfolio-paper));
@@ -1816,4 +1817,11 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
   .home-skills { grid-row: 2; }
   .home-education { margin-top: 0; }
   .about-profile figure { max-width: 24rem; }
+}
+
+@media (max-width: 380px) {
+  #hero-root { grid-template-columns: minmax(0, 1fr); }
+  #hero-root > .home-intro { grid-area: auto; min-block-size: 0; inset-block-start: 0; }
+  html #hero-root .home-intro h1 { min-block-size: 0; }
+  #hero-root > .hero-portrait { grid-area: auto; width: min(60%, 11rem); justify-self: start; }
 }
