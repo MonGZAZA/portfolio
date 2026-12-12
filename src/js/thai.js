@@ -307,7 +307,7 @@ const labels = {
   'Mar — May 2025': 'มี.ค. — พ.ค. 2025',
   'I tested ways to detect on-screen text and classify TV programs from broadcast frames.': 'ผมทดลองวิธีตรวจจับข้อความบนหน้าจอและจำแนกประเภทรายการโทรทัศน์จากภาพออกอากาศ',
   School: 'มัธยมศึกษา',
-  'Engineering camp': 'ค่ายวิศวกรรม',
+  'Engineering camp': 'ค่ายวิศวกรรม', 'Mar 2025': 'มี.ค. 2025',
   'App development': 'การพัฒนาแอป',
   Competitions: 'การแข่งขัน',
   University: 'มหาวิทยาลัย',

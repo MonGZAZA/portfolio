@@ -54,6 +54,13 @@ function journeyMarkup(journey, projects, events) {
    .map((event, offset) => ({ ...event, anchor: event.id || `competition-${number}-${offset + 1}` }));
   return [...(chapter.timelineHidden ? [] : [{ ...chapter, number, anchor: `chapter-${number}` }]), ...dated];
  });
+ // Keep chapter anchors stable while placing the March 2025 camp in date order.
+ const campIndex = entries.findIndex(entry => entry.anchor === 'chapter-3');
+ const internshipIndex = entries.findIndex(entry => entry.anchor === 'chapter-5');
+ if (campIndex !== -1 && internshipIndex !== -1 && campIndex < internshipIndex) {
+  const [camp] = entries.splice(campIndex, 1);
+  entries.splice(entries.findIndex(entry => entry.anchor === 'chapter-5'), 0, camp);
+ }
  const years = [...new Set(entries.map(chapter => chapter.year))];
  return `<div class="journey-introduction" data-intro-reveal>
    <h2>Journey</h2>
@@ -160,7 +167,7 @@ export function renderPortfolio(data, document = globalThis.document) {
     <div>
      <h3>Princess Chulabhorn Science High School Phetchaburi</h3>
      <p data-reveal-subtitle>Upper secondary · Science–Mathematics</p>
-     <p>2023–2025 · GPAX 3.99 / 4.00</p>
+     <p>2023–2026 · GPAX 3.99 / 4.00</p>
     </div>
    </li>
    <li data-scroll-waveform>
