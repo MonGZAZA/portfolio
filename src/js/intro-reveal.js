@@ -18,6 +18,7 @@ const journeyFollowUpFramesPerCharacter = referenceFrameRate * introPlaybackRate
 const journeyFastFollowUpFramesPerCharacter = referenceFrameRate * introPlaybackRate / 130;
 const trailingCursorFrames = 15;
 const textureCache = new Map();
+const segmenters = new Map();
 
 const openingProfiles = waveProfiles.map(profiles => profiles[0][0].map((_, band) =>
   Math.max(...profiles.slice(0, 4).map(profile => profile[0][band]))
@@ -25,7 +26,11 @@ const openingProfiles = waveProfiles.map(profiles => profiles[0][0].map((_, band
 
 function measureLines(element) {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-  const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(document.documentElement.lang) : null;
+  const lang = document.documentElement.lang;
+  if (typeof Intl.Segmenter === 'function' && !segmenters.has(lang)) {
+    segmenters.set(lang, new Intl.Segmenter(lang));
+  }
+  const segmenter = segmenters.get(lang);
   const range = document.createRange();
   const lines = [];
   const origin = element.getBoundingClientRect();
