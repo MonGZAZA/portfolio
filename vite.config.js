@@ -49,7 +49,7 @@ export default defineConfig({
       }
       html = html.replace('__PORTFOLIO_EMAIL__', () => encodeURIComponent(data.profile.email));
       html = html.replace(/<title>.*?<\/title>/s, `<title>${e(data.meta.title)}</title>`);
-      html = html.replace('</head>', `<meta property="og:title" content="${e(data.meta.title)}"><meta property="og:description" content="${e(data.meta.description)}"><meta property="og:image" content="https://mongzaza.github.io/social-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rice paddy sample from the MoistureMate research project"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mongzaza.github.io/social-preview.jpg"></head>`);
+      html = html.replace('</head>', `<meta property="og:title" content="${e(data.meta.title)}"><meta property="og:description" content="${e(data.meta.description)}"><meta property="og:image" content="https://mongzaza.github.io/social-preview-k.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="K mark for Kirati Pothidang’s portfolio"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mongzaza.github.io/social-preview-k.jpg"></head>`);
       if (!context.server) return html;
       return pageForPath(html, context.originalUrl?.split('?')[0] || context.path, data);
     },
