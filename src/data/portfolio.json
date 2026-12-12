@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Kirati Pothidang — Computer Engineering & Research",
+    "title": "Home | Kirati Pothidang",
     "description": "Hi, I’m Kirati. I study computer engineering at Chulalongkorn University. I work on computer vision projects, including an eye-tracking app and a project that uses photos to estimate how much moisture is in rice."
   },
   "profile": {
@@ -669,8 +669,16 @@
           "caption": "Certificate",
           "kind": "document",
           "href": "/media/journey-extra/microbit.pdf"
+        },
+        {
+          "src": "/media/journey-extra/fall-alert-poster-preview.webp",
+          "alt": "Fall-alert device project poster",
+          "caption": "Fall-alert project poster",
+          "kind": "document",
+          "href": "/media/journey-extra/fall-alert-poster-redacted.pdf"
         }
-      ]
+      ],
+      "detail": "We designed a micro:bit-based device to detect a fall at home and alert other household members, so they can respond and help an older person. Our poster presents the project’s objective, circuit, code and flowchart."
     },
     {
       "after": 2,
@@ -850,7 +858,16 @@
         }
       ],
       "id": "competition-5-1",
-      "detail": "Our pitch covered how a patient could practice eye exercises at home and how a clinician could use the session history to follow up."
+      "detail": "Our pitch covered how a patient could practice eye exercises at home and how a clinician could use the session history to follow up.",
+      "media": [
+        {
+          "src": "/media/vision-study/cedt-certificate.webp",
+          "alt": "CEDT Innovation Summit Medical Track consolation prize certificate",
+          "caption": "Consolation prize certificate",
+          "kind": "document",
+          "href": "/media/vision-study/cedt-certificate.webp"
+        }
+      ]
     },
     {
       "after": 5,
@@ -888,7 +905,7 @@
       "period": "1 Aug 2025",
       "title": "Volunteer camp at Ban Tha Lao School",
       "summary": "I joined a volunteer camp at Ban Tha Lao School with fellow PCSHS Phetchaburi students.",
-      "category": "Service",
+      "category": "Volunteer",
       "id": "ban-tha-lao-volunteer",
       "photos": [
         {
@@ -901,11 +918,11 @@
       ],
       "media": [
         {
-          "src": "/media/journey-extra/charity-activity.webp",
+          "src": "/media/journey-extra/charity-activity-cropped.webp",
           "caption": "Volunteer camp activity",
           "alt": "Student volunteer at the school activity",
           "kind": "photo",
-          "href": "/media/journey-extra/charity-activity.webp"
+          "href": "/media/journey-extra/charity-activity-cropped.webp"
         }
       ]
     },
@@ -1211,7 +1228,7 @@
       "period": "12–14 Nov 2025",
       "title": "iSAI-NLP 2025",
       "summary": "I presented the MoistureMate research at the conference.",
-      "category": "Competitions",
+      "category": "Conference",
       "photos": [
         {
           "src": "/media/rice-events/previews/isai-nlp-certificate.webp",
@@ -1491,15 +1508,12 @@
       "showOnWork": true,
       "standalone": false,
       "description": "A fall-alert device for older adults at home, developed for KMITL’s micro:bit competition.",
+      "posterHref": "/media/journey-extra/fall-alert-poster-redacted.pdf",
       "recognition": "Advanced in KMITL’s micro:bit competition",
       "links": [
         {
           "label": "View on Journey",
           "href": "/journey/#microbit"
-        },
-        {
-          "label": "View project poster (PDF)",
-          "href": "/media/journey-extra/fall-alert-poster-redacted.pdf"
         }
       ],
       "media": [
@@ -1539,14 +1553,11 @@
       "showOnWork": true,
       "standalone": false,
       "description": "A faucet-mounted prototype using pH and TDS sensors to monitor water quality at a school dormitory.",
+      "posterHref": "/media/journey-extra/water-quality-poster.webp",
       "links": [
         {
           "label": "View on Journey",
           "href": "/journey/#water-quality"
-        },
-        {
-          "label": "View project poster",
-          "href": "/media/journey-extra/water-quality-poster.webp"
         }
       ],
       "media": [
@@ -1680,13 +1691,11 @@
     {
       "group": "Technical Expertise",
       "items": [
-        "Computer Vision",
-        "Image Processing",
+        "Computer Vision & Image Processing",
         "Machine Learning",
         "OCR",
-        "Regression",
-        "Data Analysis",
-        "Statistical Modeling",
+        "Data Analysis & Statistical Modeling",
+        "3D Printing & Prototyping",
         "Full-Stack Development",
         "Mobile App Development"
       ]
@@ -1714,7 +1723,7 @@
         "Blender",
         "SPSS",
         "Thai (Native)",
-        "English (C1)"
+        "English (C1) · CU-TEP 86/120"
       ]
     }
   ]

@@ -43,7 +43,7 @@ export function renderSectionPage(html, section, siteTitle) {
       });
       return start + markup + end;
     })
-    .replace(/<title>.*?<\/title>/, `<title>${section.id === 'top' ? siteTitle : section.en + ' | Kirati Pothidang'}</title>`);
+    .replace(/<title>.*?<\/title>/, `<title>${section.en} | Kirati Pothidang</title>`);
 }
 
 export function connectSectionLinks(html, currentSection, current = 'page') {

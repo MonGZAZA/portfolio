@@ -19,6 +19,9 @@ const skillLogos = {
 };
 
 const skillSymbols = {
+ 'Computer Vision & Image Processing': 'M2 8s2-4 6-4 6 4 6 4-2 4-6 4-6-4-6-4Z M10 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
+ 'Data Analysis & Statistical Modeling': 'M2 14h12 M4 12V8h2v4 M7 12V4h2v8 M10 12V6h2v6',
+ '3D Printing & Prototyping': 'M3 2h10v7H3z M5 2v3h6V2 M5 11h6v3H5z M8 7v3 M6 9h4',
  'Computer Vision': 'M2 8s2-4 6-4 6 4 6 4-2 4-6 4-6-4-6-4Z M10 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
  'Image Processing': 'M2 3h12v10H2z M2 11l4-4 3 3 2-2 3 3 M10 5h1',
  'Machine Learning': 'M3 4l5 4 5-4M3 12l5-4 5 4 M2 3h2v2H2z M12 3h2v2h-2z M2 11h2v2H2z M12 11h2v2h-2z',
@@ -31,7 +34,7 @@ const skillSymbols = {
  'Full-Stack Development': 'M2 3h12v4H2z M2 9h12v4H2z M4 5h.1 M4 11h.1 M7 5h5 M7 11h5',
  'Mobile App Development': 'M5 1.5h6a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z M7 3h2 M7 12.5h2',
  'Thai (Native)': 'M2 4h12v7H8l-3 2v-2H2z M5 7h6',
- 'English (C1)': 'M2 4h12v7H8l-3 2v-2H2z M5 7h6',
+ 'English (C1) · CU-TEP 86/120': 'M2 4h12v7H8l-3 2v-2H2z M5 7h6',
 };
 
 export function skillTag(skill) {
@@ -110,7 +113,7 @@ function journeyMarkup(journey, projects, events) {
       </div>` : ''}
       </div>
       ${chapter.photos?.length ? `<div class="journey-entry-photos">${chapter.photos.map(photo => `<figure${photo.emblem ? ' class="journey-emblem"' : ''}>
-       ${singleDisplayedDocument ? `<a href="${e(singleDisplayedDocument.href)}" target="_blank" rel="noreferrer">` : ''}<img src="${e(photo.src)}" alt="${e(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async">${singleDisplayedDocument ? '</a>' : ''}
+       ${!photo.emblem ? `<a href="${e(singleDisplayedDocument?.href || photo.src)}" target="_blank" rel="noreferrer">` : ''}<img src="${e(photo.src)}" alt="${e(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async">${!photo.emblem ? '</a>' : ''}
        ${photo.caption ? `<figcaption>${e(photo.caption)}</figcaption>` : ''}
       </figure>`).join('')}</div>` : ''}
      </article>
@@ -215,19 +218,7 @@ export function renderPortfolio(data, document = globalThis.document) {
   ['/media/vision-study/clinician-dashboard-full.webp', '/media/vision-study/patient-home.webp'],
   ['/media/rice-sample-293.webp', '/media/rice-sample-096.webp', '/media/moisturemate-result.webp'],
  ];
- put('projects-root', `<div class="section-heading" data-reveal-first data-intro-reveal><h2>Projects</h2><p data-reveal-subtitle>Research, apps, and prototypes.</p></div><div class="featured-projects" data-sequence data-follow-heading>${projects.slice(0,2).map((x,i)=>`<article class="project"><a class="project-image image-${i}" href="${projectUrl(x.id)}" aria-label="View project: ${e(x.displayName)}"><div class="project-screen-pair" aria-hidden="true">${featuredImages[i].map(src => `<img src="${e(src)}" alt="" loading="lazy" decoding="async">`).join('')}</div></a><div class="project-body"><p class="project-meta">${e(x.category)} · ${e(x.year)}</p>${projectEntry(x)}</div></article>`).join('')}</div>
-  <section class="other-projects" aria-labelledby="other-projects-heading">
-    <div data-scroll-waveform><h2 id="other-projects-heading">More projects</h2></div>
-    ${projects.filter(project => project.showOnWork).map(project => `<article data-scroll-waveform>
-      <div class="work-project-art" style="--project-art: url('${e(project.media[0].src)}')"><img class="work-project-thumbnail" src="${e(project.media[0].src)}" alt="${e(project.media[0].alt)}" width="160" height="100" loading="lazy" decoding="async"></div>
-      <div class="work-project-summary">
-        <h3>${e(project.displayName || project.title)}</h3>
-        <p data-reveal-subtitle="follow-up">${e(project.description)}</p>
-        ${project.recognition ? `<p class="work-project-recognition" data-reveal-subtitle="follow-up">${e(project.recognition)}</p>` : ''}
-        ${project.links?.length ? `<div class="work-project-links" data-waveform-actions>${links(project.links)}</div>` : ''}
-      </div>
-    </article>`).join('')}
-  </section>`);
+ put('projects-root', `<div class="section-heading" data-reveal-first data-intro-reveal><h2>Projects</h2><p data-reveal-subtitle>Research, apps, and prototypes.</p></div><div class="featured-projects" data-sequence data-follow-heading>${projects.slice(0,2).map((x,i)=>`<article class="project"><a class="project-image image-${i}" href="${projectUrl(x.id)}" aria-label="View project: ${e(x.displayName)}"><div class="project-screen-pair" aria-hidden="true">${featuredImages[i].map(src => `<img src="${e(src)}" alt="" loading="lazy" decoding="async">`).join('')}</div></a><div class="project-body"><p class="project-meta">${e(x.category)} · ${e(x.year)}</p>${projectEntry(x)}</div></article>`).join('')}</div>`);
  put('journey-root', journeyMarkup(journey, projects, data.journeyEvents || []));
  const awardItem = x => `<li><h3>${e(x.title)}</h3><p>${e(x.org)}</p>${x.links?.length ? `<div class="project-links">${links(x.links)}</div>` : ''}</li>`;
  const activities = [
