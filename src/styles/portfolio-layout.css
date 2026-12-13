@@ -531,14 +531,19 @@ html[data-theme="dark"] #awards { --awards-gold: #e7cc85; }
 .recognition-result { font-size: .9rem; font-weight: 650; line-height: 1.4; text-align: end; }
 .recognition-result--gold { color: var(--awards-gold); }
 .recognition-mark:has(.recognition-logo) {
-  display: block;
-  align-self: center;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  place-self: center;
   position: relative;
+  inline-size: 100%;
   aspect-ratio: 1;
 }
 .recognition-logo {
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
   object-fit: contain;
   padding: .2rem;
   border-radius: .3rem;
@@ -1635,7 +1640,7 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
   column-gap: 0.75rem;
   padding-block: 0.55rem;
 }
-.rice-event-mark { align-self: center; block-size: 2.4rem; }
+.rice-event-mark { place-self: center; inline-size: 100%; aspect-ratio: 1; }
 .rice-event-highlight .rice-event-result { font-weight: 700; }
 .rice-evidence { position: sticky; top: 6rem; padding-bottom: 0.65rem; }
 .rice-gallery-header {

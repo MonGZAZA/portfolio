@@ -117,7 +117,7 @@ const riceEvents = [
   { date: '27 Aug 2025', from: '2025-08-27', logo: 'silpakorn', certificate: '/media/rice-events/silpakorn-certificate.pdf', title: 'Silpakorn University Science Week', result: 'Third place' },
   { date: '1 Oct 2025', from: '2025-10-01', logo: 'pcshs', certificate: '/media/rice-events/pcshs-certificate.pdf', title: 'The 5th PCSHS Science Symposium 2025', result: 'Gold medal and second runner-up', highlight: true },
   { date: '7–10 Oct 2025', from: '2025-10-07', logo: 'wyiia', certificate: '/media/rice-events/wyiia-certificate.jpg', title: 'World Youth Invention & Innovation Award 2025', result: 'Gold medal', highlight: true },
-  { date: '12–14 Nov 2025', from: '2025-11-12', logo: 'ieee', mark: '/media/rice-events/isai-nlp-logo.webp', certificate: '/media/rice-events/isai-nlp-certificate.pdf', title: 'iSAI-NLP 2025', result: 'Presented' },
+  { date: '12–14 Nov 2025', from: '2025-11-12', logo: 'ieee', mark: '/media/rice-events/isai-nlp-logo.webp', certificate: '/media/rice-events/isai-nlp-certificate.pdf', title: '20th International Joint Symposium on Artificial Intelligence and Natural Language Processing (iSAI-NLP 2025)', result: 'Presented' },
   { date: '16–20 Dec 2025', from: '2025-12-16', logo: 'tjs', certificate: '/media/rice-events/tjs-certificate.pdf', title: 'Thailand–Japan Student Science Fair 2025', result: 'Participated' },
   { date: '9 Jan 2026', from: '2026-01-09', logo: 'nrct', mark: '/media/rice-events/nrct-partners.webp', title: 'Thailand I-New Gen Award 2026', result: 'Gold medal', certificate: '/media/moisturemate-gold.pdf', highlight: true },
 ];

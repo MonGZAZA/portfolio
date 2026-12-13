@@ -1,7 +1,6 @@
 const labels = {
   'The Secondary Educational Service Area Office Phetchaburi': 'สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเพชรบุรี',
   'Mahidol Wittayanusorn School': 'โรงเรียนมหิดลวิทยานุสรณ์',
-  'CHANGE Education': 'สถาบันพัฒนาทักษะทางวิชาการ CHANGE Education',
   'Silpakorn University': 'มหาวิทยาลัยศิลปากร',
   'University of the Thai Chamber of Commerce': 'มหาวิทยาลัยหอการค้าไทย',
   'National Science and Technology Development Agency': 'สำนักงานพัฒนาวิทยาศาสตร์และเทคโนโลยีแห่งชาติ',
@@ -40,7 +39,7 @@ const labels = {
   'Future Invention of Next Gen Entrepreneur (FINE 2025)': 'การประกวดสิ่งประดิษฐ์ของผู้ประกอบการรุ่นใหม่ (FINE 2025)',
   'Young Scientist Competition (YSC 2025)': 'การประกวดโครงงานของนักวิทยาศาสตร์รุ่นเยาว์ (YSC 2025)',
   '20th International Joint Symposium on Artificial Intelligence and Natural Language Processing (iSAI-NLP 2025)': 'การประชุมวิชาการนานาชาติด้านปัญญาประดิษฐ์และการประมวลผลภาษาธรรมชาติ ครั้งที่ 20 (iSAI-NLP 2025)',
-  'Mega Food Competition 2024': 'การแข่งขัน Mega Food 2024',
+  'Mega Food Competition 2024': 'การแข่งขันตอบปัญหาวิชาการ Mega Food 2024',
   'Gold & wins': 'เหรียญทองและชนะเลิศ',
   'Silver & first runner-up': 'เหรียญเงินและรองชนะเลิศอันดับ 1',
   'Bronze & third place': 'เหรียญทองแดงและอันดับ 3',
@@ -647,6 +646,26 @@ const awardsThai = [
   'รองชนะเลิศอันดับ 2 · การแข่งขันเมกะฟู้ดส์ 2024',
 ];
 
+const englishRecognitionTitles = new Set([
+  'KMITL Future Innovator 2025',
+  'Indonesia Inventors Day 2025',
+  'The 5th PCSHS Science Symposium 2025',
+  '20th International Joint Symposium on Artificial Intelligence and Natural Language Processing (iSAI-NLP 2025)',
+  'World Youth Invention & Innovation Award 2025',
+  'Thailand–Japan Student Science Fair 2025',
+  'Thailand I-New Gen Award 2026',
+  'The 14th BGU–PCSHS Phetchaburi Projects Fair',
+  'CEDT Innovation Summit 2025 Hackathon',
+  'CHANGE Innovation Awards 2025',
+  'Taiwan Innotech Expo 2025',
+  'Future Invention of Next Gen Entrepreneur (FINE 2025)',
+]);
+
+const shortRecognitionTranslations = new Map([
+  ['Silpakorn University Science Week', 'งานสัปดาห์วิทยาศาสตร์ มหาวิทยาลัยศิลปากร'],
+  ['The Artificial Intelligence Innovation Project Competition', 'การประกวดโครงงานนวัตกรรมปัญญาประดิษฐ์'],
+]);
+
 export function createLanguageUpdater(data) {
   const dictionary = new Map(Object.entries(labels));
   const add = (source, translation) => { if (source && translation) dictionary.set(source, translation); };
@@ -678,7 +697,12 @@ export function createLanguageUpdater(data) {
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const en = node.nodeValue.trim();
-    const th = dictionary.get(en);
+    const isRecognitionTitle = node.parentElement?.matches('.recognition-entry h3, .rice-event-summary h3');
+    if (isRecognitionTitle && englishRecognitionTitles.has(en)) {
+      node.parentElement.lang = 'en';
+      continue;
+    }
+    const th = (isRecognitionTitle && shortRecognitionTranslations.get(en)) || dictionary.get(en);
     if (typeof th === 'string' && th !== en) copy.push({ node, en, th });
   }
   for (const entry of copy) {
