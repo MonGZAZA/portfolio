@@ -7,7 +7,7 @@ function projectEntry(project) {
   const title = e(project.displayName || project.title);
   return `<h3><a href="${url}">${title}</a></h3>
     <p>${e(project.description)}</p>
-    <div class="project-footer">${tags(project.tags)}<a class="project-action" href="${url}" aria-label="View project: ${title}">View project <span aria-hidden="true">↗</span></a></div>`;
+    <div class="project-footer">${tags(project.tags)}<a class="project-action" href="${url}" aria-label="View project: ${title}">View project <span aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a></div>`;
 }
 
 const tags = items => `<ul class="tags">${items.map(x => `<li>${skillTag(x)}</li>`).join('')}</ul>`;

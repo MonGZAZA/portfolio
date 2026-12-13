@@ -539,6 +539,7 @@
       "period": "1–3 May 2024",
       "title": "DO CODE DRONE CAMP",
       "summary": "I joined NSTDA’s hands-on drone coding camp for secondary-school students.",
+      "detail": "The camp brought programming and drone technology together through practical activities. I had the chance to work with a drone controller and explore how coding can be applied to operating drones.",
       "category": "Learning",
       "id": "drone-camp",
       "photos": [
@@ -567,6 +568,7 @@
       "period": "15 May 2024",
       "title": "GISTDA Space Camp 2024",
       "summary": "I participated in the eighth Space Camp, “Space Innovator Camp,” organized by GISTDA.",
+      "detail": "The camp introduced space technology and its applications through hands-on activities, including work with IoT and computing. GISTDA specialists guided students as they explored how these technologies can be used in everyday life.",
       "category": "Learning",
       "id": "space-camp",
       "photos": [
@@ -595,6 +597,7 @@
       "period": "May–Sep 2024",
       "title": "Young Innovators Development Program",
       "summary": "I joined Arkki International’s young innovator activities for PCSHS students.",
+      "detail": "The program introduced students to creative thinking and the process of developing ideas into innovations. It formed part of the young innovator activities for the Princess Chulabhorn Science High School network.",
       "category": "Learning",
       "id": "arkki-design",
       "photos": [
@@ -735,6 +738,7 @@
       "period": "6 Dec 2024",
       "title": "Mega Food competition",
       "summary": "Our team received second runner-up in the Mega Food competition at Kasetsart University Kamphaeng Saen.",
+      "detail": "The competition was a food-engineering quiz. I took part with my school team, and we received the second runner-up award.",
       "category": "Competitions",
       "id": "megafood-2024",
       "photos": [
@@ -838,7 +842,7 @@
           "href": "/media/journey-extra/water-quality.pdf"
         }
       ],
-      "detail": "We designed a faucet attachment, built a circuit with an ESP32, and revised the prototype after testing its fit and leaks."
+      "detail": "The project addressed concerns about water quality in the school dormitory. We designed and 3D-printed a faucet attachment, connected pH and total dissolved solids (TDS) sensors to a circuit, and tested the prototype’s fit and leaks. The poster describes the aim of monitoring water quality and controlling the use of a water filter."
     },
     {
       "after": 5,
@@ -905,6 +909,7 @@
       "period": "1 Aug 2025",
       "title": "Volunteer camp at Ban Tha Lao School",
       "summary": "I joined a volunteer camp at Ban Tha Lao School with fellow PCSHS Phetchaburi students.",
+      "detail": "The camp brought our student volunteer group to Ban Tha Lao School for activities with the children there.",
       "category": "Volunteer",
       "id": "ban-tha-lao-volunteer",
       "photos": [
@@ -1081,6 +1086,7 @@
       "period": "31 Aug 2025",
       "title": "Hack Hed Dee hackathon",
       "summary": "I joined a KMUTT hackathon focused on innovation and technology to support disability organizations.",
+      "detail": "Hack Hed Dee invited teams to propose technology and prototypes that could help people with disabilities participate in the workplace. The program connected innovation with the practical needs of people with disabilities and employers.",
       "category": "Competitions",
       "id": "hack-hed-dee",
       "photos": [
@@ -1189,6 +1195,7 @@
       "period": "Nov 2025",
       "title": "Sharing math project experience",
       "summary": "I spoke with younger students at PCSHS Phetchaburi about developing mathematics projects.",
+      "detail": "The talk was an opportunity to share my experience of working on math projects with students at my school.",
       "category": "Service",
       "id": "math-project-talk",
       "photos": [

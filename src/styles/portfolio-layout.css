@@ -362,6 +362,7 @@ html[data-theme="dark"] .featured-projects .project-image.image-0 {
 .featured-projects .project-action { flex: none; white-space: nowrap; color: var(--portfolio-ink); font-size: 0.82rem; font-weight: 600; text-decoration: none; padding: 0.3rem 0; }
 .featured-projects .project-action:hover { text-decoration: underline; }
 .featured-projects .project-action > span[aria-hidden="true"] { color: var(--portfolio-muted); margin-left: 0.15rem; }
+.featured-projects .project-action > span[aria-hidden="true"] svg { display: inline-block; width: .8em; height: .8em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.02em; }
 .featured-projects .project-action .localized-copy { display: contents; }
 .featured-projects .project-action [data-copy-size] { display: none; }
 .featured-projects .tags li > span { display: inline-flex; align-items: center; gap: 0.35rem; line-height: 1.2; }
@@ -1002,6 +1003,7 @@ html[data-theme="dark"] .home-experience-logo img[src$="/nectec-logo.svg"] { fil
   :is(.rice-brochure-flip, [data-larger-hover]) > .portrait-plane {
     transition: scale 260ms var(--portfolio-ease), transform 220ms var(--portfolio-ease);
   }
+  [data-larger-hover] > .portrait-plane { transform-origin: center bottom; transform: none; }
   :is(.rice-brochure-flip, [data-larger-hover]).is-portrait-near > .portrait-plane {
     scale: 1.26;
     transition-duration: 180ms, 150ms;
@@ -1516,8 +1518,13 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
 .rice-gallery-picker button:is(:hover, [aria-selected="true"]) { border-color: var(--rice-accent); }
 .rice-gallery-thumb { width: 100%; height: 100%; object-fit: cover; border-radius: 0.16rem; }
 .rice-gallery-stage .rice-image { width: fit-content; max-width: 100%; margin-inline: auto; }
+.rice-gallery-stage [data-larger-hover] .portrait-plane > a { padding: 0; background: transparent; border-radius: inherit; }
 .rice-gallery-stage .rice-image img { width: auto; max-width: 100%; max-height: min(54svh, 31rem); object-fit: contain; }
+.rice-gallery-stage .rice-segmentation-grid { width: 100%; aspect-ratio: 2.15; overflow: hidden; }
+.rice-gallery-stage .rice-segmentation-grid .portrait-plane { width: 100%; transform: translateY(-15%) scale(1.06); transform-origin: center top; }
+.rice-gallery-stage .rice-segmentation-grid img { width: 100%; max-height: none; }
 .rice-gallery-stage figcaption { text-align: center; }
+.rice-gallery-video video { display: block; width: 100%; max-height: min(54svh, 31rem); object-fit: contain; background: #fff; }
 .rice-gallery-stage figcaption a { color: var(--rice-accent); }
 .rice-evidence .rice-gallery-stage::after {
   inset-block: 47% 0;

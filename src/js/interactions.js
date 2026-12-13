@@ -24,6 +24,10 @@ export function initInteractions() {
         const selected = tab === active;
         tab.setAttribute('aria-selected', String(selected));
         tab.tabIndex = selected ? 0 : -1;
+        panelForTab(tab).querySelectorAll('video').forEach(video => {
+          if (selected) video.play().catch(() => {});
+          else video.pause();
+        });
         panelForTab(tab).hidden = !selected;
       });
       section.removeAttribute('aria-busy');
@@ -89,10 +93,14 @@ function initRiceEventGallery() {
     current?.removeAttribute('aria-current');
     current = link;
     current?.setAttribute('aria-current', 'true');
-    for (const panel of groups) panel.hidden = panel !== group;
+    for (const panel of groups) {
+      if (panel !== group) panel.querySelectorAll('video').forEach(video => video.pause());
+      panel.hidden = panel !== group;
+    }
     for (const label of titles) label.hidden = label.dataset.galleryTitle !== id;
     reset.hidden = !link;
     const panel = panelForTab(tab);
+    panel.querySelectorAll('video').forEach(video => video.play().catch(() => {}));
     waitForImages(panel.querySelectorAll('img')).then(() => panel.removeAttribute('data-pending-tab-image'));
     if (link) tab.click();
   };

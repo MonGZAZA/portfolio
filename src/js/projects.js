@@ -46,7 +46,7 @@ function evidenceFigure(item, isLead = false, riceMedia = false) {
   const image = `<img src="${e(item.src)}" alt="${e(item.alt)}" ${width ? `width="${width}" height="${height}"` : ''} loading="lazy" decoding="async">`;
   return `<figure class="case-figure${isLead ? ' case-figure--lead' : ''}" data-reveal>
     ${riceMedia
-      ? `<div class="rice-image"${item.largerHover ? ' data-larger-hover' : ''}><div class="portrait-plane">${image}</div></div>`
+      ? `<div class="rice-image${item.cropGrid ? ' rice-segmentation-grid' : ''}"${item.largerHover ? ' data-larger-hover' : ''}><div class="portrait-plane">${item.largerHover ? `<a href="${e(item.src)}" target="_blank" rel="noreferrer" aria-label="Open full-size image: ${e(item.caption)}">${image}</a>` : image}</div></div>`
       : `<a href="${e(item.href)}" target="_blank" rel="noreferrer">${image}</a>`}
     <figcaption${riceMedia ? ' data-scroll-waveform' : ''}>${riceMedia ? `<span data-waveform-text>${e(item.caption)}</span>` : e(item.caption)}</figcaption>
   </figure>`;
@@ -86,7 +86,7 @@ function riceEvidenceGallery(items, key, event, inlineOnly = false) {
     </div>
     <div class="rice-gallery-stage rice-image-group">
       ${items.map((item, index) => `<div id="${prefix}-item-${index}" role="tabpanel" aria-labelledby="${prefix}-tab-${index}"${index ? ' hidden' : ''}>
-        ${item.brochure ? projectBrochure({
+        ${item.video ? `<figure class="rice-gallery-video"><video autoplay muted loop playsinline preload="metadata" poster="${e(item.src)}" aria-label="${e(item.caption)}"><source src="${e(item.video)}" type="video/mp4"></video><figcaption data-scroll-waveform><span data-waveform-text>${e(item.caption)}</span></figcaption></figure>` : item.brochure ? projectBrochure({
           actionId: `${prefix}-brochure-action`,
           ...item.brochure,
         }) : item.certificate ? `<figure>
@@ -188,7 +188,7 @@ function riceResearchPage(project, chapter) {
   const bgu = { src: '/media/rice-events/bgu-award-photo.webp', alt: 'Kirati and his teammate holding their BGU–PCSHS project fair certificates', caption: 'BGU–PCSHS Projects Fair awards' };
   const silpakorn = { src: '/media/rice-events/silpakorn-award-photo.webp', alt: 'The team holding green certificate folders at Silpakorn University Science Week', caption: 'Silpakorn University Science Week awards' };
   const lightbox = { src: '/media/rice-events/rice-lightbox.webp', alt: 'A camera on a tripod aimed into the lightbox used to photograph rice samples', caption: 'Camera and lightbox setup' };
-  const samplePhotos = { src: '/media/rice-events/segmentation-sample-photos.webp', alt: 'Eight rice paddy photos taken against different backgrounds', caption: 'Sample photos for segmentation' };
+  const samplePhotos = { src: '/media/rice-events/segmentation-sample-photos.webp', thumb: '/media/rice-events/segmentation-input.webp', alt: 'Eight rice paddy photos taken against different backgrounds', caption: 'Sample photos for segmentation', cropGrid: true };
   const posters = project.media.map(item => item.src === '/media/rice-poster.webp'
     ? { ...item, thumb: item.src, src: '/media/rice-events/rice-poster-hd.webp', largerHover: true }
     : item);
@@ -204,6 +204,7 @@ function riceResearchPage(project, chapter) {
     { src: '/media/rice-events/moisturemate-screen-overview.webp', alt: 'Five MoistureMate screens showing the flow from home to measurement history', caption: 'MoistureMate screen overview' },
     lightbox,
     samplePhotos,
+    { src: '/media/rice-events/regression-samples-grid.webp', thumb: '/media/rice-events/regression-samples/0179.webp', alt: 'Eight rice paddy samples from the regression research dataset', caption: 'Rice samples from the regression research dataset' },
   ];
   const eventMedia = {
     'bgu-pcshs': [bgu, posterSession],
@@ -359,8 +360,8 @@ const visionEvents = [
 function visionAlignPage(project) {
   const home = { src: visionMedia + 'patient-home.webp', alt: 'VisionAlign patient home screen with exercises, statistics, and calibration', width: 312, height: 681 };
   const progress = { src: visionMedia + 'patient-progress.webp', alt: 'VisionAlign patient progress screen with a session history chart', width: 278, height: 621 };
-  const calibration = { src: visionMedia + 'app-overview-slide.webp', caption: 'Patient app and clinician portal overview', alt: 'Presentation slide comparing the patient app and clinician portal' };
-  const clinician = { src: visionMedia + 'clinician-workflow-slide-hd.webp', caption: 'Clinician dashboard and messaging', alt: 'Presentation slide showing the clinician dashboard and patient notes' };
+  const patientScreen = { src: visionMedia + 'patient-app-flow-preview.webp', caption: 'VisionAlign patient app flow · Demo data' };
+  const clinicianScreen = { src: visionMedia + 'therapy-exercises-preview.webp', video: visionMedia + 'therapy-exercises.mp4', caption: 'VisionAlign therapy exercises · Demo data' };
   const brochure = {
     src: visionMedia + 'brochure-1.webp', caption: 'VisionAlign brochure',
     brochure: {
@@ -370,7 +371,7 @@ function visionAlignPage(project) {
     },
   };
   const posters = project.media.map(item => ({ ...item, thumb: item.src, src: visionMedia + 'poster-hd.webp', largerHover: true }));
-  const photos = [...posters, brochure, calibration, clinician];
+  const photos = [...posters, brochure, patientScreen, clinicianScreen];
   const eventMedia = {
     cedt: [
       { src: visionMedia + 'cedt-award.webp', caption: 'CEDT Medical Track award announcement', alt: 'Medical Track consolation prize announcement with the VisionAlign team' },
