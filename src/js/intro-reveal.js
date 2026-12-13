@@ -586,11 +586,15 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
 
   return {
     lastFrame: endFrame + trailingCursorFrames,
+    textDuration: actionsDelay,
     characterAtFrame,
     render(frame, updateText = true, updateWave = true) {
       if (frame >= endFrame && !intro.classList.contains('waveform-text-ready')) {
         intro.classList.add('waveform-text-ready');
         if (intro.matches('.journey-introduction')) intro.dispatchEvent(new Event('journey-intro-finished'));
+        if (intro.matches('.recognition-hero, .recognition-sidebar-content')) {
+          intro.dispatchEvent(new Event('awards-waveform-ready'));
+        }
       }
       if (titleEnd != null && frame >= titleEnd) intro.classList.add('waveform-title-ready');
       for (const { logo, startFrame } of experienceLogos) {
@@ -657,13 +661,13 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
   };
 }
 
-function playReveal(player, finish, firstFrame = 0, shouldPaint = () => true) {
+function playReveal(player, finish, firstFrame = 0, shouldPaint = () => true, playbackScale = 1) {
   const start = performance.now();
   let callback;
   let previousFrame = -1;
   let previousCharacter = -1;
   const tick = (now) => {
-    const frame = firstFrame + (now - start) * referenceFrameRate * introPlaybackRate / 1000;
+    const frame = firstFrame + (now - start) * referenceFrameRate * introPlaybackRate * playbackScale / 1000;
     if (frame > player.lastFrame) return finish();
     const animationFrame = Math.floor(frame);
     const character = Math.floor(player.characterAtFrame(frame));
@@ -782,9 +786,28 @@ function initScrollWaveforms(motion) {
   const visible = new Set();
   const delayed = new Map();
   const journeyIntro = document.querySelector('#journey .journey-introduction');
+  const awardsIntro = document.querySelector('#awards .recognition-hero');
+  const awardsSidebar = document.querySelector('#awards .recognition-sidebar-content');
+  let awardsSidebarReady = false;
+  const revealVisibleAwards = () => queueMicrotask(() => {
+    for (const target of visible) {
+      if (target.closest('#awards')) reveal(target);
+    }
+  });
+  const releaseAwardsRows = () => {
+    awardsSidebarReady = true;
+    revealVisibleAwards();
+  };
   const reveal = target => {
     if (!visible.has(target) || !target.classList.contains('is-waveform-pending')) return;
     if (journeyIntro && target.closest('#journey') && !journeyIntro.matches('.waveform-text-ready, .intro-signal-settled')) return;
+    if (awardsIntro && target.closest('#awards')) {
+      const jumpingToSection = location.hash.startsWith('#awards-');
+      if ((!jumpingToSection || target === awardsSidebar) &&
+          !awardsIntro.matches('.waveform-text-ready, .intro-signal-settled')) return;
+      if (target !== awardsSidebar && !awardsSidebarReady && !jumpingToSection &&
+          awardsSidebar?.getBoundingClientRect().bottom > 0) return;
+    }
     target.classList.remove('is-waveform-pending');
     const selector = ':is(h2, h3, p, [data-waveform-text]):not([data-reveal-static] *)';
     const text = [
@@ -796,6 +819,7 @@ function initScrollWaveforms(motion) {
     if (!player) {
       observer.unobserve(target);
       visible.delete(target);
+      if (target === awardsSidebar) releaseAwardsRows();
       return;
     }
     const finish = () => {
@@ -804,9 +828,11 @@ function initScrollWaveforms(motion) {
       playing.delete(target);
       observer.unobserve(target);
       visible.delete(target);
+      if (target === awardsSidebar) releaseAwardsRows();
     };
     player.render(startFrame);
-    const cancel = playReveal(player, finish, startFrame, () => visible.has(target));
+    const playbackScale = target === awardsSidebar ? Math.max(1, player.textDuration / 1.1) : 1;
+    const cancel = playReveal(player, finish, startFrame, () => visible.has(target), playbackScale);
     playing.set(target, finish);
   };
   const observer = new IntersectionObserver(entries => {
@@ -840,8 +866,12 @@ function initScrollWaveforms(motion) {
       observer.unobserve(row);
       row.classList.remove('is-waveform-pending');
       playing.get(row)?.();
+      if (row === awardsSidebar) releaseAwardsRows();
     });
   }
+  awardsIntro?.addEventListener('awards-waveform-ready', revealVisibleAwards);
+  awardsSidebar?.addEventListener('awards-waveform-ready', releaseAwardsRows);
+  if (awardsIntro) window.addEventListener('hashchange', revealVisibleAwards);
   journeyIntro?.addEventListener('journey-intro-finished', () => {
     for (const target of visible) {
       if (target.closest('#journey')) {
@@ -899,6 +929,7 @@ function startIntroReveal(intro, motion) {
     intro.classList.remove('waveform-text-ready');
     intro.classList.add('intro-signal-settled');
     if (intro.matches('.journey-introduction')) intro.dispatchEvent(new Event('journey-intro-finished'));
+    if (intro.matches('.recognition-hero')) intro.dispatchEvent(new Event('awards-waveform-ready'));
     intro.removeEventListener('focusin', interrupt);
     document.removeEventListener('visibilitychange', interrupt);
     window.removeEventListener('resize', handleResize);

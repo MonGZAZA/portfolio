@@ -12,6 +12,22 @@ function canvasFor(width, height, className = '') {
   return canvas;
 }
 
+function prepareAwardLogoPixels(photo) {
+  const side = 120;
+  const tile = canvasFor(side, side);
+  const context = tile.getContext('2d');
+  const style = getComputedStyle(photo);
+  const padding = parseFloat(style.paddingLeft) * side / photo.offsetWidth;
+  const scale = (side - 2 * padding) / Math.max(photo.naturalWidth, photo.naturalHeight);
+  const width = photo.naturalWidth * scale;
+  const height = photo.naturalHeight * scale;
+
+  context.fillStyle = style.backgroundColor;
+  context.fillRect(0, 0, side, side);
+  context.drawImage(photo, (side - width) / 2, (side - height) / 2, width, height);
+  return prepareImagePixels(tile, canvasFor);
+}
+
 function playImageReveal(frame, photo, { photo: source, mosaic: pixels, mosaicAlpha, revealTimes }, onFinish) {
   const mosaic = canvasFor(pixels.width, pixels.height, 'image-reveal-mosaic');
   const tiles = canvasFor(source.width, source.height, 'image-reveal-tiles');
@@ -245,6 +261,8 @@ export function initImageReveals() {
   const active = new Map();
   const photos = new Map();
   const projectHeading = document.querySelector('#projects-root > .section-heading[data-intro-reveal]');
+  const awards = document.querySelector('#awards');
+  const activeLimit = awards ? 8 : maxActive;
   let queued = false;
   let stopped = false;
   document.documentElement.style.setProperty('--image-reveal-duration', `${duration}ms`);
@@ -257,7 +275,7 @@ export function initImageReveals() {
     queued = true;
     requestAnimationFrame(() => {
       queued = false;
-      if (stopped || document.hidden || active.size >= maxActive) return;
+      if (stopped || document.hidden || active.size >= activeLimit) return;
       // Start at most one image per frame, even when several load together.
       for (const frame of visible) {
         // The project cards wait for their heading; don't spend the image
@@ -265,6 +283,8 @@ export function initImageReveals() {
         if (frame.closest('.featured-projects') && projectHeading?.classList.contains('intro-signal') && !projectHeading.classList.contains('waveform-text-ready')) continue;
         const emblemEntry = frame.closest('.journey-emblem')?.closest('.timeline-entry');
         if (emblemEntry && (emblemEntry.classList.contains('is-waveform-pending') || (emblemEntry.classList.contains('intro-signal') && !emblemEntry.classList.contains('waveform-title-ready')))) continue;
+        const awardRow = frame.closest('.recognition-row');
+        if (awardRow?.classList.contains('is-waveform-pending')) continue;
         const photo = photos.get(frame);
         if (!photo?.complete || !photo.naturalWidth || active.has(frame)) continue;
         const complete = () => {
@@ -276,7 +296,8 @@ export function initImageReveals() {
         const cancelPreparation = () => active.delete(frame);
         active.set(frame, cancelPreparation);
         photo.decode().then(() => {
-          if (active.get(frame) === cancelPreparation) return loadPixels(photo);
+          if (active.get(frame) !== cancelPreparation) return;
+          return awardRow ? prepareAwardLogoPixels(photo) : loadPixels(photo);
         }).then(pixels => {
           requestAnimationFrame(() => {
             if (active.get(frame) !== cancelPreparation) return;
@@ -292,7 +313,7 @@ export function initImageReveals() {
         }).catch(() => {
           if (active.get(frame) === cancelPreparation) complete();
         });
-        if (active.size < maxActive) schedule();
+        if (active.size < activeLimit) schedule();
         break;
       }
     });
@@ -303,7 +324,7 @@ export function initImageReveals() {
     headingObserver.observe(projectHeading, { attributes: true, attributeFilter: ['class'] });
   }
   const emblemObserver = new MutationObserver(() => schedule());
-  document.querySelectorAll('.timeline-entry:has(.journey-emblem)').forEach(entry => {
+  document.querySelectorAll('.timeline-entry:has(.journey-emblem), .recognition-row').forEach(entry => {
     emblemObserver.observe(entry, { attributes: true, attributeFilter: ['class'] });
   });
 
@@ -325,7 +346,7 @@ export function initImageReveals() {
     frame.classList.remove('is-image-pending');
   };
   for (const photo of images) {
-    let frame = photo.closest('.hero-photo-frame, .rice-phone > .image-reveal-frame');
+    let frame = photo.closest('.hero-photo-frame, .rice-phone > .image-reveal-frame, .recognition-mark');
     if (!frame) {
       frame = document.createElement('div');
       frame.className = 'image-reveal-frame';

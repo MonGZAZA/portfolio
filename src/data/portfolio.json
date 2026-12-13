@@ -346,7 +346,7 @@
       "period": "Aug 2023",
       "title": "School open house",
       "summary": "I took part in the school open house as a member of the PCSHS Phetchaburi astronomy team.",
-      "category": "Service",
+      "category": "Extracurricular activity",
       "id": "20240228213809",
       "photos": [
         {
@@ -409,7 +409,7 @@
       "period": "Dec 2023",
       "title": "Chemistry entrance-exam tutoring",
       "summary": "I helped run chemistry preparation activities for students applying to upper secondary school.",
-      "category": "Service",
+      "category": "Volunteer",
       "id": "chemistry-tutoring",
       "photos": [
         {
@@ -1196,7 +1196,7 @@
       "title": "Sharing math project experience",
       "summary": "I spoke with younger students at PCSHS Phetchaburi about developing mathematics projects.",
       "detail": "The talk was an opportunity to share my experience of working on math projects with students at my school.",
-      "category": "Service",
+      "category": "Extracurricular activity",
       "id": "math-project-talk",
       "photos": [
         {
@@ -1579,7 +1579,7 @@
   "awards": [
     {
       "title": "2× Gold Medals — Thailand I-New Gen Award 2026",
-      "org": "NRCT",
+      "org": "National Research Council of Thailand",
       "links": [
         {
           "label": "VisionAlign certificate",
@@ -1593,23 +1593,23 @@
     },
     {
       "title": "Gold Medal — World Youth Invention & Innovation Award 2025",
-      "org": "IYSA Indonesia"
+      "org": "Indonesian Young Scientist Association"
     },
     {
       "title": "Gold Medal — Indonesia Inventors Day 2025",
-      "org": "INNOPA Indonesia"
+      "org": "Indonesian Invention and Innovation Promotion Association"
     },
     {
       "title": "Gold Medal and Second Runner-up — The 5th PCSHS Science Symposium 2025",
-      "org": "PCSHS"
+      "org": "Princess Chulabhorn Science High School Phetchaburi"
     },
     {
       "title": "Honorable Mention (Gold Medal Level) — AI Innovation Project Competition",
-      "org": "NSRU"
+      "org": "Nakhon Sawan Rajabhat University"
     },
     {
       "title": "Gold Medal and First Runner-up — Science Academic Competition",
-      "org": "Phetchaburi student arts and crafts event · 2024",
+      "org": "The Secondary Educational Service Area Office Phetchaburi",
       "links": [
         {
           "label": "Certificate",
@@ -1619,63 +1619,63 @@
     },
     {
       "title": "Winner — AI for [Mystery Box] Hackathon",
-      "org": "KMITL"
+      "org": "King Mongkut’s Institute of Technology Ladkrabang"
     },
     {
       "title": "Bronze Medal — Taiwan Innotech Expo 2025",
-      "org": "TAITRA Taiwan"
+      "org": "Taiwan External Trade Development Council"
     },
     {
       "title": "Top 20 Teams — Samsung Solve for Tomorrow 2025",
-      "org": "Samsung"
+      "org": "Samsung Electronics"
     },
     {
       "title": "31st / 500+ Teams — Thailand Cyber Top Talent 2025",
-      "org": "NCSA"
+      "org": "National Cyber Security Agency"
     },
     {
       "title": "First Runner-up — The 14th BGU–PCSHS Phetchaburi Projects Fair",
-      "org": "Mathematics oral presentation · MoistureMate"
+      "org": "Princess Chulabhorn Science High School Phetchaburi"
     },
     {
       "title": "Consolation Prize — CEDT Innovation Summit 2025 Hackathon",
-      "org": "Medical Track · VisionAlign"
+      "org": "Chulalongkorn University"
     },
     {
       "title": "Honorable Mention — Mathematical Modeling Challenge 2025",
-      "org": "Community reforestation model"
+      "org": "Mahidol Wittayanusorn School"
     },
     {
       "title": "Qualifying-round Silver and CEIN Standard Certification — CHANGE Innovation Awards 2025",
-      "org": "VisionAlign"
+      "org": "CHANGE Education"
     },
     {
       "title": "Third Runner-up — KMITL Future Innovator 2025",
-      "org": "Agricultural innovation pitch"
+      "org": "King Mongkut’s Institute of Technology Ladkrabang"
     },
     {
       "title": "Third Place — Silpakorn University Science Week",
-      "org": "Applied mathematics · MoistureMate"
+      "org": "Silpakorn University"
     },
     {
       "title": "First Runner-up — Future Invention of Next Gen Entrepreneur (FINE 2025)",
-      "org": "VisionAlign"
+      "org": "University of the Thai Chamber of Commerce"
     },
     {
       "title": "Western Region Proposal Review Passed — Young Scientist Competition (YSC 2025)",
-      "org": "MoistureMate"
+      "org": "National Science and Technology Development Agency"
     },
     {
-      "title": "Research Presentation — iSAI-NLP 2025",
-      "org": "MoistureMate"
+      "title": "Research Presentation — 20th International Joint Symposium on Artificial Intelligence and Natural Language Processing (iSAI-NLP 2025)",
+      "org": "Artificial Intelligence Association of Thailand"
     },
     {
       "title": "Poster Presentation — Thailand–Japan Student Science Fair 2025",
-      "org": "MoistureMate"
+      "org": "Princess Chulabhorn Science High School Pathum Thani"
     },
     {
-      "title": "Advanced in Competition — micro:bit Fall-alert Project",
-      "org": "KMITL · 2024",
+      "title": "Advanced in Competition — micro:bit Innovation Competition",
+      "org": "King Mongkut’s Institute of Technology Ladkrabang",
       "links": [
         {
           "label": "Certificate",

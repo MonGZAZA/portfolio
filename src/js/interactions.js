@@ -164,7 +164,8 @@ function initPortraitZoom(portrait, hoverArea) {
     const { left, top, width, height } = portrait.getBoundingClientRect();
     const x = (event.clientX - left) / width;
     const y = (event.clientY - top) / height;
-    if (x < -0.15 || x > 1.15 || y < -0.2 || y > 1.2) {
+    const onHeadshot = portrait.querySelector('.home-headshot')?.contains(event.target);
+    if (!onHeadshot && (x < -0.15 || x > 1.15 || y < -0.2 || y > 1.2)) {
       reset();
       return;
     }

@@ -129,7 +129,7 @@ export function renderPortfolio(data, document = globalThis.document) {
  if(description) description.setAttribute('content',data.meta.description);
  const put = (id, html) => {const el=document.getElementById(id); if(el) el.innerHTML=html;};
  const featured = [
-  ['rice-moisture-ieee', 'I used color from rice photos to estimate moisture and checked the results against oven-dried samples.', '/media/moisturemate-logo.webp'],
+  ['rice-moisture-ieee', 'I developed a regression model to estimate rice paddy moisture from photo color features, then built a mobile app to estimate moisture from a photo.', '/media/moisturemate-logo.webp'],
   ['strabismus-platform', 'I worked on the Flutter app for eye-tracking exercises and the portal clinicians use to review progress.', '/media/visionalign-logo.webp'],
  ];
  put('hero-root', `<div class="intro home-intro" data-intro-reveal>
@@ -150,7 +150,7 @@ export function renderPortfolio(data, document = globalThis.document) {
     </div>
   </section>
  </div>
- <div class="hero-photo hero-portrait"><div class="portrait-plane"><div class="hero-photo-frame"><div class="portrait-photo"><img src="/media/kirati-portrait-edited.webp" alt="Portrait of Kirati Pothidang" width="780" height="975" fetchpriority="high"></div></div></div></div>
+ <div class="hero-photo hero-portrait"><div class="portrait-plane"><div class="hero-photo-frame"><div class="portrait-photo"><img src="/media/kirati-portrait-edited.webp" alt="Portrait of Kirati Pothidang" width="780" height="975" fetchpriority="high"></div></div></div><figure class="home-headshot"><img src="/media/kirati-headshot.jpg" alt="Kirati Pothidang in Chulalongkorn University uniform" width="591" height="709" loading="eager"></figure></div>
  <div class="home-details">
  <div class="home-details-left">
  <div id="home-projects" class="home-projects" role="region" aria-labelledby="home-projects-heading">
@@ -220,20 +220,98 @@ export function renderPortfolio(data, document = globalThis.document) {
  ];
  put('projects-root', `<div class="section-heading" data-reveal-first data-intro-reveal><h2>Projects</h2><p data-reveal-subtitle>Research, apps, and prototypes.</p></div><div class="featured-projects" data-sequence data-follow-heading>${projects.slice(0,2).map((x,i)=>`<article class="project"><a class="project-image image-${i}" href="${projectUrl(x.id)}" aria-label="View project: ${e(x.displayName)}"><div class="project-screen-pair" aria-hidden="true">${featuredImages[i].map(src => `<img src="${e(src)}" alt="" loading="lazy" decoding="async">`).join('')}</div></a><div class="project-body"><p class="project-meta">${e(x.category)} · ${e(x.year)}</p>${projectEntry(x)}</div></article>`).join('')}</div>`);
  put('journey-root', journeyMarkup(journey, projects, data.journeyEvents || []));
- const awardItem = x => `<li><h3>${e(x.title)}</h3><p>${e(x.org)}</p>${x.links?.length ? `<div class="project-links">${links(x.links)}</div>` : ''}</li>`;
+ const awardMarks = {
+  'Thailand I-New Gen Award 2026': '/media/rice-events/nrct-partners.webp',
+  'World Youth Invention & Innovation Award 2025': '/media/rice-events/wyiia.webp',
+  'Indonesia Inventors Day 2025': '/media/vision-study/iid-wordmark.webp',
+  'The 5th PCSHS Science Symposium 2025': '/media/pcshs-phetchaburi-emblem.webp',
+  'AI Innovation Project Competition': '/media/rice-events/nsru.webp',
+  'Taiwan Innotech Expo 2025': '/media/vision-study/taiwan-mark.webp',
+  'The 14th BGU–PCSHS Phetchaburi Projects Fair': '/media/rice-events/bgu-pcshs.webp',
+  'CEDT Innovation Summit 2025 Hackathon': '/media/vision-study/cedt-summit-mark.webp',
+  'CHANGE Innovation Awards 2025': '/media/vision-study/change-mark.webp',
+  'Silpakorn University Science Week': '/media/rice-events/silpakorn.webp',
+  'Future Invention of Next Gen Entrepreneur (FINE 2025)': '/media/vision-study/fine-mark.webp',
+  'Young Scientist Competition (YSC 2025)': '/media/rice-events/nstda.webp',
+  '20th International Joint Symposium on Artificial Intelligence and Natural Language Processing (iSAI-NLP 2025)': '/media/rice-events/isai-nlp-logo.webp',
+  'Thailand–Japan Student Science Fair 2025': '/media/rice-events/tjs.webp',
+  'Science Academic Competition': '/media/award-marks/ministry-of-education-emblem.webp',
+  'AI for [Mystery Box] Hackathon': '/media/award-marks/kmitl.webp',
+  'Samsung Solve for Tomorrow 2025': '/media/award-marks/samsung.png',
+  'Thailand Cyber Top Talent 2025': '/media/award-marks/ncsa.png',
+  'Mathematical Modeling Challenge 2025': '/media/award-marks/mwit.webp',
+  'KMITL Future Innovator 2025': '/media/award-marks/kmitl.webp',
+  'Mega Food Competition 2024': '/media/award-marks/kasetsart.svg',
+  'micro:bit Innovation Competition': '/media/award-marks/kmitl.webp',
+ };
+ const rankForResult = result => {
+  if (/^(?:2× )?Gold Medal|^Winner$/.test(result)) return 'gold';
+  if (/^(Qualifying-round Silver|First Runner-up)/.test(result)) return 'silver';
+  if (/^(Bronze Medal|Second Runner-up|Third Place)/.test(result)) return 'bronze';
+  if (/^(Honorable Mention|Consolation Prize)/.test(result)) return 'mention';
+ };
+ const awardItem = award => {
+  const [result, ...eventParts] = award.title.split(' — ');
+  const event = eventParts.join(' — ');
+  const mark = awardMarks[event];
+  return `<li class="recognition-row" data-scroll-waveform>
+   <span class="recognition-mark">${mark ? `<img class="recognition-logo" src="${e(mark)}" alt="" width="40" height="40">` : ''}</span>
+   <div class="recognition-entry">
+    <h3>${e(event || award.title)}</h3>
+    <p data-reveal-subtitle="follow-up">${e(award.org)}</p>
+   </div>
+   <div class="recognition-result${rankForResult(result) === 'gold' ? ' recognition-result--gold' : ''}" data-waveform-text data-reveal-subtitle="follow-up">${e(result)}</div>
+  </li>`;
+ };
  const activities = [
-  ...(data.journeyEvents || []).filter(x => x.id !== 'microcontroller' && (['Learning', 'Service'].includes(x.category) || ['tractor', 'hack-hed-dee'].includes(x.id))),
+  ...(data.journeyEvents || []).filter(x => x.id !== 'microcontroller' && (['Learning', 'Extracurricular activity', 'Volunteer'].includes(x.category) || ['tractor', 'hack-hed-dee'].includes(x.id))),
   ...journey.map((x, i) => ({ ...x, id: `chapter-${i + 1}` })).filter(x => ['Engineering camp', 'Exchange'].includes(x.category)),
  ].sort((a, b) => String(a.year).localeCompare(String(b.year)));
  const presentations = awards.filter(x => /^(Research Presentation|Poster Presentation)/.test(x.title));
- const results = awards.filter(x => !presentations.includes(x));
+ const progress = awards.filter(x => /^(Advanced in Competition|Western Region Proposal Review Passed)/.test(x.title));
+ const results = awards.filter(x => !presentations.includes(x) && !progress.includes(x));
+ const totals = { gold: 0, silver: 0, bronze: 0, mention: 0 };
+ for (const award of results) {
+  const [result] = award.title.split(' — ');
+  const rank = rankForResult(result);
+  if (rank) totals[rank] += Number(result.match(/^(\d+)× /)?.[1] || 1);
+ }
  const counts = [
-  ['Gold medals', results.reduce((n, x) => n + (x.title.startsWith('2× Gold Medals') ? 2 : x.title.startsWith('Gold Medal') ? 1 : 0), 0)],
-  ['Silver medals', results.filter(x => x.title.startsWith('Qualifying-round Silver')).length],
-  ['Bronze medals', results.filter(x => x.title.startsWith('Bronze Medal')).length],
-  ['Honorable mentions & consolation', results.filter(x => /^(Honorable Mention|Consolation Prize)/.test(x.title)).length],
+  ['Gold & wins', totals.gold],
+  ['Silver & first runner-up', totals.silver],
+  ['Bronze & third place', totals.bronze],
+  ['Honorable mentions & consolation', totals.mention],
  ];
- put('awards-root', `<div class="recognition-heading" data-reveal-first data-intro-reveal><h2>Some proud moments.</h2></div><div class="recognition-content" data-sequence data-follow-heading><div class="recognition-photo"><img src="/media/taiwan-invention.webp" alt="Student team holding certificates at Taiwan Innotech Expo" width="1200" height="800" loading="lazy"><p>Taiwan Innotech Expo · 2025</p></div><div class="recognition-highlights"><section class="awards-summary" aria-labelledby="awards-summary-title"><h2 id="awards-summary-title">At a glance</h2><dl>${counts.map(([label, count])=>`<div><dt>${e(label)}</dt><dd>${count}</dd></div>`).join('')}</dl><p>Gold-medal-level honorable mention is counted as an honorable mention. The silver medal was awarded in a qualifying round.</p></section><ul class="awards-list awards-featured" data-sequence>${results.slice(0,3).map(awardItem).join('')}</ul></div></div><section class="awards-more" aria-labelledby="awards-more-title"><h2 id="awards-more-title">More awards &amp; competitions</h2><ul class="awards-list awards-grid" data-sequence>${results.slice(3).map(awardItem).join('')}</ul></section><section class="awards-more awards-activities" aria-labelledby="awards-activities-title"><h2 id="awards-activities-title">Activities &amp; presentations</h2><ul class="awards-list awards-grid" data-sequence>${presentations.map(awardItem).join('')}${activities.map(x=>`<li><h3><a href="/journey/#${e(x.id)}">${e(x.title)}</a></h3><p>${e(x.period)} · ${e(x.category)}</p></li>`).join('')}</ul></section>`);
+ const awardSections = [
+  ['awards-more-title', 'Awards & recognition', results],
+  ['awards-progress-title', 'Competition progress', progress],
+  ['awards-activities-title', 'Activities & presentations', presentations],
+ ];
+ const activityList = `<details class="recognition-activities">
+  <summary><span>Explore activities</span><span class="recognition-activity-count" aria-hidden="true">${activities.length}</span></summary>
+  <ul class="recognition-activity-grid">${activities.map(x => `<li><a href="/journey/#${e(x.id)}">${e(x.title)}</a><p>${e(x.period)} · ${e(x.category)}</p></li>`).join('')}</ul>
+ </details>`;
+ put('awards-root', `
+  <header class="recognition-hero" data-reveal-first data-intro-reveal>
+   <h2 class="section-page-title">Awards</h2>
+  </header>
+  <div class="recognition-body">
+   <aside class="recognition-sidebar">
+    <div class="recognition-sidebar-content" data-scroll-waveform data-reveal-speed="fast">
+    <section class="recognition-stats" aria-labelledby="awards-summary-title">
+     <h2 id="awards-summary-title">At a glance</h2>
+     <dl>${counts.map(([label, count]) => `<div><dt data-waveform-text>${e(label)}</dt><dd data-waveform-text>${count}</dd></div>`).join('')}</dl>
+     <p>Each result counts in its highest tier. Silver includes one qualifying-round medal. Gold-medal-level honorable mention counts as an honorable mention.</p>
+    </section>
+    </div>
+   </aside>
+   <div class="recognition-records">
+    ${awardSections.map(([id, title, entries]) => `<section class="recognition-section-block" aria-labelledby="${id}">
+     <h2 id="${id}" data-scroll-waveform>${e(title)}</h2>
+     <ul class="recognition-rows">${entries.map(awardItem).join('')}</ul>${id === 'awards-activities-title' ? activityList : ''}
+    </section>`).join('')}
+   </div>
+  </div>`);
  put('skills-root', `<div data-reveal-first data-intro-reveal><h2 class="eyebrow">WHAT I WORK WITH</h2></div><div class="skills-grid" data-sequence data-follow-heading>${skills.map(x=>`<div><h3>${e(x.group)}</h3><p>${x.items.map(e).join(' · ')}</p></div>`).join('')}</div>`);
  put('footer-root', `<span>© ${new Date().getFullYear()} Kirati Pothidang</span>`);
 }
