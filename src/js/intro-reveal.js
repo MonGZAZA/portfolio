@@ -523,8 +523,8 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
   }
 
   const endFrame = assignTimeline(lines);
-  const titleEnd = intro.matches('.timeline-entry')
-    ? lines.filter(line => line.element.matches('h3')).at(-1)?.endFrame
+  const titleEnd = intro.matches('.home-intro, .timeline-entry')
+    ? lines.filter(line => line.element.matches('h1, h3')).at(-1)?.endFrame
     : undefined;
   const experienceLogos = [...intro.querySelectorAll('.home-experience-heading')].map(heading => ({
     logo: heading.querySelector('.home-experience-logo'),

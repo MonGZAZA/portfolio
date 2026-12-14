@@ -260,6 +260,7 @@ export function initImageReveals() {
   const visible = new Set();
   const active = new Map();
   const photos = new Map();
+  const homeIntro = document.querySelector('#hero-root > .home-intro');
   const projectHeading = document.querySelector('#projects-root > .section-heading[data-intro-reveal]');
   const awards = document.querySelector('#awards');
   const activeLimit = awards ? 8 : maxActive;
@@ -278,6 +279,7 @@ export function initImageReveals() {
       if (stopped || document.hidden || active.size >= activeLimit) return;
       // Start at most one image per frame, even when several load together.
       for (const frame of visible) {
+        if (frame.closest('.hero-portrait') && homeIntro?.matches('.intro-signal:not(.waveform-title-ready)')) continue;
         // The project cards wait for their heading; don't spend the image
         // animation behind an invisible card while that heading is revealing.
         if (frame.closest('.featured-projects') && projectHeading?.classList.contains('intro-signal') && !projectHeading.classList.contains('waveform-text-ready')) continue;
@@ -319,9 +321,9 @@ export function initImageReveals() {
     });
   };
 
-  if (projectHeading) {
-    const headingObserver = new MutationObserver(() => schedule());
-    headingObserver.observe(projectHeading, { attributes: true, attributeFilter: ['class'] });
+  const headingObserver = new MutationObserver(() => schedule());
+  for (const heading of [homeIntro, projectHeading]) {
+    if (heading) headingObserver.observe(heading, { attributes: true, attributeFilter: ['class'] });
   }
   const emblemObserver = new MutationObserver(() => schedule());
   document.querySelectorAll('.timeline-entry:has(.journey-emblem), .recognition-row').forEach(entry => {
@@ -376,5 +378,6 @@ export function initImageReveals() {
     for (const finish of active.values()) finish();
     for (const frame of photos.keys()) settle(frame);
     observer.disconnect();
+    headingObserver.disconnect();
   });
 }
