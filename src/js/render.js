@@ -104,7 +104,7 @@ function journeyMarkup(journey, projects, events) {
       ${projectLinks.length || (chapterMedia.length && !singleDisplayedDocument) ? `<div class="chapter-resources">
        ${projectLinks.map(project => `<a class="chapter-project-link" href="${projectUrl(project.id)}"><span data-waveform-text>View project: ${e(project.displayName)}</span><span class="chapter-link-arrow" data-waveform-actions aria-hidden="true">→</span></a>`).join('')}
        ${chapterMedia.length && !singleDisplayedDocument ? `<details>
-        <summary><span data-waveform-text>Photos &amp; documents</span><span class="chapter-summary-arrow" data-waveform-actions aria-hidden="true">▸</span></summary>
+        <summary><span data-waveform-text>Photos &amp; documents</span><svg class="chapter-summary-arrow" data-waveform-actions aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="currentColor"><path d="M3 2 8 5 3 8Z"/></svg></summary>
         <div class="chapter-media" data-sequence>${chapterMedia.map(item => `<a href="${e(item.href)}" target="_blank" rel="noreferrer">
          <img src="${e(item.src)}" alt="${e(item.alt)}" loading="lazy" decoding="async">
          <span data-scroll-waveform><span data-waveform-text>${e(item.caption)}</span></span>
@@ -288,8 +288,11 @@ export function renderPortfolio(data, document = globalThis.document) {
   ['awards-activities-title', 'Activities & presentations', presentations],
  ];
  const activityList = `<details class="recognition-activities">
-  <summary><span>Explore activities</span><span class="recognition-activity-count" aria-hidden="true">${activities.length}</span></summary>
-  <ul class="recognition-activity-grid">${activities.map(x => `<li><a href="/journey/#${e(x.id)}">${e(x.title)}</a><p>${e(x.period)} · ${e(x.category)}</p></li>`).join('')}</ul>
+  <summary data-scroll-waveform><span data-waveform-text>Explore activities</span><span class="recognition-activity-count" data-waveform-text aria-hidden="true">${activities.length}</span></summary>
+  <ul class="recognition-activity-grid">${activities.map(x => `<li data-scroll-waveform data-reveal-speed="fast">
+   <a href="/journey/#${e(x.id)}" data-waveform-text>${e(x.title)}</a>
+   <p data-reveal-subtitle="follow-up">${e(x.period)} · ${e(x.category)}</p>
+  </li>`).join('')}</ul>
  </details>`;
  put('awards-root', `
   <header class="recognition-hero" data-reveal-first data-intro-reveal>

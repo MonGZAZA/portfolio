@@ -220,7 +220,7 @@ function makeWaveTexture(color, stops, softenSides = false) {
 }
 
 function makeWaveTextures(dark) {
-  const tint = dark ? '151,155,154' : '65,70,69';
+  const tint = dark ? '151,155,154' : '71,86,145';
   const mistOpacity = dark ? .77 : 1;
   const flatStroke = [[0, 0], [.10, .68], [.27, .86], [.75, .79], [.91, .62], [1, 0]];
   return {
@@ -636,7 +636,7 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
         }
         const cursorAge = frame - line.endFrame;
         if ((cursorAge >= 0 && cursorAge < 5) || (cursorAge >= 10 && cursorAge < 15)) {
-          ctx.fillStyle = dark ? '#edf0ef' : '#253339';
+          ctx.fillStyle = dark ? '#edf0ef' : '#27387e';
           ctx.globalAlpha = .90;
           const width = Math.max(1.5, line.height * .043);
           const gap = Math.min(11, Math.max(7, line.height * .18 + 2));

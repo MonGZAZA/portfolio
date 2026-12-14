@@ -125,9 +125,9 @@
 }
 
 .case-study {
-  --case-rule: #dbe1e5;
-  --case-stage: #e8eef2;
-  --case-panel: #f1f4f5;
+  --case-rule: var(--portfolio-rule);
+  --case-stage: var(--portfolio-tint);
+  --case-panel: var(--portfolio-panel);
 }
 
 html[data-theme="dark"] .case-study {
@@ -205,7 +205,7 @@ html[data-theme="dark"] .case-gallery img { background: transparent; }
 
 @media (prefers-reduced-motion: no-preference) {
   .site-header { view-transition-name: cv-header; }
-  ::view-transition { pointer-events: none; background: #fcfcfa; }
+  ::view-transition { pointer-events: none; background: var(--portfolio-paper); }
   html[data-theme="dark"]::view-transition { background: #000; }
 
   ::view-transition-group(root),
@@ -283,15 +283,19 @@ html[data-theme="dark"] .case-gallery img { background: transparent; }
 }
 html:not([data-theme="dark"]) .site-header,
 html:not([data-theme="dark"]) .site-header .nav-link,
-html:not([data-theme="dark"]) .site-header .header-controls { color: #242424; }
+html:not([data-theme="dark"]) .site-header .header-controls { color: var(--portfolio-ink); }
+
+html:not([data-theme="dark"]) .site-header .nav-link[aria-current],
+html:not([data-theme="dark"]) .site-header .nav-link:is(:hover, :focus-visible) {
+  color: var(--portfolio-accent);
+}
 
 html[data-theme="dark"] .site-header .nav-link[aria-current] {
   background: #242424;
 }
 
 .site-header .nav-link:is(:hover, :focus-visible) {
-  background: rgb(30 30 30 / 7%);
-  color: #242424;
+  background: var(--portfolio-wash);
   text-decoration: none;
 }
 
