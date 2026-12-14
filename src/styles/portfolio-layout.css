@@ -2022,8 +2022,15 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
   }
   .home-experience { margin-block-start: 1rem; }
   html #hero-root .home-intro h1 { min-block-size: 0; }
-  #hero-root > .hero-portrait { grid-area: auto; width: min(65%, 14rem); justify-self: start; }
-  #hero-root .home-headshot { left: 64%; width: 65%; }
+  #hero-root > .hero-portrait {
+    --headshot-offset: 64%;
+    --headshot-width: 65%;
+    grid-area: auto;
+    width: min(65%, 14rem);
+    justify-self: center;
+    translate: calc((100% - var(--headshot-offset) - var(--headshot-width)) / 2) 0;
+  }
+  #hero-root .home-headshot { left: var(--headshot-offset); width: var(--headshot-width); }
   .home-experience-heading { flex-wrap: nowrap; justify-content: space-between; }
   .home-experience-logo { flex: 0 0 3.15rem; }
   .home-details, .about-profile { grid-template-columns: 1fr; }
