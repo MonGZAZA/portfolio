@@ -1592,7 +1592,7 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
   align-items: start;
   gap: clamp(1rem, 4vw, 3.5rem);
 }
-.rice-method p { max-width: 54ch; font-size: clamp(1.08rem, 1.6vw, 1.3rem); }
+.rice-method p, .project-problem p { max-width: 54ch; font-size: clamp(1.08rem, 1.6vw, 1.3rem); }
 .rice-adaptation p { max-width: 62ch; color: var(--portfolio-muted); }
 .rice-app-heading {
   display: flex;

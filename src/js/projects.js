@@ -276,10 +276,16 @@ function riceResearchPage(project, chapter) {
           </figure>
         </div>
       </header>
+      <section class="rice-section project-problem" aria-labelledby="rice-problem">
+        <div data-scroll-waveform><h2 id="rice-problem">Why measure rice paddy moisture?</h2></div>
+        <div data-scroll-waveform>
+          <p data-reveal-subtitle="follow-up">Before storing rice paddy, you need to know whether it still needs drying. A moisture tester gives you a reading, but you might not have one at hand. I wanted to find out how much a photo could tell us.</p>
+        </div>
+      </section>
       <section class="rice-section" aria-labelledby="rice-method">
         <div data-scroll-waveform><h2 id="rice-method">What I did</h2></div>
         <div class="rice-method" data-scroll-waveform>
-          <p data-reveal-subtitle="follow-up">I used color from rice paddy photos to estimate moisture and compared the estimates with oven-drying measurements.</p>
+          <p data-reveal-subtitle="follow-up">I used readings from a rice paddy moisture tester as the reference, then tested how closely the model could estimate those readings from photos.</p>
           <ol>
             <li data-waveform-text data-reveal-subtitle="follow-up">Photographed 296 rice paddy samples under controlled lighting and camera settings.</li>
             <li data-waveform-text data-reveal-subtitle="follow-up">Selected 38 color features for a multiple linear regression model.</li>
@@ -425,6 +431,12 @@ function visionAlignPage(project) {
         </figure>
         </div>
       </header>
+      <section class="rice-section project-problem" aria-labelledby="vision-problem">
+        <div data-scroll-waveform><h2 id="vision-problem">What happens between visits?</h2></div>
+        <div data-scroll-waveform>
+          <p data-reveal-subtitle="follow-up">A clinician can watch how a patient follows a target during an appointment. Once the patient starts practising at home, the clinician has less to go on. We built VisionAlign to guide those exercises and give clinicians a record of each attempt to review.</p>
+        </div>
+      </section>
       <section class="rice-section" aria-labelledby="vision-workflow">
         <div data-scroll-waveform><h2 id="vision-workflow">From a session to follow-up</h2></div>
         <div class="vision-workflow">

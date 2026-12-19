@@ -207,7 +207,7 @@ export function renderPortfolio(data, document = globalThis.document) {
   <div class="about-story" data-intro-reveal>
    <h2>About me</h2>
    <p data-reveal-subtitle>I’m Kirati Pothidang. I study computer engineering at Chulalongkorn University. I started programming and doing research at Princess Chulabhorn Science High School Phetchaburi.</p>
-   <p data-reveal-subtitle="follow-up">For MoistureMate, I worked on estimating rice moisture from photos. I compared those estimates with measurements from oven drying, and the research became an IEEE ISAI-NLP paper and a Flutter app.</p>
+   <p data-reveal-subtitle="follow-up">For MoistureMate, I used photos to estimate rice paddy moisture and checked the model against readings from a moisture tester. The work became an IEEE ISAI-NLP paper and a Flutter app.</p>
    <p data-reveal-subtitle="follow-up">I also worked on VisionAlign, an app that tracks where someone is looking during vision therapy exercises. During my internship at NECTEC, I compared ways to read text and classify frames from TV broadcasts.</p>
    <p data-reveal-subtitle="follow-up">I also joined engineering and exchange programs in Japan and the UK. My timeline has the dates, photos, and projects from those years.</p>
    <a class="text-link" href="#journey">Follow the journey</a>

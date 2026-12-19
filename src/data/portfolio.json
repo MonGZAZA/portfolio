@@ -118,7 +118,7 @@
       "metricLabel": "IEEE ISAI-NLP 2025",
       "title": "MoistureMate",
       "org": "Rice-moisture research and Flutter app",
-      "summary": "I tested whether the color of rice paddy in a photo could predict moisture measured by oven drying. That work became an iSAI-NLP 2025 paper and a Flutter app that uses image segmentation to isolate the rice.",
+      "summary": "I tested whether the color of rice paddy in a photo could predict the reading from a moisture tester. That work became an iSAI-NLP 2025 paper and a Flutter app that separates the rice paddy from the background.",
       "tags": [
         "Python",
         "Regression",
@@ -143,7 +143,7 @@
           "height": 365
         }
       ],
-      "detail": "The key comparison was between features measured from a photo and the moisture measured in the lab. I used the oven-dried samples as the reference for checking what the model got right."
+      "detail": "I used readings from a rice paddy moisture tester as the reference for checking the model's predictions."
     },
     {
       "year": "2025",
@@ -729,7 +729,7 @@
           "height": 867
         }
       ],
-      "detail": "The proposal laid out how we would compare color features from rice photos with moisture measured by oven drying."
+      "detail": "The proposal explained how we would compare color features from rice paddy photos with readings from a moisture tester."
     },
     {
       "after": 4,
@@ -969,7 +969,7 @@
         }
       ],
       "id": "competition-5-3",
-      "detail": "We showed how the app goes from a photo to a moisture estimate and how we checked that estimate against oven-drying measurements."
+      "detail": "We showed how the app estimates moisture from a photo and how we checked the model's estimates against readings from a rice paddy moisture tester."
     },
     {
       "after": 5,
@@ -1246,7 +1246,7 @@
         }
       ],
       "id": "competition-5-11",
-      "detail": "The paper describes how we extracted color features from rice photos and compared the model’s estimates with measurements from oven-dried samples."
+      "detail": "The paper describes how we extracted color features from rice paddy photos and compared the model’s estimates with readings from a moisture tester."
     },
     {
       "after": 5,
@@ -1419,7 +1419,7 @@
       "year": "2024 — 2026",
       "category": "Research · AgriTech",
       "metric": "R² = 0.84",
-      "description": "Non-destructive image-based rice paddy moisture estimation validated against oven-drying standards, published at IEEE ISAI-NLP 2025.",
+      "description": "Rice paddy moisture estimation from photos, compared with readings from a moisture tester. Published at IEEE ISAI-NLP 2025.",
       "tags": [
         "Python",
         "Machine Learning",
@@ -1454,7 +1454,7 @@
       ],
       "displayName": "MoistureMate",
       "chapter": 2,
-      "contribution": "I used color features extracted from rice paddy photos to estimate moisture and compared the results with measurements from oven drying. The research also led to a Flutter app."
+      "contribution": "I estimated moisture from the color of rice paddy in photos and compared the results with readings from a rice paddy moisture tester. The research also led to a Flutter app."
     },
     {
       "id": "mmc-2025",
