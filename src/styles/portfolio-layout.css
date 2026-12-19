@@ -1586,14 +1586,161 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
   border-top: 1px solid var(--portfolio-rule);
 }
 .rice-section h2 { font-size: clamp(1.3rem, 2.2vw, 1.85rem); letter-spacing: -0.02em; }
-.rice-method, .rice-findings, .rice-app {
+.rice-findings, .rice-app, .rice-problem, .rice-additional-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(1rem, 4vw, 3.5rem);
 }
-.rice-method p, .project-problem p { max-width: 54ch; font-size: clamp(1.08rem, 1.6vw, 1.3rem); }
+.rice-problem { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; }
+.rice-study :is(.rice-problem, .rice-method-steps, .rice-additional, .rice-app-copy) {
+  font: 400 1rem/1.65 var(--portfolio-font);
+}
+.rice-study :is(.rice-problem, .rice-method-steps, .rice-additional, .rice-app-copy) p {
+  font: inherit;
+}
+.rice-study :is(.rice-problem, .rice-method-steps, .rice-additional, .rice-app-copy) h3 {
+  font: 650 1rem/1.65 var(--portfolio-font);
+  letter-spacing: normal;
+}
+.rice-problem h2 + p,
+.rice-problem h3 + p,
+.rice-study :is(.rice-additional, .rice-app-copy) p + p { margin-top: 0.65rem; }
+.rice-setup-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.55rem;
+}
+.rice-problem p + h2 { margin-top: 1rem; }
+.rice-setup-pair img { aspect-ratio: 4/3; object-fit: contain; }
+.rice-setup-pair .portrait-plane { --rice-image-radius: 8px; }
+.rice-setup-diagram {
+  display: grid;
+  align-items: center;
+  aspect-ratio: 4/3;
+}
+.rice-setup-diagram img {
+  aspect-ratio: auto;
+  border-radius: var(--rice-image-radius, 8px);
+}
+[data-reveal-after-title].is-image-pending { visibility: hidden; }
+.rice-method-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin: 0;
+  padding-left: 1.25em;
+}
+.rice-method-steps li { padding: 0 0 0.35rem 0.2rem; }
+.rice-method-steps li::marker { color: var(--rice-accent); font-weight: 650; }
+.rice-method-steps p { margin-top: 0.35rem; }
+.rice-section.rice-additional { padding-block: clamp(1.65rem, 3.2vw, 2.5rem); }
+.rice-additional-grid {
+  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr) minmax(0, 14rem);
+  align-items: center;
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+}
+.rice-additional-grid > div { max-width: 64ch; }
+@media (min-width: 761px) and (max-width: 1020px) {
+  .rice-additional-grid { grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); }
+  .rice-additional-grid .rice-dataset { grid-column: 2; }
+}
+.rice-additional .rice-segmentation { margin-top: 0; }
+.rice-dataset {
+  padding: 0.2rem 0 0.2rem 0.75rem;
+  border-inline-start: 2px solid var(--rice-accent);
+}
+.rice-segmentation-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3.5vw, 3rem);
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--portfolio-rule);
+}
+.rice-training-settings, .rice-augmentation-list, .rice-segmentation-scores {
+  margin: 0.3rem 0 0.8rem;
+}
+.rice-training-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1rem;
+}
+.rice-training-settings div, .rice-augmentation-list div, .rice-segmentation-scores div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 0.65rem;
+  border-bottom: 1px solid var(--portfolio-rule);
+  padding-block: 0.3rem;
+}
+.rice-segmentation-details dt { color: var(--portfolio-muted); }
+.rice-segmentation-details dd { margin: 0; }
+.rice-training-settings dd, .rice-segmentation-scores dd {
+  color: var(--rice-accent);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.rice-training-split { margin-top: 0.45rem; }
+.rice-training-split h3 {
+  margin: 0 0 0.4rem;
+  font: 650 1rem/1.65 var(--portfolio-font);
+  letter-spacing: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-body-reveal-startup] .rice-training-split:not(.intro-signal) [data-waveform-split-bar],
+  .rice-training-split.is-waveform-pending [data-waveform-split-bar],
+  .rice-training-split.intro-signal [data-waveform-split-bar] {
+    transform: translateX(-100%);
+  }
+}
+.rice-training-split-bar {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.rice-training-split-window { height: 100%; overflow: hidden; }
+.rice-training-split-track {
+  display: grid;
+  grid-template-columns: var(--rice-split-columns);
+  height: 100%;
+  gap: 2px;
+}
+.rice-training-split-track > span {
+  min-width: 0;
+  background: var(--rice-accent);
+}
+.rice-training-split-track > span:nth-child(2) { opacity: 0.65; }
+.rice-training-split-track > span:nth-child(3) { opacity: 0.4; }
+.rice-training-split-counts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.45rem 0.8rem;
+  margin: 0.45rem 0;
+}
+.rice-training-split-counts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.35rem;
+}
+.rice-training-split-counts dd {
+  color: var(--portfolio-ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.rice-segmentation-note { color: var(--portfolio-muted); }
+@media (max-width: 760px) {
+  .rice-segmentation-details { grid-template-columns: minmax(0, 1fr); }
+}
 .rice-adaptation p { max-width: 62ch; color: var(--portfolio-muted); }
+.rice-app-overview {
+  align-self: center;
+  display: grid;
+  gap: 1.2rem;
+}
 .rice-app-heading {
   display: flex;
   flex-wrap: wrap;
@@ -1617,7 +1764,6 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
 }
 .rice-app-stack .skill-tag-mark { flex-basis: auto; }
 .rice-app-stack .skill-tag-icon { inline-size: 1rem; block-size: 1rem; }
-.rice-app-copy p:first-child { color: var(--portfolio-ink); font-size: 1.05rem; }
 .rice-segmentation {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -1643,16 +1789,93 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
   color: var(--rice-accent);
   background: var(--portfolio-paper);
 }
-.rice-app-collection { margin-top: 0.85rem; font-size: 0.9rem; }
-.rice-app-features { margin-top: 0.55rem; font-size: 0.9rem; }
+.rice-app-copy p + #rice-app-workflow { margin-top: 0.9rem; }
+.rice-app-workflow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.45rem, 1.2vw, 0.9rem);
+  margin: 0.65rem 0 0.95rem;
+  padding: 0;
+  list-style: none;
+  font: 400 1rem/1.35 var(--portfolio-font);
+}
+.rice-app-workflow li {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.rice-flow-art {
+  display: grid;
+  place-items: center;
+  width: min(100%, 3rem);
+  aspect-ratio: 1;
+  margin: 0 auto 0.35rem;
+  border: 1px solid var(--portfolio-rule);
+  border-radius: 0.4rem;
+  overflow: hidden;
+  color: var(--rice-accent);
+  font-weight: 650;
+}
+.rice-flow-art img { width: 100%; height: 100%; object-fit: cover; }
+.rice-flow-colors img { object-position: left center; }
+.rice-flow-mask > :is(img, canvas) { transform: scale(1.08); }
+.rice-flow-plot > :is(img, canvas) {
+  object-fit: cover;
+  object-position: center 53%;
+  transform: scale(1.35);
+}
+.rice-flow-result img { object-position: center 56%; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-media-startup] .rice-app-workflow li,
+  .rice-app-workflow.is-workflow-pending li:not([data-workflow-stage]) > *,
+  .rice-app-workflow.is-workflow-pending li[data-workflow-stage="image"] > [data-waveform-text],
+  .rice-app-workflow.is-workflow-pending li:not(:is([data-workflow-stage="arrow"], [data-workflow-stage="done"])) > .rice-flow-arrow {
+    visibility: hidden;
+  }
+}
+.rice-flow-arrow {
+  position: absolute;
+  top: 1.5rem;
+  right: calc(-0.5 * clamp(0.45rem, 1.2vw, 0.9rem));
+  transform: translate(50%, -50%);
+  color: var(--rice-accent);
+  pointer-events: none;
+}
+@media (max-width: 440px) {
+  .rice-app-workflow { grid-template-columns: 1fr; gap: 0.35rem; }
+  .rice-app-workflow li {
+    display: grid;
+    grid-template-columns: 2rem 1fr auto;
+    align-items: center;
+    gap: 0.55rem;
+    text-align: left;
+  }
+  .rice-flow-art { width: 2rem; margin: 0; }
+  .rice-flow-arrow { position: static; transform: rotate(90deg); }
+}
 .rice-app-source { margin-top: 0.85rem; }
 .rice-app-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; max-width: 21rem; }
+.rice-study .rice-app-screens { justify-self: center; align-self: center; }
 .rice-app-screens img { width: 100%; height: auto; }
 .rice-app-screens figcaption { text-align: center; }
-.rice-method ol { margin: 0; padding-inline-start: 1.4em; color: var(--portfolio-muted); }
-.rice-method li + li { margin-top: 0.5rem; }
-.rice-method li::marker { color: var(--rice-accent); }
 .rice-findings img { width: 100%; }
+.rice-result-analysis {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(0.9rem, 4vw, 3.5rem);
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--portfolio-rule);
+  font: 400 1rem/1.65 var(--portfolio-font);
+}
+.rice-result-analysis h3 {
+  font: 650 1rem/1.65 var(--portfolio-font);
+  letter-spacing: normal;
+  margin-bottom: 0.2rem;
+}
+@media (max-width: 760px) {
+  .rice-result-analysis { grid-template-columns: minmax(0, 1fr); }
+}
 .rice-results-summary { display: grid; gap: 1.15rem; }
 .rice-findings .rice-image::after {
   /* Match the annotated rectangle relative to the plot. */
@@ -1674,11 +1897,11 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
   padding-block: 0.7rem;
   border-bottom: 1px solid var(--portfolio-rule);
 }
-.rice-results dt { color: var(--portfolio-muted); font-size: 0.9rem; }
+.rice-results :is(dt, dd) { font: 400 1rem/1.65 var(--portfolio-font); }
+.rice-results dt { color: var(--portfolio-muted); }
 .rice-results dd {
   color: var(--rice-accent);
   margin: 0;
-  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
   font-variant-numeric: tabular-nums;
   font-weight: 650;
 }
@@ -1740,8 +1963,16 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
 .rice-gallery-stage .rice-image { width: fit-content; max-width: 100%; margin-inline: auto; }
 .rice-gallery-stage [data-larger-hover] .portrait-plane > a { padding: 0; background: transparent; border-radius: inherit; }
 .rice-gallery-stage .rice-image img { width: auto; max-width: 100%; max-height: min(54svh, 31rem); object-fit: contain; }
-.rice-gallery-stage .rice-segmentation-grid { width: 100%; aspect-ratio: 2.15; overflow: hidden; }
-.rice-gallery-stage .rice-segmentation-grid .portrait-plane { width: 100%; transform: translateY(-15%) scale(1.06); transform-origin: center top; }
+.rice-gallery-stage .rice-segmentation-grid { width: 100%; }
+.rice-gallery-stage .rice-segmentation-grid > .portrait-plane {
+  width: 100%;
+  aspect-ratio: 2.15;
+  overflow: hidden;
+}
+.rice-segmentation-grid > .portrait-plane > :is(.image-reveal-frame, img) {
+  transform: translateY(-15%) scale(1.06);
+  transform-origin: center top;
+}
 .rice-gallery-stage .rice-segmentation-grid img { width: 100%; max-height: none; }
 .rice-gallery-stage figcaption { text-align: center; }
 .rice-gallery-video video { display: block; width: 100%; max-height: min(54svh, 31rem); object-fit: contain; background: #fff; }
@@ -1946,7 +2177,8 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
 }
 
 @media (max-width: 760px) {
-  .rice-heading, .rice-method, .rice-findings, .rice-app { grid-template-columns: minmax(0, 1fr); }
+  .rice-heading, .rice-findings, .rice-app, .rice-problem,
+  .rice-additional-grid, .rice-method-steps { grid-template-columns: minmax(0, 1fr); }
   :is(.rice-segmentation, .rice-app-screens) {
     inline-size: 100%;
     margin-inline: auto;
@@ -1986,8 +2218,25 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
     transform-origin: left;
     transition: transform 460ms var(--portfolio-ease);
   }
-  .rice-results > div.rice-rule-pending::before { inset-block: auto -1px; }
+  :is(.rice-results, .rice-segmentation-details dl) > div.rice-rule-pending::before { inset-block: auto -1px; }
   .rice-rule-drawn::before { transform: scaleX(1); }
+  .rice-dataset.rice-rule-pending::before {
+    inset: 0 auto 0 -2px;
+    width: 2px;
+    height: auto;
+    background: var(--rice-accent);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  .rice-dataset.rice-rule-drawn::before { transform: scaleY(1); }
+  .rice-additional .rice-segmentation-arrow {
+    transition: opacity 220ms var(--portfolio-ease), transform 220ms var(--portfolio-ease);
+  }
+  .rice-additional .rice-segmentation:is(.is-image-pending, :has(.is-image-pending)) .rice-segmentation-arrow {
+    opacity: 0;
+    transform: translateX(-0.25rem);
+    transition: none;
+  }
   .intro-signal [data-waveform-rule]:not(.rice-rule-in-sync)::before { transform: scaleX(0); }
 }
 
@@ -2013,6 +2262,25 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
 .vision-patient { width: min(100%, 11.5rem); justify-self: center; }
 .vision-dashboard { border: 1px solid var(--portfolio-rule); }
 .vision-showcase figcaption, .vision-progress figcaption { text-align: center; }
+.rice-section.vision-problem {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.vision-problem-copy p {
+  max-width: 54ch;
+  margin-top: 0.65rem;
+  font: 400 1rem/1.65 var(--portfolio-font);
+}
+.vision-exercise-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border: 1px solid var(--portfolio-rule);
+  border-radius: 8px;
+  background: var(--portfolio-paper);
+}
 .vision-workflow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
@@ -2032,7 +2300,7 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
 .vision-steps dt { color: var(--rice-accent); font-weight: 650; }
 .vision-steps dd { margin: 0; color: var(--portfolio-muted); }
 @media (max-width: 760px) {
-  .vision-heading, .vision-workflow { grid-template-columns: minmax(0, 1fr); }
+  .vision-heading, .vision-workflow, .rice-section.vision-problem { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 520px) {

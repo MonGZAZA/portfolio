@@ -94,7 +94,7 @@ function measureLines(element) {
   return lines;
 }
 
-function assignTimeline(lines) {
+function assignTimeline(lines, gapBefore, gapFrames = 0) {
   let character = 0;
   let frame = startFrame;
   const body = lines.filter(line => line.element.matches('.intro-copy, [data-reveal-subtitle=""]'));
@@ -103,6 +103,7 @@ function assignTimeline(lines) {
     const isFollowUp = line.element.matches('[data-reveal-subtitle="follow-up"]');
     const profileLines = isFollowUp ? followUp : body;
     const bodyIndex = profileLines.indexOf(line);
+    if (line === gapBefore) frame += gapFrames;
     line.firstCharacter = character;
     line.startFrame = frame;
     if (isFollowUp) {
@@ -522,8 +523,14 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
     return;
   }
 
-  const endFrame = assignTimeline(lines);
-  const titleEnd = intro.matches('.home-intro, .timeline-entry')
+  const splitBar = intro.matches('.rice-training-split') ? intro.querySelector('[data-waveform-split-bar]') : null;
+  const firstSplitLabel = splitBar && lines.find(line => line.element.closest('.rice-training-split-counts'));
+  const splitRevealMs = 750;
+  const splitRevealFrames = splitRevealMs * referenceFrameRate * introPlaybackRate / 1000;
+  let splitAnimations;
+  const endFrame = assignTimeline(lines, firstSplitLabel, splitRevealFrames);
+  const splitStart = firstSplitLabel ? firstSplitLabel.startFrame - splitRevealFrames : undefined;
+  const titleEnd = intro.matches('.home-intro, .timeline-entry, [data-intro-media-gate]')
     ? lines.filter(line => line.element.matches('h1, h3')).at(-1)?.endFrame
     : undefined;
   const experienceLogos = [...intro.querySelectorAll('.home-experience-heading')].map(heading => ({
@@ -601,6 +608,17 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
         if (startFrame != null && frame >= startFrame) logo.classList.add('is-revealing');
       }
       if (ruleStart != null && frame >= ruleStart) rule.classList.add('rice-rule-in-sync');
+      if (splitStart != null && frame >= splitStart && !splitAnimations) {
+        const timing = { duration: splitRevealMs, fill: 'both' };
+        const move = (element, from) => element.animate([
+          { transform: 'translateX(' + from + '%)' },
+          { transform: 'translateX(0)' },
+        ], timing);
+        // Counter-slide the color track so only the revealing edge moves.
+        splitAnimations = [move(splitBar, -100), move(splitBar.firstElementChild, 100)];
+        const elapsed = Math.min(splitRevealMs, (frame - splitStart) * 1000 / (referenceFrameRate * introPlaybackRate));
+        for (const animation of splitAnimations) animation.currentTime = elapsed;
+      }
       if (hasActions && frame >= endFrame && !intro.classList.contains('waveform-actions-ready')) {
         intro.classList.add('waveform-actions-ready');
       }
@@ -635,7 +653,8 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
           ctx.translate(-line.x, 0);
         }
         const cursorAge = frame - line.endFrame;
-        if ((cursorAge >= 0 && cursorAge < 5) || (cursorAge >= 10 && cursorAge < 15)) {
+        const isCursorLine = !splitBar || index === lines.length - 1;
+        if (isCursorLine && ((cursorAge >= 0 && cursorAge < 5) || (cursorAge >= 10 && cursorAge < 15))) {
           ctx.fillStyle = dark ? '#edf0ef' : '#27387e';
           ctx.globalAlpha = .90;
           const width = Math.max(1.5, line.height * .043);
@@ -650,6 +669,7 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
       }
     },
     destroy() {
+      splitAnimations?.forEach(animation => animation.cancel());
       intro.classList.remove('intro-signal', 'waveform-actions-ready');
       intro.style.removeProperty('--intro-actions-delay');
       for (const { logo } of experienceLogos) logo.classList.remove('is-revealing');
@@ -680,6 +700,23 @@ function playReveal(player, finish, firstFrame = 0, shouldPaint = () => true, pl
   };
   callback = requestAnimationFrame(tick);
   return () => cancelAnimationFrame(callback);
+}
+
+export function playWaveformLabel(container, label, onFinish, durationMs) {
+  const player = createIntroReveal(container, [label]);
+  if (!player) return;
+  const finish = () => {
+    cancel();
+    player.destroy();
+    onFinish();
+  };
+  player.render(startFrame);
+  // The next workflow stage does not need to wait for the trailing cursor.
+  const lastFrame = player.textDuration * referenceFrameRate * introPlaybackRate;
+  const naturalDuration = (lastFrame - startFrame) / (referenceFrameRate * introPlaybackRate) * 1000;
+  const playbackScale = durationMs > 0 ? Math.max(1, naturalDuration / durationMs) : 1;
+  const cancel = playReveal({ ...player, lastFrame }, finish, startFrame, () => true, playbackScale);
+  return finish;
 }
 
 export function initBodyReveals() {
@@ -831,7 +868,10 @@ function initScrollWaveforms(motion) {
       if (target === awardsSidebar) releaseAwardsRows();
     };
     player.render(startFrame);
-    const playbackScale = target === awardsSidebar ? Math.max(1, player.textDuration / 1.1) : 1;
+    const maxDuration = target === awardsSidebar ? 1.1
+      : target.matches('.rice-segmentation-details :is(.rice-training-settings, .rice-augmentation-list, .rice-segmentation-scores)') ? 1
+      : 0;
+    const playbackScale = maxDuration > 0 ? Math.max(1, player.textDuration / maxDuration) : 1;
     const cancel = playReveal(player, finish, startFrame, () => visible.has(target), playbackScale);
     playing.set(target, finish);
   };

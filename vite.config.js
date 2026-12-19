@@ -1,11 +1,15 @@
-import { defineConfig } from 'vite';
+import { defineConfig, normalizePath } from 'vite';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { renderPortfolio, e } from './src/js/render.js';
 import { projectFromPath, renderProjectPage } from './src/js/projects.js';
 import { connectSectionLinks, renderSectionPage, sectionFromPath, sections } from './src/js/sections.js';
 
 const index = new URL('./index.html', import.meta.url);
+const pageTemplates = new Set(['projects.js', 'render.js', 'sections.js'].map(name =>
+  normalizePath(fileURLToPath(new URL('./src/js/' + name, import.meta.url)))
+));
 const readData = () => JSON.parse(readFileSync(new URL('./src/data/portfolio.json', import.meta.url), 'utf8'));
 
 function pageForPath(html, path, data) {
@@ -21,6 +25,11 @@ export default defineConfig({
   plugins: [{
     name: 'portfolio-static-content',
     configureServer(server) {
+      // Static page templates are imported by the config, outside the client HMR graph.
+      server.watcher.on('change', file => {
+        if (!pageTemplates.has(normalizePath(file))) return;
+        void server.restart().catch(error => server.config.logger.error(error.message));
+      });
       server.middlewares.use(async (request, response, next) => {
         const url = new URL(request.url, 'http://localhost');
         const data = readData();

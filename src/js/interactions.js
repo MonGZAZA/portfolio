@@ -138,7 +138,7 @@ function initProjectPageDetails() {
   }
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const rules = study.querySelectorAll('.rice-citation, .rice-section, .rice-results, .rice-results > div, .rice-event + .rice-event, .rice-footer');
+  const rules = study.querySelectorAll('.rice-citation, .rice-section, .rice-results, .rice-results > div, .rice-result-analysis, .rice-dataset, .rice-segmentation-details dl:not(.rice-training-split-counts) > div, .rice-event + .rice-event, .rice-footer');
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;

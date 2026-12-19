@@ -175,6 +175,22 @@ function projectRecognition(id, events, photos, eventMedia, inlineOnly = false) 
   </section>`;
 }
 
+function riceDatasetSplit(parts) {
+  const total = parts.reduce((sum, [, weight]) => sum + weight, 0);
+  const columns = parts.map(([, weight]) => `${weight}fr`).join(' ');
+  return `<div class="rice-training-split" lang="en" translate="no" data-scroll-waveform>
+    <h3>Dataset split</h3>
+    <div class="rice-training-split-bar" style="--rice-split-columns: ${columns}" aria-hidden="true">
+      <div class="rice-training-split-window" data-waveform-split-bar>
+        <div class="rice-training-split-track">${parts.map(() => '<span></span>').join('')}</div>
+      </div>
+    </div>
+    <dl class="rice-training-split-counts">
+      ${parts.map(([label, weight]) => `<div><dt data-waveform-text>${e(label)}</dt><dd data-waveform-text>${Number((100 * weight / total).toFixed(1))}%</dd></div>`).join('')}
+    </dl>
+  </div>`;
+}
+
 function riceResearchPage(project, chapter) {
   const ieeeUrl = 'https://ieeexplore.ieee.org/document/11320486';
   const appUrl = 'https://github.com/MonGZAZA/finding-rice-moisture-with-picture-a-moblie-phone-adaptation-';
@@ -241,7 +257,7 @@ function riceResearchPage(project, chapter) {
         <span data-waveform-text>All projects</span>
       </a>
       <header class="rice-heading">
-        <div data-intro-reveal>
+        <div data-intro-reveal data-intro-media-gate>
           <h1>Estimating Rice Paddy Moisture from Color</h1>
           <div class="rice-citation" data-waveform-rule data-reveal-speed="fast">
             <div class="rice-byline">
@@ -263,7 +279,7 @@ function riceResearchPage(project, chapter) {
             </div>
           </div>
         </div>
-        <div class="rice-hero-media rice-image-group" data-image-reveal-group>
+        <div class="rice-hero-media rice-image-group" data-image-reveal-group data-reveal-after-title>
           <div class="rice-sample-pair">
             ${samples.map(sample => `<figure>
               <div class="rice-image"><div class="portrait-plane image-reveal-frame"><img src="${sample.src}" alt="Rice paddy sample" width="${sample.width}" height="${sample.height}" decoding="async"></div></div>
@@ -276,22 +292,47 @@ function riceResearchPage(project, chapter) {
           </figure>
         </div>
       </header>
-      <section class="rice-section project-problem" aria-labelledby="rice-problem">
-        <div data-scroll-waveform><h2 id="rice-problem">Why measure rice paddy moisture?</h2></div>
+      <section class="rice-section rice-problem" aria-labelledby="rice-problem">
         <div data-scroll-waveform>
-          <p data-reveal-subtitle="follow-up">Before storing rice paddy, you need to know whether it still needs drying. A moisture tester gives you a reading, but you might not have one at hand. I wanted to find out how much a photo could tell us.</p>
+          <h2 id="rice-problem">Why measure rice paddy moisture?</h2>
+          <p data-reveal-subtitle="follow-up">Moisture helps determine whether rice paddy needs more drying before storage. It also affects what farmers are paid: buyers can deduct weight for excess moisture.</p>
+          <h2>Why look at color?</h2>
+          <p data-reveal-subtitle="follow-up">I noticed that the rice paddy samples differed in color. I photographed them under the same light to see which color differences tracked the moisture tester readings.</p>
+        </div>
+        <div class="rice-setup" data-scroll-waveform>
+          <h3>Lightbox setup</h3>
+          <div class="rice-setup-pair">
+            <figure>
+              <div class="rice-image"><div class="portrait-plane rice-setup-diagram"><img src="/media/rice-events/rice-lightbox-diagram.webp" width="898" height="631" loading="lazy" decoding="async" alt="Diagram showing the camera, lights and tray inside the lightbox"></div></div>
+              <figcaption><span data-waveform-text>Lightbox diagram</span></figcaption>
+            </figure>
+            <figure>
+              <div class="rice-image"><div class="portrait-plane"><img src="${lightbox.src}" width="666" height="500" loading="lazy" decoding="async" alt="${e(lightbox.alt)}"></div></div>
+              <figcaption><span data-waveform-text>Camera and lightbox setup</span></figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="rice-section" aria-labelledby="rice-method">
         <div data-scroll-waveform><h2 id="rice-method">What I did</h2></div>
-        <div class="rice-method" data-scroll-waveform>
-          <p data-reveal-subtitle="follow-up">I used readings from a rice paddy moisture tester as the reference, then tested how closely the model could estimate those readings from photos.</p>
-          <ol>
-            <li data-waveform-text data-reveal-subtitle="follow-up">Photographed 296 rice paddy samples under controlled lighting and camera settings.</li>
-            <li data-waveform-text data-reveal-subtitle="follow-up">Selected 38 color features for a multiple linear regression model.</li>
-            <li data-waveform-text data-reveal-subtitle="follow-up">Trained on 85% of the samples and tested on the remaining 15%.</li>
-          </ol>
-        </div>
+        <ol class="rice-method-steps">
+          <li data-scroll-waveform>
+            <h3>Collect the samples</h3>
+            <p data-reveal-subtitle="follow-up">I photographed 296 rice paddy samples with fixed lighting and camera settings, and used a moisture tester reading as the reference for each sample.</p>
+          </li>
+          <li data-scroll-waveform>
+            <h3>Split and validate</h3>
+            <p data-reveal-subtitle="follow-up">I grouped the measured moisture values into 10 bins with roughly equal numbers of samples. I used a stratified split of 85% for training and 15% for testing so that each moisture bin was represented in both sets.</p>
+          </li>
+          <li data-scroll-waveform>
+            <h3>Split the colors and screen features</h3>
+            <p data-reveal-subtitle="follow-up">I used HSV thresholding to separate the green and brown regions of the rice paddy. I extracted color features from each region and from the full rice paddy area. I then screened them using Pearson correlation, keeping features with an absolute r above 0.80 and a p-value below 0.01. Of the 38 that passed, 36 came from the green region and two from the full area.</p>
+          </li>
+          <li data-scroll-waveform>
+            <h3>Fit and evaluate the model</h3>
+            <p data-reveal-subtitle="follow-up">I standardized the selected features using the training set and fitted a multiple linear regression model with ordinary least squares. I used regression ANOVA to assess overall fit and variance inflation factor (VIF) to check for multicollinearity. I compared the test predictions with the moisture tester readings.</p>
+          </li>
+        </ol>
       </section>
       <section class="rice-section" aria-labelledby="rice-results">
         <div data-scroll-waveform><h2 id="rice-results">Held-out test results</h2></div>
@@ -301,24 +342,28 @@ function riceResearchPage(project, chapter) {
             <figcaption data-scroll-waveform><span data-waveform-text data-reveal-subtitle="follow-up">Measured vs. predicted moisture</span></figcaption>
           </figure>
           <div class="rice-results-summary">
-            <dl class="rice-results">${results.map(([value, label]) => `<div data-scroll-waveform><dt data-waveform-text>${e(label)}</dt><dd data-waveform-text>${e(value)}</dd></div>`).join('')}</dl>
+            <dl class="rice-results" lang="en" translate="no">${results.map(([value, label]) => `<div data-scroll-waveform><dt data-waveform-text>${e(label)}</dt><dd data-waveform-text>${e(value)}</dd></div>`).join('')}</dl>
             <div data-scroll-waveform><p class="rice-result-note" data-reveal-subtitle="follow-up">${e(project.research.note)}</p></div>
+            ${riceDatasetSplit([['Train', 85], ['Test', 15]])}
+          </div>
+        </div>
+        <div class="rice-result-analysis">
+          <div data-scroll-waveform>
+            <h3>Performance by moisture level</h3>
+            <p data-reveal-subtitle="follow-up">The model generally predicted moisture more accurately for wetter samples. Errors were larger among drier samples. Across the test set, predicted moisture was off by an average of 1.70 percentage points (MAE).</p>
+          </div>
+          <div data-scroll-waveform>
+            <h3>Limitations and future development</h3>
+            <p data-reveal-subtitle="follow-up">Testing was limited to controlled lighting, and correlations between color features make individual regression coefficients difficult to interpret. Future work should compare ridge regression with the current model and report MAE by moisture range on new rice batches photographed under varied lighting.</p>
           </div>
         </div>
       </section>
-      <section class="rice-section rice-adaptation" aria-labelledby="rice-adaptation">
-        <div class="rice-app-heading" data-scroll-waveform>
-          <h2 id="rice-adaptation">MoistureMate</h2>
-          <ul class="rice-app-stack" aria-label="Tools used in MoistureMate" data-waveform-actions>
-            ${['Flutter', 'Dart', 'Xcode', 'Swift'].map(tool => `<li>${skillTag(tool)}</li>`).join('')}
-          </ul>
-        </div>
-        <div class="rice-app">
-          <div class="rice-app-copy" data-scroll-waveform data-reveal-speed="fast">
-            <p data-reveal-subtitle="follow-up">Our single-channel DeepLabV3 model runs on the phone and finds the rice in the frame. MoistureMate estimates moisture from the color of those pixels.</p>
+      <section class="rice-section rice-additional" aria-labelledby="rice-additional">
+        <div data-scroll-waveform><h2 id="rice-additional">Segmentation Model</h2></div>
+        <div class="rice-additional-grid">
             <figure class="rice-segmentation" data-image-reveal-group>
               <div class="rice-segmentation-example">
-                <div class="rice-image"><div class="portrait-plane image-reveal-frame"><img src="/media/rice-events/segmentation-input.webp" width="234" height="233" alt="Rice grains and background in a phone photo" decoding="async"></div></div>
+                <div class="rice-image"><div class="portrait-plane image-reveal-frame"><img src="/media/rice-events/segmentation-input.webp" width="234" height="233" alt="Rice paddy and background in a phone photo" decoding="async"></div></div>
                 <span data-waveform-text data-reveal-subtitle="follow-up">Input photo</span>
               </div>
               <span class="rice-segmentation-arrow" aria-hidden="true" data-waveform-actions><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9M8 4l4 4-4 4"/></svg></span>
@@ -327,17 +372,96 @@ function riceResearchPage(project, chapter) {
                 <span data-waveform-text data-reveal-subtitle="follow-up">Rice mask</span>
               </div>
             </figure>
-            <p class="rice-app-collection" data-reveal-subtitle="follow-up">For segmentation, we collected 74 photos and 17 videos and extracted 703 frames. The images have no pixel-level labels.</p>
-            <p class="rice-app-features" data-reveal-subtitle="follow-up">The Flutter app shows the moisture estimate and an indicative price, and keeps photo readings in an offline history.</p>
-            <div class="rice-source-links rice-app-source" data-waveform-actions>
-              <a href="${appUrl}" target="_blank" rel="noreferrer" aria-label="MoistureMate source code on GitHub">${githubIcon}</a>
+          <div data-scroll-waveform>
+            <h3>Why the phone needs a mask</h3>
+            <p data-reveal-subtitle="follow-up">The lightbox kept the scene consistent. A phone photo can also include a tray or a table, and their colors can skew the estimate. DeepLabV3 runs on the phone to separate the rice paddy from its surroundings.</p>
+            <p data-reveal-subtitle="follow-up">White marks the rice paddy pixels the app keeps. Black marks the background it leaves out.</p>
+          </div>
+          <aside class="rice-dataset" data-scroll-waveform>
+            <h3 lang="en" translate="no">Segmentation dataset</h3>
+            <p data-reveal-subtitle="follow-up">2,466 training images after augmentation. Ground-truth masks drawn by hand in Roboflow.</p>
+          </aside>
+        </div>
+        <div class="rice-segmentation-details">
+          <section aria-labelledby="rice-segmentation-training" data-scroll-waveform>
+            <h3 id="rice-segmentation-training">How I trained DeepLabV3+</h3>
+            <dl class="rice-training-settings" lang="en" translate="no" data-scroll-waveform>
+              <div><dt data-waveform-text>Input size</dt><dd data-waveform-text>256 × 256 px</dd></div>
+              <div><dt data-waveform-text>Batch size</dt><dd data-waveform-text>16</dd></div>
+              <div><dt data-waveform-text>Learning rate</dt><dd data-waveform-text>0.001</dd></div>
+              <div><dt data-waveform-text>Epochs</dt><dd data-waveform-text>50</dd></div>
+            </dl>
+            <h3 lang="en" translate="no">Training augmentation</h3>
+            <dl class="rice-augmentation-list" lang="en" translate="no" data-scroll-waveform>
+              <div><dt data-waveform-text>Geometry</dt><dd data-waveform-text>Rotation ±10°, horizontal and vertical shear ±15°</dd></div>
+              <div><dt data-waveform-text>Color and lighting</dt><dd data-waveform-text>Saturation ±31%, brightness ±25%, exposure ±9%</dd></div>
+              <div><dt data-waveform-text>Blur</dt><dd data-waveform-text>Up to 3.5 px</dd></div>
+            </dl>
+            ${riceDatasetSplit([['Train', 70], ['Val', 20], ['Test', 10]])}
+          </section>
+          <section aria-labelledby="rice-segmentation-evaluation" data-scroll-waveform>
+            <h3 id="rice-segmentation-evaluation">Reported mask evaluation</h3>
+            <dl class="rice-segmentation-scores" lang="en" translate="no" data-scroll-waveform>
+              <div><dt data-waveform-text>Mean intersection over union (mIoU)</dt><dd data-waveform-text>94.34%</dd></div>
+              <div><dt data-waveform-text>Pixel accuracy</dt><dd data-waveform-text>99.39%</dd></div>
+              <div><dt data-waveform-text>Dice score</dt><dd data-waveform-text>99.26%</dd></div>
+              <div><dt data-waveform-text>Precision</dt><dd data-waveform-text>99.11%</dd></div>
+              <div><dt data-waveform-text>Recall</dt><dd data-waveform-text>99.41%</dd></div>
+              <div><dt data-waveform-text>F1 score</dt><dd data-waveform-text>99.26%</dd></div>
+            </dl>
+            <p class="rice-segmentation-note" data-reveal-subtitle="follow-up">These scores compare predicted masks with hand-drawn masks. They measure segmentation, before the app estimates moisture.</p>
+          </section>
+        </div>
+      </section>
+      <section class="rice-section rice-adaptation" aria-labelledby="rice-adaptation">
+        <div class="rice-app">
+          <div class="rice-app-overview">
+            <div class="rice-app-heading" data-scroll-waveform>
+              <h2 id="rice-adaptation">MoistureMate</h2>
+              <ul class="rice-app-stack" aria-label="Tools used in MoistureMate" data-waveform-actions>
+                ${['Flutter', 'Dart', 'Xcode'].map(tool => `<li>${skillTag(tool)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="rice-app-copy" data-scroll-waveform>
+              <p data-reveal-subtitle="follow-up">MoistureMate runs a simplified prediction model.</p>
+              <p data-reveal-subtitle="follow-up">The result screen shows a moisture estimate and an indicative price. The reading and photo stay in the app’s offline history.</p>
+              <h3 id="rice-app-workflow">From photo to reading</h3>
+              <ol class="rice-app-workflow" aria-labelledby="rice-app-workflow" data-reveal-static data-image-reveal-group>
+                <li>
+                  <div class="rice-flow-art image-reveal-frame"><img src="/media/rice-events/segmentation-input.webp" width="234" height="233" loading="lazy" decoding="async" alt=""></div>
+                  <span data-waveform-text>Input photo</span>
+                  <span class="rice-flow-arrow" aria-hidden="true" data-waveform-actions>→</span>
+                </li>
+                <li>
+                  <div class="rice-flow-art rice-flow-mask image-reveal-frame"><img src="/media/rice-events/segmentation-mask.webp" width="234" height="233" loading="lazy" decoding="async" alt=""></div>
+                  <span data-waveform-text>Segment the rice</span>
+                  <span class="rice-flow-arrow" aria-hidden="true" data-waveform-actions>→</span>
+                </li>
+                <li>
+                  <div class="rice-flow-art rice-flow-colors image-reveal-frame"><img src="/media/rice-events/isai-nlp-rice-color-split.webp" width="1361" height="678" loading="lazy" decoding="async" alt=""></div>
+                  <span data-waveform-text>Extract color features</span>
+                  <span class="rice-flow-arrow" aria-hidden="true" data-waveform-actions>→</span>
+                </li>
+                <li>
+                  <div class="rice-flow-art rice-flow-plot image-reveal-frame"><img src="/media/rice-predicted-vs-actual.webp" width="928" height="590" loading="lazy" decoding="async" alt=""></div>
+                  <span data-waveform-text>Predict moisture</span>
+                  <span class="rice-flow-arrow" aria-hidden="true" data-waveform-actions>→</span>
+                </li>
+                <li>
+                  <div class="rice-flow-art rice-flow-result image-reveal-frame"><img src="/media/moisturemate-result.webp" width="592" height="1280" loading="lazy" decoding="async" alt=""></div>
+                  <span data-waveform-text>Show the result</span>
+                </li>
+              </ol>
+              <div class="rice-source-links rice-app-source" data-waveform-actions>
+                <a href="${appUrl}" target="_blank" rel="noreferrer" aria-label="MoistureMate source code on GitHub">${githubIcon}</a>
+              </div>
             </div>
           </div>
           <div class="rice-app-screens rice-image-group">
-              ${appScreens.map(screen => `<figure class="case-figure">
-                ${studyPhone(screen, 'lazy')}
-                <figcaption data-scroll-waveform><span data-waveform-text>${e(screen.caption)}</span></figcaption>
-              </figure>`).join('')}
+            ${appScreens.map(screen => `<figure class="case-figure">
+              ${studyPhone(screen, 'lazy')}
+              <figcaption data-scroll-waveform><span data-waveform-text>${e(screen.caption)}</span></figcaption>
+            </figure>`).join('')}
           </div>
         </div>
       </section>
@@ -406,7 +530,7 @@ function visionAlignPage(project) {
         <span data-waveform-text>All projects</span>
       </a>
       <header class="rice-heading vision-heading">
-        <div class="vision-header" data-intro-reveal>
+        <div class="vision-header" data-intro-reveal data-intro-media-gate>
           <h1>VisionAlign</h1>
           <p data-reveal-subtitle="follow-up">Eye-tracking exercises on the phone, with a web portal for clinicians to review progress.</p>
           <div class="rice-citation" data-waveform-rule>
@@ -418,7 +542,7 @@ function visionAlignPage(project) {
             </div>
           </div>
         </div>
-        <div class="vision-showcase rice-image-group" data-image-reveal-group>
+        <div class="vision-showcase rice-image-group" data-image-reveal-group data-reveal-after-title>
         <figure class="vision-patient">
           ${studyPhone(home)}
           <figcaption data-scroll-waveform><span data-waveform-text>Patient app</span></figcaption>
@@ -431,11 +555,18 @@ function visionAlignPage(project) {
         </figure>
         </div>
       </header>
-      <section class="rice-section project-problem" aria-labelledby="vision-problem">
-        <div data-scroll-waveform><h2 id="vision-problem">What happens between visits?</h2></div>
-        <div data-scroll-waveform>
-          <p data-reveal-subtitle="follow-up">A clinician can watch how a patient follows a target during an appointment. Once the patient starts practising at home, the clinician has less to go on. We built VisionAlign to guide those exercises and give clinicians a record of each attempt to review.</p>
+      <section class="rice-section vision-problem" aria-labelledby="vision-problem">
+        <div class="vision-problem-copy" data-scroll-waveform>
+          <h2 id="vision-problem">What a home session can tell a clinician</h2>
+          <p data-reveal-subtitle="follow-up">Checking off a home exercise tells a clinician it was done. It gives them little idea of how closely the patient followed the target or whether that changed over several sessions.</p>
+          <p data-reveal-subtitle="follow-up">We built VisionAlign to record each attempt, show how accurately the patient followed the target, and give the clinician a way to review the history and send feedback before the next visit.</p>
         </div>
+        <figure class="vision-exercise-demo">
+          <video controls playsinline preload="none" width="1920" height="1080"
+            aria-label="VisionAlign home exercise demonstration" poster="${visionMedia}therapy-exercises-preview.webp"
+            src="${visionMedia}therapy-exercises.mp4"></video>
+          <figcaption data-scroll-waveform><span data-waveform-text>Prototype exercises · Demo footage</span></figcaption>
+        </figure>
       </section>
       <section class="rice-section" aria-labelledby="vision-workflow">
         <div data-scroll-waveform><h2 id="vision-workflow">From a session to follow-up</h2></div>
@@ -449,7 +580,7 @@ function visionAlignPage(project) {
                 ['Review', 'Firestore syncs exercise history to the React portal. Clinicians can check daily goals and accuracy trends, review individual attempts, and send notes back to the app.'],
               ].map(([title, body]) => `<div data-scroll-waveform><dt data-waveform-text>${e(title)}</dt><dd data-waveform-text data-reveal-subtitle="follow-up">${e(body)}</dd></div>`).join('')}
             </dl>
-            <div data-scroll-waveform><p class="rice-result-note" data-reveal-subtitle="follow-up">We also built a front-camera screening prototype based on the Hirschberg test. It was designed to explore screening with a phone camera.</p></div>
+            <div data-scroll-waveform><p class="rice-result-note" data-reveal-subtitle="follow-up">There is also a separate front-camera screening prototype based on the Hirschberg test.</p></div>
           </div>
           <figure class="vision-progress">
             ${studyPhone(progress, 'lazy')}

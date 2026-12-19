@@ -1,4 +1,5 @@
 import { prepareImagePixels } from './image-reveal-pixels.js';
+import { playWaveformLabel } from './intro-reveal.js';
 
 const duration = Math.round(1400 / 1.3);
 const maxActive = 2;
@@ -28,7 +29,7 @@ function prepareAwardLogoPixels(photo) {
   return prepareImagePixels(tile, canvasFor);
 }
 
-function playImageReveal(frame, photo, { photo: source, mosaic: pixels, mosaicAlpha, revealTimes }, onFinish) {
+function playImageReveal(frame, photo, { photo: source, mosaic: pixels, mosaicAlpha, revealTimes }, onFinish, revealDuration = duration) {
   const mosaic = canvasFor(pixels.width, pixels.height, 'image-reveal-mosaic');
   const tiles = canvasFor(source.width, source.height, 'image-reveal-tiles');
   const mosaicContext = mosaic.getContext('2d');
@@ -58,14 +59,14 @@ function playImageReveal(frame, photo, { photo: source, mosaic: pixels, mosaicAl
   frame.append(mosaic, tiles);
   frame.classList.add('is-image-revealing');
   const photoFade = photo.animate([{ opacity: 0 }, { opacity: 1 }], {
-    delay: duration * 0.76,
-    duration: duration * 0.24,
+    delay: revealDuration * 0.76,
+    duration: revealDuration * 0.24,
     easing: 'ease-in-out',
     fill: 'both',
   });
   mosaic.animate([{ opacity: 1 }, { opacity: 0 }], {
-    delay: duration * 0.76,
-    duration: duration * 0.24,
+    delay: revealDuration * 0.76,
+    duration: revealDuration * 0.24,
     fill: 'both',
   });
 
@@ -86,7 +87,7 @@ function playImageReveal(frame, photo, { photo: source, mosaic: pixels, mosaicAl
     photoFade.cancel();
   };
   const paint = now => {
-    const progress = Math.max(0, (now - start) / duration);
+    const progress = Math.max(0, (now - start) / revealDuration);
     if (progress >= 1) return finish();
     request = requestAnimationFrame(paint);
     // Pixel steps read well at 30 Hz, and this leaves time for scrolling and text.
@@ -164,16 +165,34 @@ function imagePixelLoader() {
 }
 
 function revealImageGroup(group, loadPixels, motion) {
+  const title = group.hasAttribute('data-reveal-after-title')
+    ? group.closest('header')?.querySelector('[data-intro-media-gate]')
+    : null;
+  const waitForText = () => {
+    const pending = () => title?.matches('.intro-signal:not(.waveform-title-ready)');
+    if (!pending()) return Promise.resolve();
+    return new Promise(resolve => {
+      const gate = new MutationObserver(() => {
+        if (pending()) return;
+        gate.disconnect();
+        resolve();
+      });
+      gate.observe(title, { attributes: true, attributeFilter: ['class'] });
+    });
+  };
   const photos = [...group.querySelectorAll('img')];
   group.classList.add('is-image-pending');
   const observer = new IntersectionObserver(async ([entry]) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    const pixels = await Promise.allSettled(photos.map(async photo => {
-      if (photo.loading === 'lazy') photo.loading = 'eager';
-      await photo.decode();
-      return loadPixels(photo);
-    }));
+    const [pixels] = await Promise.all([
+      Promise.allSettled(photos.map(async photo => {
+        if (photo.loading === 'lazy') photo.loading = 'eager';
+        await photo.decode();
+        return loadPixels(photo);
+      })),
+      waitForText(),
+    ]);
     requestAnimationFrame(() => {
       group.classList.remove('is-image-pending');
       if (motion.matches || document.hidden) return;
@@ -192,6 +211,98 @@ function revealImageGroup(group, loadPixels, motion) {
     });
   }, { threshold: 0.08 });
   observer.observe(group);
+}
+
+function revealRiceWorkflow(group, loadPixels, motion) {
+  const steps = [...group.children];
+  const copy = group.closest('.rice-app-copy');
+  let stopped = false;
+  let finishActive;
+  let deadline;
+  let visible = false;
+  let started = false;
+  const workflowDuration = 1200;
+  const imageDuration = 112;
+  const labelDuration = 68;
+  const arrowDuration = 32;
+
+  const play = run => new Promise(resolve => {
+    finishActive = run(resolve);
+    if (!finishActive) resolve();
+  }).finally(() => { finishActive = undefined; });
+
+  const finish = () => {
+    if (stopped) return;
+    stopped = true;
+    clearTimeout(deadline);
+    observer.disconnect();
+    copyObserver.disconnect();
+    finishActive?.();
+    group.classList.remove('is-workflow-pending');
+    document.removeEventListener('visibilitychange', stopWhenHidden);
+    motion.removeEventListener('change', stopWhenReduced);
+  };
+  const stopWhenHidden = () => { if (document.hidden) finish(); };
+  const stopWhenReduced = () => { if (motion.matches) finish(); };
+
+  const start = async () => {
+    if (started || stopped || !visible ||
+        copy?.matches('.is-waveform-pending, .intro-signal:not(.waveform-text-ready)')) return;
+    started = true;
+    observer.disconnect();
+    copyObserver.disconnect();
+    try {
+      const images = steps.map(step => step.querySelector('img'));
+      const pixels = await Promise.allSettled(images.map(async photo => {
+        photo.loading = 'eager';
+        await photo.decode();
+        return loadPixels(photo);
+      }));
+      if (stopped) return;
+      deadline = setTimeout(finish, workflowDuration);
+      for (const [index, step] of steps.entries()) {
+        if (stopped) return;
+        const photo = images[index];
+        const label = step.querySelector('[data-waveform-text]');
+        const arrow = step.querySelector('.rice-flow-arrow');
+        step.dataset.workflowStage = 'image';
+        const prepared = pixels[index];
+        if (prepared.status === 'fulfilled' && prepared.value) {
+          await play(done => playImageReveal(photo.parentElement, photo, prepared.value, done, imageDuration));
+        }
+        if (stopped) return;
+        step.dataset.workflowStage = 'label';
+        await play(done => playWaveformLabel(step, label, done, labelDuration));
+        if (stopped) return;
+        if (arrow) {
+          step.dataset.workflowStage = 'arrow';
+          await play(done => {
+            const animation = arrow.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: arrowDuration,
+              easing: 'ease-out',
+              fill: 'both',
+            });
+            animation.finished.then(done, done);
+            return () => animation.finish();
+          });
+        }
+        step.dataset.workflowStage = 'done';
+      }
+    } finally {
+      finish();
+    }
+  };
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    void start();
+  }, { threshold: 0.08 });
+  const copyObserver = new MutationObserver(() => { void start(); });
+  if (copy) copyObserver.observe(copy, { attributes: true, attributeFilter: ['class'] });
+  group.classList.add('is-workflow-pending');
+  observer.observe(group);
+  document.addEventListener('visibilitychange', stopWhenHidden);
+  motion.addEventListener('change', stopWhenReduced);
 }
 
 function revealProjectCovers(group, heading, loadPixels, motion) {
@@ -267,7 +378,10 @@ export function initImageReveals() {
   let queued = false;
   let stopped = false;
   document.documentElement.style.setProperty('--image-reveal-duration', `${duration}ms`);
-  groups.forEach(group => revealImageGroup(group, loadPixels, motion));
+  groups.forEach(group => {
+    if (group.matches('.rice-app-workflow')) revealRiceWorkflow(group, loadPixels, motion);
+    else revealImageGroup(group, loadPixels, motion);
+  });
   const projectCovers = document.querySelector('.featured-projects');
   if (projectCovers) revealProjectCovers(projectCovers, projectHeading, loadPixels, motion);
 
