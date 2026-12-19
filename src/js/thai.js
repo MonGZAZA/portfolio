@@ -696,6 +696,7 @@ export function createLanguageUpdater(data) {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode;
+    if (node.parentElement?.closest('[translate="no"]')) continue;
     const en = node.nodeValue.trim();
     const isRecognitionTitle = node.parentElement?.matches('.recognition-entry h3, .rice-event-summary h3');
     if (isRecognitionTitle && englishRecognitionTitles.has(en)) {

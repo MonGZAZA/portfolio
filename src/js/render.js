@@ -21,7 +21,7 @@ const skillLogos = {
 const skillSymbols = {
  'Computer Vision & Image Processing': 'M2 8s2-4 6-4 6 4 6 4-2 4-6 4-6-4-6-4Z M10 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
  'Data Analysis & Statistical Modeling': 'M2 14h12 M4 12V8h2v4 M7 12V4h2v8 M10 12V6h2v6',
- '3D Printing & Prototyping': 'M3 2h10v7H3z M5 2v3h6V2 M5 11h6v3H5z M8 7v3 M6 9h4',
+ '3D Modelling': 'M8 2 13 5v6l-5 3-5-3V5z M3 5l5 3 5-3 M8 8v6',
  'Computer Vision': 'M2 8s2-4 6-4 6 4 6 4-2 4-6 4-6-4-6-4Z M10 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
  'Image Processing': 'M2 3h12v10H2z M2 11l4-4 3 3 2-2 3 3 M10 5h1',
  'Machine Learning': 'M3 4l5 4 5-4M3 12l5-4 5 4 M2 3h2v2H2z M12 3h2v2h-2z M2 11h2v2H2z M12 11h2v2h-2z',
@@ -37,7 +37,7 @@ const skillSymbols = {
  'English (C1) · CU-TEP 86/120': 'M2 4h12v7H8l-3 2v-2H2z M5 7h6',
 };
 
-export function skillTag(skill) {
+export function skillTag(skill, keepEnglish = false) {
  const logos = skillLogos[skill];
  const symbol = skillSymbols[skill];
  let icon = '';
@@ -46,7 +46,7 @@ export function skillTag(skill) {
  } else if (symbol) {
   icon = `<svg class="skill-tag-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${symbol}"/></svg>`;
  }
- return `<span><span class="skill-tag-mark">${icon}</span><span>${e(skill)}</span></span>`;
+ return `<span><span class="skill-tag-mark">${icon}</span><span${keepEnglish ? ' lang="en" translate="no"' : ''}>${e(skill)}</span></span>`;
 }
 
 function journeyMarkup(journey, projects, events) {
@@ -199,7 +199,7 @@ export function renderPortfolio(data, document = globalThis.document) {
   <ul class="home-skills-list" role="list">${skills.map(({ group, items }) => `
    <li data-scroll-waveform>
     <h3>${e(group)}</h3>
-    <p class="home-skill-tags" data-reveal-subtitle>${items.map(skillTag).join(' ')}</p>
+    <p class="home-skill-tags" data-reveal-subtitle>${items.map(skill => skillTag(skill, group === 'Technical Expertise')).join(' ')}</p>
    </li>`).join('')}</ul>
  </div>
  </div>`);
@@ -315,6 +315,5 @@ export function renderPortfolio(data, document = globalThis.document) {
     </section>`).join('')}
    </div>
   </div>`);
- put('skills-root', `<div data-reveal-first data-intro-reveal><h2 class="eyebrow">WHAT I WORK WITH</h2></div><div class="skills-grid" data-sequence data-follow-heading>${skills.map(x=>`<div><h3>${e(x.group)}</h3><p>${x.items.map(e).join(' · ')}</p></div>`).join('')}</div>`);
  put('footer-root', `<span>© ${new Date().getFullYear()} Kirati Pothidang</span>`);
 }

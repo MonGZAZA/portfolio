@@ -1699,10 +1699,11 @@
       "group": "Technical Expertise",
       "items": [
         "Computer Vision",
+        "Image Processing",
         "Machine Learning",
         "OCR",
         "Data Analysis & Statistical Modeling",
-        "3D Printing & Prototyping",
+        "3D Modelling",
         "Full-Stack Development",
         "Mobile App Development"
       ]

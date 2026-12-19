@@ -4,7 +4,6 @@ export const sections = [
   { id: 'projects', path: '/work/', en: 'Projects', th: 'ผลงาน' },
   { id: 'journey', path: '/journey/', en: 'Journey', th: 'เส้นทางของผม' },
   { id: 'awards', path: '/awards/', en: 'Awards', th: 'รางวัล' },
-  { id: 'skills', path: '/skills/', en: 'Skills', th: 'ทักษะ' },
 ];
 
 export const sectionFromPath = path => sections.find(section => section.path === path.replace(/\/?$/, '/'));
