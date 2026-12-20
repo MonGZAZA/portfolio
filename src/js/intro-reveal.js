@@ -84,12 +84,14 @@ function measureLines(element) {
     }
   }
   // Consecutive lines share a boundary so the reveal cannot expose a sliver of the next line.
-  let boundary = -size * 0.2;
+  const bleed = size * (lang.startsWith('th') ? 0.5 : 0.2);
+  let boundary = -bleed;
   for (const [index, line] of lines.entries()) {
     const next = lines[index + 1];
     line.baseline = firstBaseline + line.center - lines[0].center;
+    line.bleed = bleed;
     line.clipTop = boundary;
-    boundary = next ? (line.top + line.height + next.top) / 2 : origin.height + size * 0.2;
+    boundary = next ? (line.top + line.height + next.top) / 2 : origin.height + bleed;
     line.clipBottom = boundary;
   }
   return lines;
@@ -136,7 +138,7 @@ function revealClipPath(line, x) {
   const cut = Math.min(width, x);
   const bandStart = line.clipTop;
   const bandEnd = line.clipBottom;
-  const bleed = line.size * 0.2;
+  const bleed = line.bleed;
   const top = -bleed;
   const right = width + bleed;
   return `polygon(${-bleed}px ${top}px, ${right}px ${top}px, ${right}px ${bandStart}px,

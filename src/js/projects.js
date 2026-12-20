@@ -1,4 +1,31 @@
 import { e, links, projectUrl, skillTag } from './render.js';
+import { riceTestPredictions } from '../data/rice-test-predictions.js';
+
+function ricePredictionChart() {
+  const x = i => 43 + i * (535 / (riceTestPredictions.length - 1));
+  const y = value => 265 - (value - 8) / 24 * 235;
+  const ticks = [10, 15, 20, 25, 30];
+  return `<figure class="rice-prediction-chart">
+    <div class="rice-chart-heading"><div data-scroll-waveform><h3>Measured vs. predicted moisture</h3><p data-reveal-subtitle="follow-up">45 held-out samples</p></div>
+      <div class="rice-chart-legend" data-scroll-waveform><span class="rice-chart-key rice-chart-key--actual" data-waveform-text>Measured</span><span class="rice-chart-key rice-chart-key--predicted" data-waveform-text>Predicted</span></div>
+    </div>
+    <svg class="rice-chart-plot" viewBox="0 0 600 300" role="img" aria-label="Measured and predicted moisture for 45 held-out samples, ordered by measured moisture">
+      ${ticks.map(tick => `<g class="rice-chart-grid"><line x1="43" x2="578" y1="${y(tick)}" y2="${y(tick)}"/><text x="32" y="${y(tick) + 4}" text-anchor="end">${tick}</text></g>`).join('')}
+      <line class="rice-chart-axis" x1="43" x2="578" y1="265" y2="265"/>
+      ${[1, 10, 20, 30, 40, 45].map(tick => `<text class="rice-chart-tick" x="${x(tick - 1)}" y="288" text-anchor="middle">${tick}</text>`).join('')}
+      ${riceTestPredictions.map(([actual, predicted], i) => `<line class="rice-chart-pair" style="--point-index:${i}" x1="${x(i)}" x2="${x(i)}" y1="${y(actual)}" y2="${y(predicted)}"/>`).join('')}
+      ${riceTestPredictions.map(([actual], i) => `<circle class="rice-chart-measured" style="--point-index:${i}" cx="${x(i)}" cy="${y(actual)}" r="3.5"/>`).join('')}
+      ${riceTestPredictions.map(([, predicted], i) => `<circle class="rice-chart-predicted" style="--point-index:${i}" cx="${x(i)}" cy="${y(predicted)}" r="3.5"/>`).join('')}
+      ${riceTestPredictions.map(([actual, predicted], i) => [actual, predicted].map(value => `<circle class="rice-chart-hit" data-sample-index="${i}" cx="${x(i)}" cy="${y(value)}" r="6"/>`).join('')).join('')}
+    </svg>
+    <div class="rice-chart-tooltip" lang="en" translate="no" aria-hidden="true" hidden>
+      <div><span>Measured</span><strong data-tooltip-value="measured"></strong></div>
+      <div><span>Predicted</span><strong data-tooltip-value="predicted"></strong></div>
+      <div><span>Absolute error</span><strong data-tooltip-value="error"></strong></div>
+    </div>
+    <div class="rice-chart-labels" data-scroll-waveform><span data-waveform-text>Moisture (%)</span><span data-waveform-text>Samples ordered by measured moisture</span></div>
+  </figure>`;
+}
 
 export const projectFromPath = (path, projects) =>
   projects.find(project => project.standalone !== false && projectUrl(project.id) === path.replace(/\/?$/, '/'));
@@ -266,7 +293,7 @@ function riceResearchPage(project, chapter) {
               <p class="rice-author-role" data-reveal-subtitle="follow-up">First author and conference presenter</p>
             </div>
             <div class="rice-publication">
-              <p class="rice-venue" data-reveal-subtitle="follow-up">iSAI-NLP · 12–14 November 2025</p>
+              <p class="rice-venue" data-reveal-subtitle="follow-up">12–14 November 2025</p>
               <p class="rice-conference-name" lang="en" data-reveal-subtitle="follow-up">20th International Joint Symposium on Artificial Intelligence and Natural Language Processing</p>
             </div>
             <div class="rice-source-links" data-waveform-actions>
@@ -295,7 +322,7 @@ function riceResearchPage(project, chapter) {
       <section class="rice-section rice-problem" aria-labelledby="rice-problem">
         <div data-scroll-waveform>
           <h2 id="rice-problem">Why measure rice paddy moisture?</h2>
-          <p data-reveal-subtitle="follow-up">Moisture helps determine whether rice paddy needs more drying before storage. It also affects what farmers are paid: buyers can deduct weight for excess moisture.</p>
+          <p data-reveal-subtitle="follow-up">Moisture affects what farmers are paid: buyers can deduct weight for excess moisture. It also helps determine whether rice paddy needs more drying before storage.</p>
           <h2>Why look at color?</h2>
           <p data-reveal-subtitle="follow-up">I noticed that the rice paddy samples differed in color. I photographed them under the same light to see which color differences tracked the moisture tester readings.</p>
         </div>
@@ -369,10 +396,7 @@ function riceResearchPage(project, chapter) {
       <section class="rice-section" aria-labelledby="rice-results">
         <div data-scroll-waveform><h2 id="rice-results">Held-out test results</h2></div>
         <div class="rice-findings">
-          <figure>
-            <div class="rice-image"><div class="portrait-plane"><img src="/media/rice-predicted-vs-actual.webp" width="928" height="590" loading="lazy" decoding="async" alt="Scatter plot of measured and predicted rice paddy moisture"></div></div>
-            <figcaption data-scroll-waveform><span data-waveform-text data-reveal-subtitle="follow-up">Measured vs. predicted moisture</span></figcaption>
-          </figure>
+          ${ricePredictionChart()}
           <div class="rice-results-summary">
             <dl class="rice-results" lang="en" translate="no">${results.map(([value, label]) => `<div data-scroll-waveform><dt data-waveform-text>${e(label)}</dt><dd data-waveform-text>${e(value)}</dd></div>`).join('')}</dl>
             <div data-scroll-waveform><p class="rice-result-note" data-reveal-subtitle="follow-up">${e(project.research.note)}</p></div>
@@ -458,7 +482,7 @@ function riceResearchPage(project, chapter) {
               <p data-reveal-subtitle="follow-up">MoistureMate runs a simplified prediction model.</p>
               <p class="rice-app-result-copy" data-reveal-subtitle="follow-up">The result screen shows a moisture estimate and an indicative price. The reading and photo stay in the app’s offline history.</p>
               <h3 id="rice-app-workflow">From photo to reading</h3>
-              <ol class="rice-app-workflow" aria-labelledby="rice-app-workflow" data-reveal-static data-image-reveal-group>
+              <div class="rice-workflow-reveal"><ol class="rice-app-workflow" aria-labelledby="rice-app-workflow" data-reveal-static data-image-reveal-group>
                 <li>
                   <div class="rice-flow-art image-reveal-frame"><img src="/media/rice-events/segmentation-input.webp" width="234" height="233" loading="lazy" decoding="async" alt=""></div>
                   <span data-waveform-text>Input photo</span>
@@ -483,7 +507,7 @@ function riceResearchPage(project, chapter) {
                   <div class="rice-flow-art rice-flow-result image-reveal-frame"><img src="/media/moisturemate-result.webp" width="592" height="1280" loading="lazy" decoding="async" alt=""></div>
                   <span data-waveform-text>Show the result</span>
                 </li>
-              </ol>
+              </ol></div>
               <div class="rice-source-links rice-app-source" data-waveform-actions>
                 <a href="${appUrl}" target="_blank" rel="noreferrer" aria-label="MoistureMate source code on GitHub">${githubIcon}</a>
               </div>

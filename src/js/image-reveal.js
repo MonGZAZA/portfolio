@@ -1,5 +1,4 @@
 import { prepareImagePixels } from './image-reveal-pixels.js';
-import { playWaveformLabel } from './intro-reveal.js';
 
 const duration = Math.round(1400 / 1.3);
 const maxActive = 2;
@@ -90,8 +89,8 @@ function playImageReveal(frame, photo, { photo: source, mosaic: pixels, mosaicAl
     const progress = Math.max(0, (now - start) / revealDuration);
     if (progress >= 1) return finish();
     request = requestAnimationFrame(paint);
-    // Pixel steps read well at 30 Hz, and this leaves time for scrolling and text.
-    if (now - lastPaint < 32) return;
+    // Short workflow reveals need more frames than the larger image reveals.
+    if (now - lastPaint < (revealDuration < 350 ? 16 : 32)) return;
     lastPaint = now;
 
     if (!mosaicComplete) {
@@ -213,28 +212,20 @@ function revealImageGroup(group, loadPixels, motion) {
   observer.observe(group);
 }
 
-function revealRiceWorkflow(group, loadPixels, motion) {
-  const steps = [...group.children];
+function revealRiceWorkflow(group, motion) {
   const copy = group.closest('.rice-app-copy');
   let stopped = false;
-  let finishActive;
   let visible = false;
   let started = false;
-  const imageDuration = 112;
-  const arrowDuration = 32;
-
-  const play = run => new Promise(resolve => {
-    finishActive = run(resolve);
-    if (!finishActive) resolve();
-  }).finally(() => { finishActive = undefined; });
+  let animation;
 
   const finish = () => {
     if (stopped) return;
     stopped = true;
     observer.disconnect();
     copyObserver.disconnect();
-    finishActive?.();
-    group.classList.remove('is-workflow-pending');
+    group.classList.remove('is-workflow-pending', 'is-workflow-playing');
+    animation?.cancel();
     document.removeEventListener('visibilitychange', stopWhenHidden);
     motion.removeEventListener('change', stopWhenReduced);
   };
@@ -248,42 +239,19 @@ function revealRiceWorkflow(group, loadPixels, motion) {
     observer.disconnect();
     copyObserver.disconnect();
     try {
-      const images = steps.map(step => step.querySelector('img'));
-      const pixels = await Promise.allSettled(images.map(async photo => {
+      await Promise.allSettled([...group.querySelectorAll('img')].map(photo => {
         photo.loading = 'eager';
-        await photo.decode();
-        return loadPixels(photo);
+        return photo.decode();
       }));
       if (stopped) return;
-      for (const [index, step] of steps.entries()) {
-        if (stopped) return;
-        const photo = images[index];
-        const label = step.querySelector('[data-waveform-text]');
-        const arrow = step.querySelector('.rice-flow-arrow');
-        step.dataset.workflowStage = 'image';
-        const prepared = pixels[index];
-        if (prepared.status === 'fulfilled' && prepared.value) {
-          await play(done => playImageReveal(photo.parentElement, photo, prepared.value, done, imageDuration));
-        }
-        if (stopped) return;
-        step.dataset.workflowStage = 'label';
-        await play(done => playWaveformLabel(step, label, done));
-        if (stopped) return;
-        if (arrow) {
-          step.dataset.workflowStage = 'arrow';
-          await play(done => {
-            const animation = arrow.animate([{ opacity: 0 }, { opacity: 1 }], {
-              duration: arrowDuration,
-              easing: 'ease-out',
-              fill: 'both',
-            });
-            animation.finished.then(done, done);
-            return () => animation.finish();
-          });
-        }
-        step.dataset.workflowStage = 'done';
-      }
-    } finally {
+      group.classList.add('is-workflow-playing');
+      animation = group.animate([
+        { maskPosition: '100% 0%' },
+        { maskPosition: '0% 0%' },
+      ], { duration: 1200, easing: 'cubic-bezier(.42, 0, .58, 1)', fill: 'both' });
+      group.classList.remove('is-workflow-pending');
+      animation.finished.then(finish, finish);
+    } catch {
       finish();
     }
   };
@@ -295,7 +263,7 @@ function revealRiceWorkflow(group, loadPixels, motion) {
   const copyObserver = new MutationObserver(() => { void start(); });
   if (copy) copyObserver.observe(copy, { attributes: true, attributeFilter: ['class'] });
   group.classList.add('is-workflow-pending');
-  observer.observe(group);
+  observer.observe(group.parentElement);
   document.addEventListener('visibilitychange', stopWhenHidden);
   motion.addEventListener('change', stopWhenReduced);
 }
@@ -374,7 +342,7 @@ export function initImageReveals() {
   let stopped = false;
   document.documentElement.style.setProperty('--image-reveal-duration', `${duration}ms`);
   groups.forEach(group => {
-    if (group.matches('.rice-app-workflow')) revealRiceWorkflow(group, loadPixels, motion);
+    if (group.matches('.rice-app-workflow')) revealRiceWorkflow(group, motion);
     else revealImageGroup(group, loadPixels, motion);
   });
   const projectCovers = document.querySelector('.featured-projects');

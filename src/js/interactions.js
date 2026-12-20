@@ -1,4 +1,5 @@
 import { waitForImages } from './media-ready.js';
+import { riceTestPredictions } from '../data/rice-test-predictions.js';
 
 const panelForTab = tab => document.getElementById(tab.getAttribute('aria-controls'));
 
@@ -125,6 +126,7 @@ function initRiceEventGallery() {
 function initProjectPageDetails() {
   const study = document.querySelector('.rice-study, .vision-study');
   if (!study) return;
+  initRicePredictionTooltip(study);
   for (const flip of study.querySelectorAll('.rice-brochure-flip')) {
     const faces = flip.querySelectorAll('.rice-brochure-face');
     const labels = flip.querySelectorAll('.rice-brochure-action > span');
@@ -138,15 +140,14 @@ function initProjectPageDetails() {
   }
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const decileChart = study.querySelector('.rice-stratified-chart');
-  if (decileChart) {
-    decileChart.classList.add('rice-chart-pending');
+  for (const chart of study.querySelectorAll('.rice-stratified-chart, .rice-prediction-chart')) {
+    chart.classList.add('rice-chart-pending');
     const chartObserver = new IntersectionObserver(entries => {
       if (!entries[0].isIntersecting) return;
-      decileChart.classList.replace('rice-chart-pending', 'rice-chart-playing');
+      chart.classList.replace('rice-chart-pending', 'rice-chart-playing');
       chartObserver.disconnect();
     }, { threshold: 0.15 });
-    chartObserver.observe(decileChart);
+    chartObserver.observe(chart);
   }
   const rules = study.querySelectorAll('.rice-citation, .rice-section, .rice-method-row:not(.rice-method-sampling), .rice-results, .rice-results > div, .rice-result-analysis, .rice-dataset, .rice-segmentation-details dl:not(.rice-training-split-counts) > div, .rice-event + .rice-event, .rice-footer');
   const observer = new IntersectionObserver(entries => {
@@ -160,6 +161,37 @@ function initProjectPageDetails() {
     rule.classList.add('rice-rule-pending');
     observer.observe(rule);
   }
+}
+
+function initRicePredictionTooltip(study) {
+  const chart = study.querySelector('.rice-prediction-chart');
+  const plot = chart?.querySelector('.rice-chart-plot');
+  const tooltip = chart?.querySelector('.rice-chart-tooltip');
+  if (!plot || !tooltip) return;
+  const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const hide = () => { tooltip.hidden = true; };
+  plot.addEventListener('pointermove', event => {
+    const hit = event.target.closest?.('.rice-chart-hit');
+    if (event.pointerType !== 'mouse' || !hover.matches || !hit || chart.classList.contains('rice-chart-pending')) return hide();
+    const index = Number(hit.dataset.sampleIndex);
+    const sample = riceTestPredictions[index];
+    if (!sample) return hide();
+    const [measured, predicted] = sample;
+    tooltip.querySelector('[data-tooltip-value="measured"]').textContent = `${measured.toFixed(2)}%`;
+    tooltip.querySelector('[data-tooltip-value="predicted"]').textContent = `${predicted.toFixed(2)}%`;
+    tooltip.querySelector('[data-tooltip-value="error"]').textContent = `${Math.abs(predicted - measured).toFixed(2)}%`;
+    tooltip.hidden = false;
+    const chartRect = chart.getBoundingClientRect();
+    const x = event.clientX - chartRect.left;
+    const y = event.clientY - chartRect.top;
+    const right = x + 14;
+    const left = right + tooltip.offsetWidth <= chartRect.width ? right : Math.max(0, x - tooltip.offsetWidth - 14);
+    const top = event.clientY + tooltip.offsetHeight + 14 <= innerHeight ? y + 14 : y - tooltip.offsetHeight - 14;
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  });
+  plot.addEventListener('pointerleave', hide);
+  hover.addEventListener('change', hide);
 }
 
 function initPortraitZoom(portrait, hoverArea) {
