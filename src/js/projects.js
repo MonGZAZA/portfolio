@@ -296,6 +296,9 @@ function riceResearchPage(project, chapter) {
               <p class="rice-venue" data-reveal-subtitle="follow-up">12–14 November 2025</p>
               <p class="rice-conference-name" lang="en" data-reveal-subtitle="follow-up">20th International Joint Symposium on Artificial Intelligence and Natural Language Processing</p>
             </div>
+            <ul class="rice-app-stack" aria-label="Tools used in rice moisture research and app" data-waveform-actions>
+              ${['Python', 'SPSS', 'Flutter', 'Dart', 'Xcode'].map(tool => `<li>${skillTag(tool)}</li>`).join('')}
+            </ul>
             <div class="rice-source-links" data-waveform-actions>
               <a class="rice-ieee-link" href="${ieeeUrl}" target="_blank" rel="noreferrer" aria-label="IEEE Xplore" title="IEEE Xplore">
                 <span class="rice-ieee-mark" aria-hidden="true"></span>
@@ -547,7 +550,6 @@ function visionAlignPage(project) {
   const home = { src: visionMedia + 'patient-home.webp', alt: 'VisionAlign patient home screen with exercises, statistics, and calibration', width: 312, height: 681 };
   const progress = { src: visionMedia + 'patient-progress.webp', alt: 'VisionAlign patient progress screen with a session history chart', width: 278, height: 621 };
   const patientScreen = { src: visionMedia + 'patient-app-flow-preview.webp', caption: 'VisionAlign patient app flow · Demo data' };
-  const clinicianScreen = { src: visionMedia + 'therapy-exercises-preview.webp', video: visionMedia + 'therapy-exercises.mp4', caption: 'VisionAlign therapy exercises · Demo data' };
   const brochure = {
     src: visionMedia + 'brochure-1.webp', caption: 'VisionAlign brochure',
     brochure: {
@@ -557,7 +559,7 @@ function visionAlignPage(project) {
     },
   };
   const posters = project.media.map(item => ({ ...item, thumb: item.src, src: visionMedia + 'poster-hd.webp', largerHover: true }));
-  const photos = [...posters, brochure, patientScreen, clinicianScreen];
+  const photos = [...posters, brochure, patientScreen];
   const eventMedia = {
     cedt: [
       { src: visionMedia + 'cedt-award.webp', caption: 'CEDT Medical Track award announcement', alt: 'Medical Track consolation prize announcement with the VisionAlign team' },
@@ -575,8 +577,6 @@ function visionAlignPage(project) {
     ],
     nrct: [
       { src: visionMedia + 'nrct-team.webp', caption: 'VisionAlign team at Thailand I-New Gen Award', alt: 'Three VisionAlign team members in front of their exhibition poster' },
-      brochure,
-      ...posters,
     ],
   };
   return `
@@ -588,13 +588,13 @@ function visionAlignPage(project) {
       <header class="rice-heading vision-heading">
         <div class="vision-header" data-intro-reveal data-intro-media-gate>
           <h1>VisionAlign</h1>
-          <p data-reveal-subtitle="follow-up">Eye-tracking exercises on the phone, with a web portal for clinicians to review progress.</p>
+          <p data-reveal-subtitle="follow-up">A platform for diagnosing and treating strabismus using eye tracking, with remote follow-up for patients and doctors.</p>
           <div class="rice-citation" data-waveform-rule>
             <ul class="rice-app-stack" aria-label="Tools used to build VisionAlign" data-waveform-actions>
               ${['Flutter', 'Dart', 'Xcode', 'Vite + React', 'Firebase'].map(skill => `<li>${skillTag(skill)}</li>`).join('')}
             </ul>
             <div class="rice-source-links" data-waveform-actions>
-              <a href="https://github.com/MonGZAZA/Strabismus-app-therapy-with-eye-tracking" target="_blank" rel="noreferrer" aria-label="VisionAlign on GitHub (private repository)" title="VisionAlign on GitHub (private repository)">${githubIcon} GitHub</a>
+              <a href="https://github.com/MonGZAZA/Strabismus-app-therapy-with-eye-tracking" aria-label="VisionAlign on GitHub" title="VisionAlign on GitHub">${githubIcon} GitHub</a>
             </div>
           </div>
         </div>
@@ -613,12 +613,23 @@ function visionAlignPage(project) {
       </header>
       <section class="rice-section vision-problem" aria-labelledby="vision-problem">
         <div class="vision-problem-copy" data-scroll-waveform>
-          <h2 id="vision-problem">What a home session can tell a clinician</h2>
+          <h2 id="vision-problem">What is strabismus?</h2>
+          <p data-reveal-subtitle="follow-up">Strabismus is when the eyes do not point in the same direction. One eye may turn in, out, up, or down, making it harder for the eyes to work together.</p>
+        </div>
+        <div class="vision-problem-copy" data-scroll-waveform>
+          <h2>Why we built VisionAlign</h2>
           <p data-reveal-subtitle="follow-up">Checking off a home exercise tells a clinician it was done. It gives them little idea of how closely the patient followed the target or whether that changed over several sessions.</p>
-          <p data-reveal-subtitle="follow-up">We built VisionAlign to record each attempt, show how accurately the patient followed the target, and give the clinician a way to review the history and send feedback before the next visit.</p>
+          <p data-reveal-subtitle="follow-up">We built VisionAlign as a prototype to record each attempt and help clinicians review progress and send feedback between visits. The exercises are intended to support, not replace, professional care.</p>
+        </div>
+      </section>
+      <section class="rice-section vision-problem" aria-labelledby="vision-games">
+        <div class="vision-problem-copy" data-scroll-waveform>
+          <h2 id="vision-games">Why make exercises into games?</h2>
+          <p data-reveal-subtitle="follow-up">Eye exercises can be repetitive. We designed game-like activities to make practice more engaging and give patients a reason to keep coming back.</p>
+          <p data-reveal-subtitle="follow-up">As patients follow the targets, the app records each attempt so clinicians can review their progress.</p>
         </div>
         <figure class="vision-exercise-demo">
-          <video controls playsinline preload="none" width="1920" height="1080"
+          <video autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
             aria-label="VisionAlign home exercise demonstration" poster="${visionMedia}therapy-exercises-preview.webp"
             src="${visionMedia}therapy-exercises.mp4"></video>
           <figcaption data-scroll-waveform><span data-waveform-text>Prototype exercises · Demo footage</span></figcaption>

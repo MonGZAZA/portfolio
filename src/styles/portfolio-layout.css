@@ -2495,6 +2495,16 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
   align-items: center;
   gap: clamp(0.75rem, 2vw, 1.5rem);
 }
+@media (min-width: 761px) {
+  .vision-heading > .vision-header {
+    align-self: start;
+    margin-block-start: 1rem;
+  }
+  .vision-showcase {
+    width: 92%;
+    justify-self: center;
+  }
+}
 .vision-patient { width: min(100%, 11.5rem); justify-self: center; }
 .vision-dashboard { border: 1px solid var(--portfolio-rule); }
 .vision-showcase figcaption, .vision-progress figcaption { text-align: center; }
@@ -2513,9 +2523,8 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
   width: 100%;
   height: auto;
   aspect-ratio: 16/9;
-  border: 1px solid var(--portfolio-rule);
-  border-radius: 8px;
-  background: var(--portfolio-paper);
+  -webkit-mask: url('/media/vision-study/exercise-mask.svg') center / 100% 100% no-repeat;
+  mask: url('/media/vision-study/exercise-mask.svg') center / 100% 100% no-repeat;
 }
 .vision-workflow {
   display: grid;
