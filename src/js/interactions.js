@@ -138,7 +138,17 @@ function initProjectPageDetails() {
   }
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const rules = study.querySelectorAll('.rice-citation, .rice-section, .rice-results, .rice-results > div, .rice-result-analysis, .rice-dataset, .rice-segmentation-details dl:not(.rice-training-split-counts) > div, .rice-event + .rice-event, .rice-footer');
+  const decileChart = study.querySelector('.rice-stratified-chart');
+  if (decileChart) {
+    decileChart.classList.add('rice-chart-pending');
+    const chartObserver = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      decileChart.classList.replace('rice-chart-pending', 'rice-chart-playing');
+      chartObserver.disconnect();
+    }, { threshold: 0.15 });
+    chartObserver.observe(decileChart);
+  }
+  const rules = study.querySelectorAll('.rice-citation, .rice-section, .rice-method-row:not(.rice-method-sampling), .rice-results, .rice-results > div, .rice-result-analysis, .rice-dataset, .rice-segmentation-details dl:not(.rice-training-split-counts) > div, .rice-event + .rice-event, .rice-footer');
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;

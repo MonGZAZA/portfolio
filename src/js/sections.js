@@ -42,7 +42,8 @@ export function renderSectionPage(html, section, siteTitle) {
       });
       return start + markup + end;
     })
-    .replace(/<title>.*?<\/title>/, `<title>${section.en} | Kirati Pothidang</title>`);
+    .replace(/<title>.*?<\/title>/, `<title>${section.en} | Kirati Pothidang</title>`)
+    .replace(/(<meta property="og:title" content=")[^"]*/, `$1${section.en} | Kirati Pothidang`);
 }
 
 export function connectSectionLinks(html, currentSection, current = 'page') {

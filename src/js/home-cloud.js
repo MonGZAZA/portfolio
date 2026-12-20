@@ -47,6 +47,8 @@ export function initHomeCloud() {
   document.body.prepend(canvas);
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const forcedColors = matchMedia('(forced-colors: active)');
+  const isVisible = () => document.documentElement.dataset.theme === 'dark' && !forcedColors.matches;
   let cells = [];
   let step;
   let sampleStep;
@@ -99,7 +101,9 @@ export function initHomeCloud() {
   }
 
   function resize() {
+    if (!isVisible()) return;
     const bounds = canvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
     canvas.width = Math.round(bounds.width);
     canvas.height = Math.round(bounds.height);
     const compact = canvas.width < 620;
@@ -123,7 +127,7 @@ export function initHomeCloud() {
 
   function tick(now) {
     frame = undefined;
-    if (document.hidden || motion.matches) return;
+    if (document.hidden || motion.matches || !isVisible()) return;
     const scrolling = paintedScrollY !== Math.max(0, Math.round(window.scrollY));
     const paintInterval = scrolling ? scrollPaintInterval : 1000 / 24;
     if (lastPaint === undefined || now - lastPaint >= paintInterval) {
@@ -135,7 +139,7 @@ export function initHomeCloud() {
   }
 
   function syncMotion() {
-    if (document.hidden || motion.matches) {
+    if (document.hidden || motion.matches || !isVisible()) {
       cancelAnimationFrame(frame);
       frame = lastPaint = undefined;
     } else if (frame === undefined) {
@@ -148,13 +152,18 @@ export function initHomeCloud() {
   const sizeObserver = new ResizeObserver(resize);
   sizeObserver.observe(canvas);
   window.addEventListener('scroll', () => {
-    if (!motion.matches || scrollFrame !== undefined) return;
+    if (!motion.matches || !isVisible() || document.hidden || scrollFrame !== undefined) return;
     scrollFrame = requestAnimationFrame(() => {
       scrollFrame = undefined;
-      draw();
+      if (!document.hidden && isVisible()) draw();
     });
   }, { passive: true });
   document.addEventListener('visibilitychange', syncMotion);
   motion.addEventListener('change', syncMotion);
+  forcedColors.addEventListener('change', () => { resize(); syncMotion(); });
+  new MutationObserver(() => { resize(); syncMotion(); }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
   syncMotion();
 }

@@ -12,6 +12,7 @@ export const introSubtitleCharactersPerSecond = 100;
 const subtitleFramesPerCharacter = referenceFrameRate * introPlaybackRate / introSubtitleCharactersPerSecond;
 const followUpFramesPerCharacter = referenceFrameRate * introPlaybackRate / 130;
 const fastFollowUpFramesPerCharacter = referenceFrameRate * introPlaybackRate / 160;
+const riceTextFramesPerCharacter = fastFollowUpFramesPerCharacter * 1.2;
 // Journey entries contain several paragraphs. Keep their character reveal
 // legible, while avoiding the long, nearly-static pause on deep links.
 const journeyFollowUpFramesPerCharacter = referenceFrameRate * introPlaybackRate / 110;
@@ -117,7 +118,11 @@ function assignTimeline(lines, gapBefore, gapFrames = 0) {
         ? referenceFrameRate * introPlaybackRate / 12
         : bodyIndex >= 0 ? subtitleFramesPerCharacter : framesPerCharacter;
     }
-    if (line.element.dataset.revealSpeed === 'slow') line.framesPerCharacter *= 1.4;
+    if (line.element.closest('.rice-study') && !line.element.matches('h1')) {
+      line.framesPerCharacter = riceTextFramesPerCharacter;
+    } else if (line.element.dataset.revealSpeed === 'slow') {
+      line.framesPerCharacter *= 1.4;
+    }
     character += line.glyphs.length;
     frame += line.glyphs.length * line.framesPerCharacter;
     line.endFrame = frame;
@@ -593,9 +598,10 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
 
   return {
     lastFrame: endFrame + trailingCursorFrames,
+    textEndFrame: endFrame,
     textDuration: actionsDelay,
     characterAtFrame,
-    render(frame, updateText = true, updateWave = true) {
+    render(frame, updateText = true, updateWave = true, playbackScale = 1) {
       if (frame >= endFrame && !intro.classList.contains('waveform-text-ready')) {
         intro.classList.add('waveform-text-ready');
         if (intro.matches('.journey-introduction')) intro.dispatchEvent(new Event('journey-intro-finished'));
@@ -652,7 +658,7 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
           drawBurst(ctx, line, latestGlyph, typed / total, noiseFrame, index, waveProfiles[profile], openingProfiles[profile], textures, scratch);
           ctx.translate(-line.x, 0);
         }
-        const cursorAge = frame - line.endFrame;
+        const cursorAge = (frame - line.endFrame) / playbackScale;
         const isCursorLine = !splitBar || index === lines.length - 1;
         if (isCursorLine && ((cursorAge >= 0 && cursorAge < 5) || (cursorAge >= 10 && cursorAge < 15))) {
           ctx.fillStyle = dark ? '#edf0ef' : '#27387e';
@@ -683,16 +689,20 @@ export function createIntroReveal(intro, text = [...intro.querySelectorAll('h1:n
 
 function playReveal(player, finish, firstFrame = 0, shouldPaint = () => true, playbackScale = 1) {
   const start = performance.now();
+  const hasTrailingCursor = player.lastFrame === player.textEndFrame + trailingCursorFrames;
+  const lastFrame = hasTrailingCursor
+    ? player.textEndFrame + trailingCursorFrames * playbackScale
+    : player.lastFrame;
   let callback;
   let previousFrame = -1;
   let previousCharacter = -1;
   const tick = (now) => {
     const frame = firstFrame + (now - start) * referenceFrameRate * introPlaybackRate * playbackScale / 1000;
-    if (frame > player.lastFrame) return finish();
+    if (frame > lastFrame) return finish();
     const animationFrame = Math.floor(frame);
     const character = Math.floor(player.characterAtFrame(frame));
     if (shouldPaint() && (animationFrame !== previousFrame || character !== previousCharacter)) {
-      player.render(frame, character !== previousCharacter, animationFrame !== previousFrame);
+      player.render(frame, character !== previousCharacter, animationFrame !== previousFrame, playbackScale);
       previousFrame = animationFrame;
       previousCharacter = character;
     }
@@ -825,6 +835,13 @@ function initScrollWaveforms(motion) {
   const journeyIntro = document.querySelector('#journey .journey-introduction');
   const awardsIntro = document.querySelector('#awards .recognition-hero');
   const awardsSidebar = document.querySelector('#awards .recognition-sidebar-content');
+  const featureImage = document.querySelector('.rice-method-color');
+  const featureText = document.querySelectorAll('.rice-method-screening [data-scroll-waveform]');
+  const featureImagePending = () => featureImage && (
+    document.documentElement.hasAttribute('data-media-startup') ||
+    featureImage.matches('.is-image-pending') ||
+    featureImage.querySelector('.is-image-pending, .is-image-revealing')
+  );
   let awardsSidebarReady = false;
   const revealVisibleAwards = () => queueMicrotask(() => {
     for (const target of visible) {
@@ -837,6 +854,7 @@ function initScrollWaveforms(motion) {
   };
   const reveal = target => {
     if (!visible.has(target) || !target.classList.contains('is-waveform-pending')) return;
+    if (target.matches('.rice-method-feature-results, .rice-method-color figcaption') && featureImagePending()) return;
     if (journeyIntro && target.closest('#journey') && !journeyIntro.matches('.waveform-text-ready, .intro-signal-settled')) return;
     if (awardsIntro && target.closest('#awards')) {
       const jumpingToSection = location.hash.startsWith('#awards-');
@@ -868,7 +886,8 @@ function initScrollWaveforms(motion) {
       if (target === awardsSidebar) releaseAwardsRows();
     };
     player.render(startFrame);
-    const maxDuration = target === awardsSidebar ? 1.1
+    const maxDuration = target.closest('.rice-study') ? 0
+      : target === awardsSidebar ? 1.1
       : target.matches('.rice-segmentation-details :is(.rice-training-settings, .rice-augmentation-list, .rice-segmentation-scores)') ? 1
       : 0;
     const playbackScale = maxDuration > 0 ? Math.max(1, player.textDuration / maxDuration) : 1;
@@ -908,6 +927,15 @@ function initScrollWaveforms(motion) {
       playing.get(row)?.();
       if (row === awardsSidebar) releaseAwardsRows();
     });
+  }
+  if (featureImage && featureImagePending()) {
+    const imageGate = new MutationObserver(() => {
+      if (featureImagePending()) return;
+      imageGate.disconnect();
+      featureText.forEach(reveal);
+    });
+    imageGate.observe(featureImage, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    imageGate.observe(document.documentElement, { attributes: true, attributeFilter: ['data-media-startup'] });
   }
   awardsIntro?.addEventListener('awards-waveform-ready', revealVisibleAwards);
   awardsSidebar?.addEventListener('awards-waveform-ready', releaseAwardsRows);

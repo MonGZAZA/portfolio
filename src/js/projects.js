@@ -315,24 +315,56 @@ function riceResearchPage(project, chapter) {
       </section>
       <section class="rice-section" aria-labelledby="rice-method">
         <div data-scroll-waveform><h2 id="rice-method">What I did</h2></div>
-        <ol class="rice-method-steps">
-          <li data-scroll-waveform>
-            <h3>Collect the samples</h3>
-            <p data-reveal-subtitle="follow-up">I photographed 296 rice paddy samples with fixed lighting and camera settings, and used a moisture tester reading as the reference for each sample.</p>
-          </li>
-          <li data-scroll-waveform>
-            <h3>Split and validate</h3>
-            <p data-reveal-subtitle="follow-up">I grouped the measured moisture values into 10 bins with roughly equal numbers of samples. I used a stratified split of 85% for training and 15% for testing so that each moisture bin was represented in both sets.</p>
-          </li>
-          <li data-scroll-waveform>
-            <h3>Split the colors and screen features</h3>
-            <p data-reveal-subtitle="follow-up">I used HSV thresholding to separate the green and brown regions of the rice paddy. I extracted color features from each region and from the full rice paddy area. I then screened them using Pearson correlation, keeping features with an absolute r above 0.80 and a p-value below 0.01. Of the 38 that passed, 36 came from the green region and two from the full area.</p>
-          </li>
-          <li data-scroll-waveform>
-            <h3>Fit and evaluate the model</h3>
-            <p data-reveal-subtitle="follow-up">I standardized the selected features using the training set and fitted a multiple linear regression model with ordinary least squares. I used regression ANOVA to assess overall fit and variance inflation factor (VIF) to check for multicollinearity. I compared the test predictions with the moisture tester readings.</p>
-          </li>
-        </ol>
+        <div class="rice-method">
+          <div class="rice-method-row rice-method-sampling">
+            <div data-scroll-waveform>
+              <h3>Collect and split the samples</h3>
+              <p data-reveal-subtitle="follow-up">I photographed 296 rice paddy samples with fixed lighting and camera settings, using a moisture tester reading as the reference for each sample. I grouped the readings into 10 bins of roughly equal size, then used a stratified split of 85% for training and 15% for testing.</p>
+            </div>
+            <div class="rice-stratified-visual">
+              <div data-scroll-waveform>
+                <h3>Stratifying by moisture</h3>
+                <p data-reveal-subtitle="follow-up">Moisture values were grouped into 10 bins before the stratified train/test split.</p>
+              </div>
+              <figure class="rice-stratified-chart" data-scroll-waveform aria-label="Approximate moisture distribution with ten decile bins">
+                <div class="rice-decile-plot" aria-hidden="true">
+                  <div class="rice-decile-frequency"><span style="bottom:97.56%">40</span><span style="bottom:73.17%">30</span><span style="bottom:48.78%">20</span><span style="bottom:24.39%">10</span><span style="bottom:0%">0</span></div>
+                  <div class="rice-decile-bars">${[7,8,6,6,20,20,29,17,19,9,7,2,3,15,16,14,41,30,21,6].map((value, index) => `<span style="--height:${value / 41 * 100}%;--bar-index:${index}"></span>`).join('')}</div>
+                  ${[21.2,28.1,33.7,40.7,57.2,73.2,81.0,84.9,88.8].map(position => `<i class="rice-decile-cut" style="left:${position}%"></i>`).join('')}
+                </div>
+                <div class="rice-decile-axis" aria-hidden="true"><span>10%</span><span>15%</span><span>20%</span><span>25%</span><span>30%</span></div>
+                <figcaption><span data-waveform-text>Approximate distribution and decile boundaries</span></figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="rice-method-row rice-method-screening">
+            <figure class="rice-method-color" data-image-reveal-group>
+              <div class="rice-method-visual-heading" data-scroll-waveform><h3>Separate the color regions</h3><p>HSV thresholding separates green and brown rice for feature extraction.</p></div>
+              <div class="rice-method-color-pair">
+                <div class="rice-method-color-frame image-reveal-frame"><img src="/media/rice-events/rice-green-0175.jpg" width="560" height="483" loading="lazy" decoding="async" alt="Green region of rice paddy sample 0175"></div>
+                <div class="rice-method-color-frame image-reveal-frame"><img src="/media/rice-events/rice-brown-0175.jpg" width="560" height="483" loading="lazy" decoding="async" alt="Brown region of rice paddy sample 0175"></div>
+              </div>
+              <figcaption data-scroll-waveform>
+                <span data-waveform-text>Green region</span>
+                <span data-waveform-text>Brown region</span>
+              </figcaption>
+            </figure>
+            <div class="rice-method-feature-results" data-scroll-waveform>
+              <h3>Color feature screening</h3>
+              <p>I used the Pearson correlation coefficient to screen color features.</p>
+              <div class="rice-feature-flow">
+                <div><strong data-waveform-text>234</strong><span data-waveform-text>Features screened</span></div>
+                <span class="rice-feature-flow-arrow" aria-hidden="true" data-waveform-text>→</span>
+                <div><strong data-waveform-text>38</strong><span data-waveform-text>Features passed</span></div>
+              </div>
+              <div class="rice-feature-flow-criteria"><span data-waveform-text>Screening criteria</span><strong data-waveform-text>|r| &gt; 0.80</strong><strong data-waveform-text>p &lt; 0.01</strong></div>
+              <div class="rice-method-model">
+                <h3>Fit and evaluate the model</h3>
+                <p data-reveal-subtitle="follow-up">I standardized the predictors using the training set and fitted a multiple linear regression model with ordinary least squares. I ran regression ANOVA to assess overall fit.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
       <section class="rice-section" aria-labelledby="rice-results">
         <div data-scroll-waveform><h2 id="rice-results">Held-out test results</h2></div>
@@ -384,18 +416,18 @@ function riceResearchPage(project, chapter) {
         </div>
         <div class="rice-segmentation-details">
           <section aria-labelledby="rice-segmentation-training" data-scroll-waveform>
+            <h3 lang="en" translate="no">Training augmentation</h3>
+            <dl class="rice-augmentation-list" lang="en" translate="no" data-scroll-waveform>
+              <div><dt data-waveform-text>Geometry</dt><dd data-waveform-text>Rotation ±10°, horizontal and vertical shear ±15°</dd></div>
+              <div><dt data-waveform-text>Color and lighting</dt><dd data-waveform-text>Saturation ±31%, brightness ±25%, exposure ±9%</dd></div>
+              <div><dt data-waveform-text>Blur</dt><dd data-waveform-text>Up to 3.5 px</dd></div>
+            </dl>
             <h3 id="rice-segmentation-training">How I trained DeepLabV3+</h3>
             <dl class="rice-training-settings" lang="en" translate="no" data-scroll-waveform>
               <div><dt data-waveform-text>Input size</dt><dd data-waveform-text>256 × 256 px</dd></div>
               <div><dt data-waveform-text>Batch size</dt><dd data-waveform-text>16</dd></div>
               <div><dt data-waveform-text>Learning rate</dt><dd data-waveform-text>0.001</dd></div>
               <div><dt data-waveform-text>Epochs</dt><dd data-waveform-text>50</dd></div>
-            </dl>
-            <h3 lang="en" translate="no">Training augmentation</h3>
-            <dl class="rice-augmentation-list" lang="en" translate="no" data-scroll-waveform>
-              <div><dt data-waveform-text>Geometry</dt><dd data-waveform-text>Rotation ±10°, horizontal and vertical shear ±15°</dd></div>
-              <div><dt data-waveform-text>Color and lighting</dt><dd data-waveform-text>Saturation ±31%, brightness ±25%, exposure ±9%</dd></div>
-              <div><dt data-waveform-text>Blur</dt><dd data-waveform-text>Up to 3.5 px</dd></div>
             </dl>
             ${riceDatasetSplit([['Train', 70], ['Val', 20], ['Test', 10]])}
           </section>
@@ -424,7 +456,7 @@ function riceResearchPage(project, chapter) {
             </div>
             <div class="rice-app-copy" data-scroll-waveform>
               <p data-reveal-subtitle="follow-up">MoistureMate runs a simplified prediction model.</p>
-              <p data-reveal-subtitle="follow-up">The result screen shows a moisture estimate and an indicative price. The reading and photo stay in the app’s offline history.</p>
+              <p class="rice-app-result-copy" data-reveal-subtitle="follow-up">The result screen shows a moisture estimate and an indicative price. The reading and photo stay in the app’s offline history.</p>
               <h3 id="rice-app-workflow">From photo to reading</h3>
               <ol class="rice-app-workflow" aria-labelledby="rice-app-workflow" data-reveal-static data-image-reveal-group>
                 <li>

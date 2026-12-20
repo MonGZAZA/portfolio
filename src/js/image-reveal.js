@@ -218,12 +218,9 @@ function revealRiceWorkflow(group, loadPixels, motion) {
   const copy = group.closest('.rice-app-copy');
   let stopped = false;
   let finishActive;
-  let deadline;
   let visible = false;
   let started = false;
-  const workflowDuration = 1200;
   const imageDuration = 112;
-  const labelDuration = 68;
   const arrowDuration = 32;
 
   const play = run => new Promise(resolve => {
@@ -234,7 +231,6 @@ function revealRiceWorkflow(group, loadPixels, motion) {
   const finish = () => {
     if (stopped) return;
     stopped = true;
-    clearTimeout(deadline);
     observer.disconnect();
     copyObserver.disconnect();
     finishActive?.();
@@ -259,7 +255,6 @@ function revealRiceWorkflow(group, loadPixels, motion) {
         return loadPixels(photo);
       }));
       if (stopped) return;
-      deadline = setTimeout(finish, workflowDuration);
       for (const [index, step] of steps.entries()) {
         if (stopped) return;
         const photo = images[index];
@@ -272,7 +267,7 @@ function revealRiceWorkflow(group, loadPixels, motion) {
         }
         if (stopped) return;
         step.dataset.workflowStage = 'label';
-        await play(done => playWaveformLabel(step, label, done, labelDuration));
+        await play(done => playWaveformLabel(step, label, done));
         if (stopped) return;
         if (arrow) {
           step.dataset.workflowStage = 'arrow';
