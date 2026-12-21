@@ -2518,6 +2518,72 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
   margin-top: 0.65rem;
   font: 400 1rem/1.65 var(--portfolio-font);
 }
+.rice-section.vision-problem:has(.vision-strabismus-photo) { align-items: start; }
+.rice-section.vision-patient-section[hidden] { display: none; }
+.rice-section.vision-introduction { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); align-items: stretch; }
+.vision-introduction-answer, .vision-features { position: relative; padding-inline-start: clamp(1.25rem, 2vw, 2rem); }
+.vision-introduction-answer::before, .vision-features::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: 1px solid var(--portfolio-rule); }
+.vision-connection { display: grid; grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr); align-items: start; gap: .5rem; margin-top: 1.5rem; color: var(--portfolio-muted); }
+.vision-connection-item { display: flex; flex-direction: column; align-items: center; gap: .5rem; min-width: 0; text-align: center; }
+.vision-connection-art { height: 5.4rem; display: flex; align-items: center; justify-content: center; }
+.vision-connection-phone { width: 2.6rem; height: 5.4rem; flex: none; border: 2px solid var(--portfolio-rule); border-radius: .55rem; background: url('/media/vision-study/patient-home.webp') center / cover; }
+.vision-connection-dashboard { width: 5.5rem; height: 4.1rem; flex: none; border: 1px solid var(--portfolio-rule); border-radius: .2rem; background: #fff url('/media/vision-study/clinician-dashboard-full.webp') top center / cover; }
+.vision-connection-line { display: flex; align-items: center; height: 5.4rem; color: var(--rice-text-accent); }
+.vision-connection-line svg { width: 100%; fill: none; stroke: currentColor; stroke-width: 1; }
+.vision-feature-list { position: relative; margin: 1rem 0 0; }
+.vision-feature-list::before { content: ''; position: absolute; left: 1rem; top: 1rem; bottom: 1rem; border-left: 1px solid var(--portfolio-rule); }
+.vision-feature-list > div { position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: .9rem; padding: 0 0 1rem; }
+.vision-feature-list > div:last-child { padding-bottom: 0; }
+.vision-feature-icon { grid-row: 1 / 3; display: grid; place-items: center; width: 2rem; height: 2rem; color: var(--rice-text-accent); background: var(--portfolio-paper); border: 1px solid var(--portfolio-rule); border-radius: 50%; }
+.vision-feature-icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.vision-feature-list dt { font-weight: 650; }
+.vision-feature-list dd { margin: 0; color: var(--portfolio-muted); line-height: 1.45; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-enhanced .vision-introduction[data-reveal-first] { opacity: 1; }
+  .is-enhanced .vision-introduction[data-reveal-first] :is(.vision-introduction-answer, .vision-features)::before { transform: scaleY(0); transform-origin: top; }
+  .is-enhanced .vision-introduction[data-reveal-first].has-entered :is(.vision-introduction-answer, .vision-features)::before { animation: vision-line-reveal 1s ease-out both; }
+  .is-enhanced .vision-feature-list[data-reveal-first], .is-enhanced .vision-connection[data-reveal-first] { opacity: 1; }
+  .is-enhanced .vision-feature-list[data-reveal-first]::before { transform: scaleY(0); transform-origin: top; }
+  .is-enhanced .vision-feature-list[data-reveal-first].has-entered::before { animation: vision-line-reveal 1s ease-out both; }
+  .is-enhanced .vision-feature-list[data-reveal-first] .vision-feature-icon { opacity: 0; }
+  .is-enhanced .vision-feature-list[data-reveal-first].has-entered .vision-feature-icon { animation: vision-icon-reveal .45s ease-out both; }
+  .is-enhanced .vision-feature-list[data-reveal-first].has-entered > div:nth-child(2) .vision-feature-icon { animation-delay: .15s; }
+  .is-enhanced .vision-feature-list[data-reveal-first].has-entered > div:nth-child(3) .vision-feature-icon { animation-delay: .3s; }
+  .is-enhanced .vision-feature-list[data-reveal-first].has-entered > div:nth-child(4) .vision-feature-icon { animation-delay: .45s; }
+  .is-enhanced .vision-connection[data-reveal-first] .vision-connection-art, .is-enhanced .vision-connection[data-reveal-first] .vision-connection-line { opacity: 0; }
+  .is-enhanced .vision-connection[data-reveal-first].has-entered .vision-connection-art, .is-enhanced .vision-connection[data-reveal-first].has-entered .vision-connection-line { animation: vision-icon-reveal .65s ease-out both; }
+}
+@keyframes vision-line-reveal { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes vision-icon-reveal { from { opacity: 0; } to { opacity: 1; } }
+.vision-clinician-workflow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3.5rem); align-items: start; }
+.vision-clinician-workflow h2 { margin-bottom: 1.2rem; }
+.vision-patient-flow { list-style: none; margin: 0; padding: 0; max-width: 54rem; }
+.vision-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.vision-story .vision-patient-flow li { min-height: min(45vh, 21rem); }
+.vision-story-preview { position: sticky; top: max(5.5rem, calc((100vh - 31rem) / 2)); text-align: center; }
+.vision-story-preview p { color: var(--portfolio-muted); margin-top: .65rem; }
+.vision-story-phone { width: min(100%, 15rem); aspect-ratio: 312 / 681; position: relative; margin-inline: auto; border: 4px solid #253441; border-radius: 2rem; overflow: hidden; background: #e4eff2; }
+.vision-story-screen { position: absolute; inset: 0; opacity: 0; transition: opacity 350ms ease; background-repeat: no-repeat; background-color: #e4eff2; background-size: cover; background-position: center; }
+.vision-story-preview[data-step="0"] [data-screen="0"], .vision-story-preview[data-step="1"] [data-screen="1"], .vision-story-preview[data-step="2"] [data-screen="2"], .vision-story-preview[data-step="3"] [data-screen="3"], .vision-story-preview[data-step="4"] [data-screen="4"] { opacity: 1; }
+.vision-story-screen[data-screen="0"] { background-image: url('/media/vision-study/patient-app-flow-preview.webp'); background-size: 620% auto; background-position: 20% center; }
+.vision-story-screen[data-screen="1"], .vision-story-screen[data-screen="4"] { background-image: url('/media/vision-study/patient-home.webp'); }
+.vision-story-screen[data-screen="2"] { background-image: url('/media/vision-study/therapy-exercises-preview.webp'); background-size: 470% auto; background-position: 65% center; }
+.vision-story-screen[data-screen="3"] { background-image: url('/media/vision-study/patient-progress.webp'); }
+@media (prefers-reduced-motion: reduce) { .vision-story-screen { transition: none; } }
+@media (max-width: 760px) { .vision-story { grid-template-columns: minmax(0, 1fr) minmax(7rem, 35%); gap: 1rem; } .vision-story-phone { border-radius: 1.25rem; } .vision-story .vision-patient-flow li { min-height: 15rem; } }
+.vision-patient-flow li { position: relative; display: grid; grid-template-columns: 3rem 1fr; gap: 1.25rem; padding-bottom: 1.5rem; }
+.vision-patient-flow li:not(:last-child)::before { content: ''; position: absolute; left: 1.45rem; top: 3rem; bottom: 0; border-left: 1px solid var(--portfolio-rule); }
+.vision-flow-number { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--portfolio-rule); border-radius: 50%; color: var(--rice-text-accent); }
+.vision-patient-flow h3 { margin: 0; }
+.vision-patient-flow p { max-width: 54ch; margin: .35rem 0 0; font: 400 1rem/1.65 var(--portfolio-font); }
+.vision-eyedid-mark { display: block; width: 71px; height: 34px; margin-top: .65rem; background: url('/media/vision-study/gaze-calibration-slide.webp') -659px -185px / 1250px 704px no-repeat; border-radius: 1rem; }
+.vision-dashboard-figure { width: min(100%, 25rem); justify-self: center; }
+.vision-dashboard-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--portfolio-rule); }
+.vision-dashboard-figure figcaption { text-align: center; }
+@media (max-width: 760px) { .vision-clinician-workflow { grid-template-columns: 1fr; } }
+.vision-strabismus-photo { width: min(100%, 20rem); margin: 1rem 0 0; }
+.vision-strabismus-photo img { display: block; width: min(100%, 20rem); height: auto; border-radius: 0.35rem; }
+.vision-strabismus-photo figcaption { margin-top: 0.4rem; }
 .vision-exercise-demo video {
   display: block;
   width: 100%;
@@ -2525,6 +2591,17 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
   aspect-ratio: 16/9;
   -webkit-mask: url('/media/vision-study/exercise-mask.svg') center / 100% 100% no-repeat;
   mask: url('/media/vision-study/exercise-mask.svg') center / 100% 100% no-repeat;
+}
+.vision-exercise-demo figcaption { text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-enhanced .vision-exercise-demo[data-reveal-first] { opacity: 1; }
+  .is-enhanced .vision-exercise-demo[data-reveal-first] .vision-exercise-reveal {
+    mask-image: linear-gradient(to right, #000 40%, rgb(0 0 0 / 88%) 44%, rgb(0 0 0 / 50%) 50%, rgb(0 0 0 / 12%) 56%, transparent 60%);
+    mask-size: 270% 1px;
+    mask-repeat: repeat-y;
+    mask-position: right top;
+  }
+  .is-enhanced .vision-exercise-demo[data-reveal-first].has-entered .vision-exercise-reveal { animation: preference-blend-in 850ms cubic-bezier(.42, 0, .58, 1) both; }
 }
 .vision-workflow {
   display: grid;
@@ -2545,7 +2622,9 @@ html[data-theme="dark"] :is(.rice-study, .vision-study) { --rice-accent: #9dc9ed
 .vision-steps dt { color: var(--rice-text-accent); font-weight: 650; }
 .vision-steps dd { margin: 0; color: var(--portfolio-muted); }
 @media (max-width: 760px) {
-  .vision-heading, .vision-workflow, .rice-section.vision-problem { grid-template-columns: minmax(0, 1fr); }
+  .vision-heading, .vision-workflow, .rice-section.vision-problem, .rice-section.vision-introduction { grid-template-columns: minmax(0, 1fr); }
+  .vision-introduction-answer, .vision-features { border-top: 1px solid var(--portfolio-rule); padding: 1.25rem 0 0; }
+  .vision-introduction-answer::before, .vision-features::before { display: none; }
 }
 
 @media (max-width: 520px) {

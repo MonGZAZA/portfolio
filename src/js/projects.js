@@ -588,7 +588,7 @@ function visionAlignPage(project) {
       <header class="rice-heading vision-heading">
         <div class="vision-header" data-intro-reveal data-intro-media-gate>
           <h1>VisionAlign</h1>
-          <p data-reveal-subtitle="follow-up">A platform for diagnosing and treating strabismus using eye tracking, with remote follow-up for patients and doctors.</p>
+          <p data-reveal-subtitle="follow-up">A Platform for Diagnosing and Treating Strabismus Using Eye Tracking, with Remote Follow-Up for Patients and Doctors.</p>
           <div class="rice-citation" data-waveform-rule>
             <ul class="rice-app-stack" aria-label="Tools used to build VisionAlign" data-waveform-actions>
               ${['Flutter', 'Dart', 'Xcode', 'Vite + React', 'Firebase'].map(skill => `<li>${skillTag(skill)}</li>`).join('')}
@@ -615,43 +615,93 @@ function visionAlignPage(project) {
         <div class="vision-problem-copy" data-scroll-waveform>
           <h2 id="vision-problem">What is strabismus?</h2>
           <p data-reveal-subtitle="follow-up">Strabismus is when the eyes do not point in the same direction. One eye may turn in, out, up, or down, making it harder for the eyes to work together.</p>
+          <figure class="vision-strabismus-photo">
+            <div class="rice-image"><div class="portrait-plane">
+              <img src="${visionMedia}esotropia-uncorrected.jpg" alt="Example of esotropia, a form of strabismus in which an eye turns inward" loading="lazy" width="244" height="100">
+            </div></div>
+            <figcaption data-scroll-waveform><span data-waveform-text>Example of esotropia · <a href="https://commons.wikimedia.org/wiki/File:Esotropia-uncorrected.jpg">Sandra Brown, MD</a></span></figcaption>
+          </figure>
         </div>
         <div class="vision-problem-copy" data-scroll-waveform>
-          <h2>Why we built VisionAlign</h2>
-          <p data-reveal-subtitle="follow-up">Checking off a home exercise tells a clinician it was done. It gives them little idea of how closely the patient followed the target or whether that changed over several sessions.</p>
-          <p data-reveal-subtitle="follow-up">We built VisionAlign as a prototype to record each attempt and help clinicians review progress and send feedback between visits. The exercises are intended to support, not replace, professional care.</p>
+          <h2>Causes and treatment</h2>
+          <p data-reveal-subtitle="follow-up">Strabismus can be related to focusing problems or the muscles and nerves that control eye movement. Treatment aims to improve alignment and may include glasses or eye muscle surgery.</p>
+          <p data-reveal-subtitle="follow-up">An eye specialist assesses the direction and extent of the eye turn to decide on treatment. In some cases, glasses help correct the alignment; surgery adjusts the eye muscles when appropriate.</p>
+          <p data-reveal-subtitle="follow-up">Improving alignment can help the eyes work together and may improve depth perception. Treatment and follow-up depend on each patient's condition.</p>
+        </div>
+      </section>
+      <section class="rice-section vision-introduction" aria-labelledby="vision-introduction" data-reveal-first>
+        <div class="vision-problem-copy" data-scroll-waveform>
+          <h2 id="vision-introduction">Why we built VisionAlign</h2>
+          <p data-reveal-subtitle="follow-up">A completed exercise tells a clinician that a patient practised, but not how closely they followed the target. We wanted to make those attempts visible between appointments.</p>
+          <p data-reveal-subtitle="follow-up">We also wanted repeated exercises to feel more engaging, especially for children who need to practise over time.</p>
+        </div>
+        <div class="vision-problem-copy vision-introduction-answer" data-scroll-waveform>
+          <h2>What is VisionAlign?</h2>
+          <p data-reveal-subtitle="follow-up">A mobile prototype turns eye exercises into games and records where the patient looks. A companion web portal lets clinicians review attempts and send feedback.</p>
+          <p data-reveal-subtitle="follow-up">Designed to support care between visits.</p>
+          <div class="vision-connection" data-scroll-waveform data-reveal-first>
+            <div class="vision-connection-item"><div class="vision-connection-art"><div class="vision-connection-phone" aria-hidden="true"></div></div><span data-waveform-text>Patient app</span></div>
+            <span class="vision-connection-line" aria-hidden="true"><svg viewBox="0 0 60 16"><path d="M1 5h55m-4-3 4 3-4 3M59 11H4m4-3-4 3 4 3"/></svg></span>
+            <div class="vision-connection-item"><div class="vision-connection-art"><div class="vision-connection-dashboard" aria-hidden="true"></div></div><span data-waveform-text>Clinician portal</span></div>
+          </div>
+        </div>
+        <div class="vision-problem-copy vision-features" data-scroll-waveform>
+          <h2>Main Feature</h2>
+          <dl class="vision-feature-list" data-reveal-first>
+            <div data-scroll-waveform><span class="vision-feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="4"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5"/></svg></span><dt data-waveform-text>Personalised exercises</dt><dd data-waveform-text>Adapted to condition and severity</dd></div>
+            <div data-scroll-waveform><span class="vision-feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16Z"/><circle cx="16" cy="16" r="4"/></svg></span><dt data-waveform-text>Eye tracking</dt><dd data-waveform-text>Gaze estimation with EyeDID</dd></div>
+            <div data-scroll-waveform><span class="vision-feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10 11h12c3 0 5 2 6 5l1 5c.5 3-2 4-4 2l-3-3H10l-3 3c-2 2-4.5 1-4-2l1-5c1-3 3-5 6-5Z"/><path d="M9 14v6M6 17h6M21 16h.1M24 19h.1"/></svg></span><dt data-waveform-text>Gamification</dt><dd data-waveform-text>Exercises designed as games</dd></div>
+            <div data-scroll-waveform><span class="vision-feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="18" rx="2"/><path d="M11 27h10M16 23v4M9 16l4-3 4 2 6-5"/></svg></span><dt data-waveform-text>Clinician follow-up</dt><dd data-waveform-text>Progress and feedback in the portal</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="rice-section vision-patient-section" aria-labelledby="vision-how-title" hidden>
+        <div data-scroll-waveform><h2 id="vision-how-title">How the patient app works</h2></div>
+        <div class="vision-story" data-vision-story>
+        <ol class="vision-patient-flow">
+          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">01</span><div><h3>Sign up and set up your profile</h3><p data-reveal-subtitle="follow-up">Create a profile and enter your eye condition, including the affected eye and type of strabismus.</p></div></li>
+          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">02</span><div><h3>Calibrate your gaze</h3><p data-reveal-subtitle="follow-up">Follow nine points on the screen so the EyeDID SDK can map where you are looking before you practise.</p><span class="vision-eyedid-mark" role="img" aria-label="EyeDID logo"></span></div></li>
+          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">03</span><div><h3>Play and practise</h3><p data-reveal-subtitle="follow-up">Choose a game-like exercise and follow its moving targets. EyeDID estimates your gaze while the app records the attempt.</p><span class="vision-eyedid-mark" role="img" aria-label="EyeDID logo"></span></div></li>
+          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">04</span><div><h3>Track your progress</h3><p data-reveal-subtitle="follow-up">Return to your statistics to see your exercise history and how your results change over time.</p></div></li>
+          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">05</span><div><h3>Stay connected to your clinician</h3><p data-reveal-subtitle="follow-up">Your clinician can review your recorded sessions in the portal and send feedback between visits.</p></div></li>
+        </ol>
+        <div class="vision-story-preview" aria-hidden="true" data-step="0"><div class="vision-story-phone"><div class="vision-story-screen" data-screen="0"></div><div class="vision-story-screen" data-screen="1"></div><div class="vision-story-screen" data-screen="2"></div><div class="vision-story-screen" data-screen="3"></div><div class="vision-story-screen" data-screen="4"></div></div><p>Patient app · Example screens</p></div>
         </div>
       </section>
       <section class="rice-section vision-problem" aria-labelledby="vision-games">
         <div class="vision-problem-copy" data-scroll-waveform>
           <h2 id="vision-games">Why make exercises into games?</h2>
-          <p data-reveal-subtitle="follow-up">Eye exercises can be repetitive. We designed game-like activities to make practice more engaging and give patients a reason to keep coming back.</p>
-          <p data-reveal-subtitle="follow-up">As patients follow the targets, the app records each attempt so clinicians can review their progress.</p>
+          <p data-reveal-subtitle="follow-up">A 2006–2007 Thai national vision survey estimated that 1.42% of the population had strabismus. For children, its effects can reach beyond vision: a study of children aged 5–16 in Singapore found concerns about how others saw them and about making friends.</p>
+          <p data-reveal-subtitle="follow-up">We designed the exercises as games to make repeated practice feel more approachable for children. As they follow the moving targets, the app records each attempt for clinicians to review.</p>
         </div>
-        <figure class="vision-exercise-demo">
+        <figure class="vision-exercise-demo" data-reveal-first>
+          <div class="vision-exercise-reveal">
           <video autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
             aria-label="VisionAlign home exercise demonstration" poster="${visionMedia}therapy-exercises-preview.webp"
             src="${visionMedia}therapy-exercises.mp4"></video>
+          </div>
           <figcaption data-scroll-waveform><span data-waveform-text>Prototype exercises · Demo footage</span></figcaption>
         </figure>
       </section>
       <section class="rice-section" aria-labelledby="vision-workflow">
-        <div data-scroll-waveform><h2 id="vision-workflow">From a session to follow-up</h2></div>
-        <div class="vision-workflow">
+        <div class="vision-clinician-workflow">
           <div>
-            <div data-scroll-waveform><p data-reveal-subtitle="follow-up">${e(project.contribution)}</p></div>
+            <div data-scroll-waveform><h2 id="vision-workflow">The clinician dashboard</h2></div>
+            <div data-scroll-waveform>
+              <p data-reveal-subtitle="follow-up">Built with React and Vite, the clinician portal connects to Firebase. Firestore syncs exercise records from the patient app so clinicians can review progress between visits.</p>
+              <p data-reveal-subtitle="follow-up">The dashboard brings session history, accuracy trends, daily goals, and clinician notes together in one place. Notes sent through the portal are available in the patient app.</p>
+            </div>
             <dl class="vision-steps">
               ${[
-                ['Calibrate', 'A nine-point EyeDID calibration maps gaze coordinates to the screen before an exercise.'],
-                ['Practice', 'Patients follow moving or jumping targets in pencil push-ups, smooth pursuit, and saccade drills. The app records gaze accuracy and keeps a local attempt history.'],
-                ['Review', 'Firestore syncs exercise history to the React portal. Clinicians can check daily goals and accuracy trends, review individual attempts, and send notes back to the app.'],
+                ['Review', 'Clinicians can review individual attempts and daily exercise goals.'],
+                ['Track', 'Accuracy trends and session history help clinicians follow progress over time.'],
+                ['Respond', 'Clinicians can send notes back to the patient app.'],
               ].map(([title, body]) => `<div data-scroll-waveform><dt data-waveform-text>${e(title)}</dt><dd data-waveform-text data-reveal-subtitle="follow-up">${e(body)}</dd></div>`).join('')}
             </dl>
-            <div data-scroll-waveform><p class="rice-result-note" data-reveal-subtitle="follow-up">There is also a separate front-camera screening prototype based on the Hirschberg test.</p></div>
           </div>
-          <figure class="vision-progress">
-            ${studyPhone(progress, 'lazy')}
-            <figcaption data-scroll-waveform><span data-waveform-text>Patient progress · Demo data</span></figcaption>
+          <figure class="vision-dashboard-figure">
+            <div class="rice-image"><div class="portrait-plane"><img src="${visionMedia}clinician-dashboard-full.webp" width="1024" height="949" loading="lazy" alt="VisionAlign clinician dashboard with patient progress and session history"></div></div>
+            <figcaption data-scroll-waveform><span data-waveform-text>Clinician portal · Demo data</span></figcaption>
           </figure>
         </div>
       </section>

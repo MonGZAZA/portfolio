@@ -7,6 +7,7 @@ export function initInteractions() {
   const portrait = document.querySelector('#hero-root > .hero-portrait');
   if (portrait) initPortraitZoom(portrait, portrait.closest('.hero'));
   document.querySelectorAll('.rice-image').forEach(image => initPortraitZoom(image, image));
+  initVisionStory();
   initProjectPageDetails();
   document.querySelectorAll('[data-project-tabs]').forEach(section => {
     const tablist = section.querySelector('[role="tablist"]');
@@ -76,6 +77,25 @@ export function initInteractions() {
       card.style.setProperty('--pointer-y', `${y}%`);
     });
   });
+}
+
+function initVisionStory() {
+  const story = document.querySelector('[data-vision-story]');
+  if (!story) return;
+  const steps = [...story.querySelectorAll('.vision-patient-flow > li')];
+  const preview = story.querySelector('.vision-story-preview');
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const line = Math.min(innerHeight * .45, preview.getBoundingClientRect().top + preview.offsetHeight / 2);
+    let selected = 0;
+    steps.forEach((step, index) => { if (step.getBoundingClientRect().top <= line) selected = index; });
+    preview.dataset.step = String(selected);
+  };
+  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  update();
 }
 
 function initRiceEventGallery() {
