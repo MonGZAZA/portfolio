@@ -655,17 +655,24 @@ function visionAlignPage(project) {
           </dl>
         </div>
       </section>
-      <section class="rice-section vision-patient-section" aria-labelledby="vision-how-title" hidden>
+      <section class="rice-section vision-patient-section" aria-labelledby="vision-how-title">
         <div data-scroll-waveform><h2 id="vision-how-title">How the patient app works</h2></div>
         <div class="vision-story" data-vision-story>
         <ol class="vision-patient-flow">
-          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">01</span><div><h3>Sign up and set up your profile</h3><p data-reveal-subtitle="follow-up">Create a profile and enter your eye condition, including the affected eye and type of strabismus.</p></div></li>
-          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">02</span><div><h3>Calibrate your gaze</h3><p data-reveal-subtitle="follow-up">Follow nine points on the screen so the EyeDID SDK can map where you are looking before you practise.</p><span class="vision-eyedid-mark" role="img" aria-label="EyeDID logo"></span></div></li>
-          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">03</span><div><h3>Play and practise</h3><p data-reveal-subtitle="follow-up">Choose a game-like exercise and follow its moving targets. EyeDID estimates your gaze while the app records the attempt.</p><span class="vision-eyedid-mark" role="img" aria-label="EyeDID logo"></span></div></li>
-          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">04</span><div><h3>Track your progress</h3><p data-reveal-subtitle="follow-up">Return to your statistics to see your exercise history and how your results change over time.</p></div></li>
-          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">05</span><div><h3>Stay connected to your clinician</h3><p data-reveal-subtitle="follow-up">Your clinician can review your recorded sessions in the portal and send feedback between visits.</p></div></li>
+          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">01</span><div><h3>Start with your eyes</h3><p data-reveal-subtitle="follow-up">Create your profile, then record the affected eye, type of strabismus and its severity.</p></div></li>
+          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">02</span><div><h3>Get your gaze ready</h3><p data-reveal-subtitle="follow-up">Follow nine points on the screen. The EyeDID SDK uses them to calibrate gaze tracking before practice.</p></div></li>
+          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">03</span><div><h3>Practise through play</h3><p data-reveal-subtitle="follow-up">Choose an exercise and follow its moving targets. EyeDID tracks your gaze as the app records each attempt.</p></div></li>
+          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">04</span><div><h3>See your progress</h3><p data-reveal-subtitle="follow-up">Look back at your exercise history and see how your results change over time.</p></div></li>
+          <li data-scroll-waveform><span class="vision-flow-number" aria-hidden="true">05</span><div><h3>Stay connected to care</h3><p data-reveal-subtitle="follow-up">A clinician can review your recorded sessions and send feedback through the connected portal.</p></div></li>
         </ol>
-        <div class="vision-story-preview" aria-hidden="true" data-step="0"><div class="vision-story-phone"><div class="vision-story-screen" data-screen="0"></div><div class="vision-story-screen" data-screen="1"></div><div class="vision-story-screen" data-screen="2"></div><div class="vision-story-screen" data-screen="3"></div><div class="vision-story-screen" data-screen="4"></div></div><p>Patient app · Example screens</p></div>
+        <div class="vision-story-preview" aria-hidden="true" data-step="0">
+          <div class="vision-story-stage">
+            <div class="vision-story-orbit vision-story-orbit-one"></div><div class="vision-story-orbit vision-story-orbit-two"></div>
+            <div class="vision-story-phone"><div class="vision-story-screen" data-screen="0"></div><div class="vision-story-screen" data-screen="1"></div><div class="vision-story-screen" data-screen="2"></div><div class="vision-story-screen" data-screen="3"></div><div class="vision-story-screen" data-screen="4"></div></div>
+            <div class="vision-story-portal"></div>
+          </div>
+          <p>Patient app · Example screens</p>
+        </div>
         </div>
       </section>
       <section class="rice-section vision-problem" aria-labelledby="vision-games">
@@ -676,6 +683,7 @@ function visionAlignPage(project) {
         </div>
         <figure class="vision-exercise-demo" data-reveal-first>
           <div class="vision-exercise-reveal">
+          <div class="vision-exercise-poster" aria-hidden="true"></div>
           <video autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
             aria-label="VisionAlign home exercise demonstration" poster="${visionMedia}therapy-exercises-preview.webp"
             src="${visionMedia}therapy-exercises.mp4"></video>

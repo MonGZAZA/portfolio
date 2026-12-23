@@ -8,6 +8,7 @@ export function initInteractions() {
   if (portrait) initPortraitZoom(portrait, portrait.closest('.hero'));
   document.querySelectorAll('.rice-image').forEach(image => initPortraitZoom(image, image));
   initVisionStory();
+  initVisionExerciseDemo();
   initProjectPageDetails();
   document.querySelectorAll('[data-project-tabs]').forEach(section => {
     const tablist = section.querySelector('[role="tablist"]');
@@ -79,6 +80,26 @@ export function initInteractions() {
   });
 }
 
+function initVisionExerciseDemo() {
+  const video = document.querySelector('.vision-exercise-demo video');
+  if (!video) return;
+  const frame = video.parentElement;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => frame.classList.toggle('is-playing', !video.paused && !video.ended && !video.error && !motion.matches);
+  video.addEventListener('playing', sync);
+  video.addEventListener('pause', sync);
+  video.addEventListener('error', sync);
+  if (motion.matches) { video.pause(); sync(); return; }
+  const start = () => video.play().catch(sync);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) start();
+      else video.pause();
+    }, { threshold: .1 }).observe(frame);
+  } else start();
+  sync();
+}
+
 function initVisionStory() {
   const story = document.querySelector('[data-vision-story]');
   if (!story) return;
@@ -91,6 +112,8 @@ function initVisionStory() {
     let selected = 0;
     steps.forEach((step, index) => { if (step.getBoundingClientRect().top <= line) selected = index; });
     preview.dataset.step = String(selected);
+    steps.forEach((step, index) => step.classList.toggle('is-current', index === selected));
+    story.style.setProperty('--story-progress', `${selected / Math.max(1, steps.length - 1) * 100}%`);
   };
   const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   window.addEventListener('scroll', schedule, { passive: true });
